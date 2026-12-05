@@ -12,11 +12,10 @@ import { shareInvitation } from './lib/share'
 import { getSoundPreference } from './lib/soundPreference'
 import './components/music.css'
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 export default function App() {
-  const [introVisible, setIntroVisible] = useState(() => !prefersReducedMotion())
-  const [heroRevealEnabled, setHeroRevealEnabled] = useState(prefersReducedMotion)
+  const [introVisible, setIntroVisible] = useState(true)
+  const [openingStarted, setOpeningStarted] = useState(false)
+  const [heroRevealEnabled, setHeroRevealEnabled] = useState(false)
   const [heroPrepared, setHeroPrepared] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(getSoundPreference)
   const [toast, setToast] = useState('')
@@ -24,12 +23,18 @@ export default function App() {
   const main = useRef(null)
   const timer = useRef(null)
   const shareTrigger = useRef(null)
+  const music = useRef(null)
   const notify = useCallback((message) => {
     clearTimeout(timer.current)
     setToast(message)
     timer.current = setTimeout(() => setToast(''), 4500)
   }, [])
   const prepareHero = useCallback(() => setHeroPrepared(true), [])
+  const startInvitation = useCallback(() => {
+    // Called directly by Play: keep this synchronous to retain mobile activation.
+    music.current?.startFromGesture()
+    setOpeningStarted(true)
+  }, [])
   const revealHero = useCallback(() => {
     setHeroRevealEnabled(true)
   }, [])
@@ -81,9 +86,9 @@ export default function App() {
     </div>
     <div className="toast-region" role="status" aria-live="polite"><AnimatePresence>{toast && <motion.div className="toast" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Check size={17} />{toast}</motion.div>}</AnimatePresence></div>
     {manualShare && <ShareDialog text={manualShare} onClose={closeShare} />}
-    {introVisible && <Opening prepared={heroPrepared} onReveal={revealHero} onComplete={completeIntro} />}
-    <div id="invitation-sound" className="persistent-sound" data-intro-active={introVisible} inert={manualShare ? true : undefined} aria-hidden={manualShare ? true : undefined}>
-      <MusicToggle notify={notify} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} />
+    {introVisible && <Opening prepared={heroPrepared} onPlayRequest={startInvitation} onReveal={revealHero} onComplete={completeIntro} />}
+    <div id="invitation-sound" className="persistent-sound" data-intro-active={introVisible} hidden={!openingStarted} inert={manualShare || !openingStarted ? true : undefined} aria-hidden={manualShare || !openingStarted ? true : undefined}>
+      <MusicToggle ref={music} notify={notify} playbackReady={openingStarted} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} />
     </div>
   </>
 }

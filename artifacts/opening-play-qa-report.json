@@ -1,0 +1,49 @@
+{
+  "command": "npx playwright test tests/e2e/opening-play.spec.js tests/e2e/intro.spec.js tests/e2e/music.spec.js --output=artifacts/play-gate-qa-results",
+  "passed": 38,
+  "skipped": 4,
+  "failed": 0,
+  "projects": [
+    "desktop Chromium",
+    "touch mobile Chromium"
+  ],
+  "viewportSizes": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      1440,
+      1000
+    ]
+  ],
+  "timings": {
+    "desktop": {
+      "hold": 309.29999999981374,
+      "crossfade": 1083.8999999994412
+    },
+    "mobile": {
+      "hold": 309.79999999981374,
+      "crossfade": 1094.7999999998137
+    }
+  },
+  "preservation": {
+    "checked": 76,
+    "changes": [],
+    "checkedAt": "2026-12-05T11:08:44.523Z"
+  },
+  "screenshots": [
+    "artifacts/opening-play-320.png",
+    "artifacts/opening-play-390.png",
+    "artifacts/opening-play-430.png",
+    "artifacts/opening-play-1440.png"
+  ]
+}

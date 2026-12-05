@@ -1,30 +1,34 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+﻿import { useCallback, useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import OpeningScreen from './OpeningScreen'
 import './opening.css'
 
 const VIDEO_SOURCE = '/videos/wedding-intro.mp4'
 const POSTER_SOURCE = '/videos/wedding-intro-poster.webp'
-// A balanced dissolve gives both scenes equal time; a strong ease-out looks like a cut.
-const DISSOLVE_EASE = [0.45, 0, 0.55, 1]
+const DISSOLVE_EASE = [.45, 0, .55, 1]
 
-/** Keep one video surface and its final decoded frame throughout the crossfade. */
-export default function Opening({ prepared, onPlaybackStart, onReveal, onComplete }) {
+/** One preloaded video and one held frame, unlocked together with the soundtrack by Play. */
+export default function Opening({ prepared, onPlayRequest, onReveal, onComplete }) {
+  const reduced = useReducedMotion()
   const video = useRef(null)
   const heldFrame = useRef(null)
   const skip = useRef(null)
   const holdTimer = useRef(null)
   const startupTimer = useRef(null)
   const stallTimer = useRef(null)
+  const playRequested = useRef(false)
+  const videoUnavailable = useRef(false)
   const finishRequested = useRef(false)
   const fadeStarted = useRef(false)
   const completed = useRef(false)
-  const playbackStarted = useRef(false)
-  const callbacks = useRef({ onPlaybackStart, onReveal, onComplete })
-  const [phase, setPhase] = useState('playing')
+  const callbacks = useRef({ onPlayRequest, onReveal, onComplete })
+  const [phase, setPhase] = useState('waiting')
+  const [coverVisible, setCoverVisible] = useState(true)
+  const [coverDismissing, setCoverDismissing] = useState(false)
   const [readyToFade, setReadyToFade] = useState(false)
   const [frameReady, setFrameReady] = useState(false)
   const [frameHeld, setFrameHeld] = useState(false)
-  callbacks.current = { onPlaybackStart, onReveal, onComplete }
+  callbacks.current = { onPlayRequest, onReveal, onComplete }
 
   const clearTimers = useCallback(() => {
     clearTimeout(holdTimer.current)
@@ -33,10 +37,9 @@ export default function Opening({ prepared, onPlaybackStart, onReveal, onComplet
   }, [])
 
   const silenceVideo = useCallback(() => {
-    if (video.current) {
-      video.current.pause()
-      video.current.muted = true
-    }
+    if (!video.current) return
+    video.current.pause()
+    video.current.muted = true
   }, [])
 
   const holdDecodedFrame = useCallback(() => {
@@ -48,93 +51,85 @@ export default function Opening({ prepared, onPlaybackStart, onReveal, onComplet
       const context = canvas.getContext('2d', { alpha: false })
       if (!context) return
       context.drawImage(media, 0, 0, canvas.width, canvas.height)
-      // Some mobile browsers release a video's compositor surface at ended.
-      // One exact decoded-frame snapshot keeps that surface stable during the fade.
       setFrameHeld(true)
-    } catch { /* Keep the original video/poster surface if a snapshot is unavailable. */ }
+    } catch { /* The original video and poster remain available underneath. */ }
   }, [])
 
   const requestFinish = useCallback((reason) => {
+    // Preloading can fail before a guest presses Play. Never dismiss their opening screen.
+    if (!playRequested.current) { videoUnavailable.current = true; return }
     if (finishRequested.current) return
     finishRequested.current = true
     clearTimers()
     holdDecodedFrame()
-    // The soundtrack lives outside this overlay and keeps playing throughout.
     silenceVideo()
-    callbacks.current.onPlaybackStart?.()
+    setCoverDismissing(true)
     setPhase('holding')
-    if (reason === 'ended') {
+    if (reason === 'ended' && !reduced) {
       holdTimer.current = window.setTimeout(() => setReadyToFade(true), 300)
     } else {
       setReadyToFade(true)
     }
-  }, [clearTimers, holdDecodedFrame, silenceVideo])
+  }, [clearTimers, holdDecodedFrame, reduced, silenceVideo])
+
+  const playInvitation = () => {
+    if (playRequested.current) return
+    playRequested.current = true
+    setPhase('starting')
+    // Both play() requests are made synchronously in this same trusted click.
+    // Neither a React effect nor an awaited promise sits between the two calls.
+    callbacks.current.onPlayRequest?.()
+    startupTimer.current = window.setTimeout(() => requestFinish('unavailable'), 8000)
+    const media = video.current
+    if (!media || videoUnavailable.current) { requestFinish('unavailable'); return }
+    media.muted = true
+    try {
+      if (media.currentTime !== 0) media.currentTime = 0
+      const playback = media.play()
+      playback?.catch(() => requestFinish('unavailable'))
+    } catch { requestFinish('unavailable') }
+  }
 
   useEffect(() => {
     const media = video.current
-    let disposed = false
-    skip.current?.focus({ preventScroll: true })
-    // Failure watchdogs never control normal completion: that uses ended.
-    startupTimer.current = window.setTimeout(() => requestFinish('unavailable'), 8000)
-    const play = async () => {
-      if (finishRequested.current || !media) return
-      media.muted = true
-      try {
-        await media.play()
-      } catch {
-        if (disposed || finishRequested.current) return
-        requestFinish('unavailable')
-      }
-    }
-    play()
-    return () => {
-      disposed = true
-      clearTimers()
-      media?.pause()
-    }
-  }, [clearTimers, requestFinish])
+    return () => { clearTimers(); media?.pause() }
+  }, [clearTimers])
 
   useEffect(() => {
     if (!prepared || !readyToFade || fadeStarted.current) return
     fadeStarted.current = true
     silenceVideo()
     setPhase('fading')
-    callbacks.current.onReveal()
+    // The incoming artwork is prepared, while its foreground still waits for the dissolve.
   }, [prepared, readyToFade, silenceVideo])
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const reduceMotion = () => {
-      if (!media.matches || completed.current) return
-      completed.current = true
-      clearTimers()
-      silenceVideo()
-      callbacks.current.onReveal()
-      callbacks.current.onComplete()
-    }
-    media.addEventListener('change', reduceMotion)
-    reduceMotion()
-    return () => media.removeEventListener('change', reduceMotion)
-  }, [clearTimers, silenceVideo])
+    if (!coverVisible && phase === 'playing') skip.current?.focus({ preventScroll: true })
+  }, [coverVisible, phase])
 
   useEffect(() => {
     const navigateIntro = event => {
-      if (event.key === 'Escape') requestFinish('skip')
+      if (event.key === 'Escape' && playRequested.current) {
+        event.preventDefault()
+        requestFinish('skip')
+      }
       if (event.key !== 'Tab') return
-      const controls = [skip.current, document.querySelector('#invitation-sound button:not(:disabled)')]
-        .filter(element => element && !element.disabled)
+      const primary = coverVisible
+        ? document.querySelector('#wedding-opening-screen button:not(:disabled)')
+        : skip.current
+      const controls = [primary, document.querySelector('#invitation-sound button:not(:disabled)')]
+        .filter(element => element && !element.disabled && !element.closest('[hidden], [inert]'))
       if (!controls.length) return
       event.preventDefault()
       const current = controls.indexOf(document.activeElement)
-      const next = (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length
-      controls[next].focus({ preventScroll: true })
+      controls[(current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length].focus({ preventScroll: true })
     }
     document.addEventListener('keydown', navigateIntro)
     return () => document.removeEventListener('keydown', navigateIntro)
-  }, [requestFinish])
+  }, [coverVisible, requestFinish])
 
   const markProgress = () => {
-    if (finishRequested.current) return
+    if (!playRequested.current || finishRequested.current) return
     clearTimeout(startupTimer.current)
     clearTimeout(stallTimer.current)
     setFrameReady(true)
@@ -142,15 +137,17 @@ export default function Opening({ prepared, onPlaybackStart, onReveal, onComplet
   }
 
   const beginPlayback = () => {
+    if (!playRequested.current || finishRequested.current) return
     markProgress()
-    if (playbackStarted.current) return
-    playbackStarted.current = true
-    callbacks.current.onPlaybackStart?.()
+    setPhase('playing')
+    // Only dissolve the opening sheet once a decoded video frame can replace it.
+    setCoverDismissing(true)
   }
 
   const finishCrossfade = () => {
     if (phase !== 'fading' || completed.current) return
     completed.current = true
+    callbacks.current.onReveal()
     callbacks.current.onComplete()
   }
 
@@ -158,13 +155,13 @@ export default function Opening({ prepared, onPlaybackStart, onReveal, onComplet
     id="wedding-intro"
     className="wedding-intro"
     data-state={phase}
-    role="dialog"
-    aria-modal="true"
-    aria-label="Wedding invitation introduction"
-    aria-owns="invitation-sound"
+    role={coverVisible ? undefined : 'dialog'}
+    aria-modal={coverVisible ? undefined : true}
+    aria-label={coverVisible ? undefined : 'Wedding invitation introduction'}
+    aria-owns={coverVisible ? undefined : 'invitation-sound'}
     initial={false}
     animate={{ opacity: phase === 'fading' ? 0 : 1 }}
-    transition={{ duration: 1.5, ease: DISSOLVE_EASE }}
+    transition={{ duration: reduced ? 0 : 1, ease: DISSOLVE_EASE }}
     onAnimationComplete={finishCrossfade}
   >
     <link rel="preload" as="image" href={POSTER_SOURCE} />
@@ -176,7 +173,6 @@ export default function Opening({ prepared, onPlaybackStart, onReveal, onComplet
         data-frame-ready={frameReady}
         src={VIDEO_SOURCE}
         poster={POSTER_SOURCE}
-        autoPlay
         playsInline
         muted
         controls={false}
@@ -194,9 +190,10 @@ export default function Opening({ prepared, onPlaybackStart, onReveal, onComplet
         onError={() => requestFinish('unavailable')}
       />
       <canvas ref={heldFrame} className="wedding-intro-held-frame" data-frame-held={frameHeld} aria-hidden="true" />
-      <button ref={skip} className="wedding-intro-skip" onClick={() => requestFinish('skip')} disabled={phase === 'fading'}>
+      <button ref={skip} className="wedding-intro-skip" hidden={coverVisible} onClick={() => requestFinish('skip')} disabled={phase === 'fading'}>
         Skip intro
       </button>
     </div>
+    {coverVisible && <OpeningScreen onPlay={playInvitation} starting={phase === 'starting'} dismissing={coverDismissing} reducedMotion={Boolean(reduced)} onDismissed={() => setCoverVisible(false)} />}
   </motion.section>
 }

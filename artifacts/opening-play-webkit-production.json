@@ -1,0 +1,36 @@
+{
+  "browser": "WebKit iPhone 13 profile",
+  "started": {
+    "audioTime": 3.9845976,
+    "videoTime": 4.0226187,
+    "muted": true,
+    "inline": true,
+    "caption": "Sound on",
+    "calls": [
+      {
+        "tag": "AUDIO",
+        "at": 3990,
+        "current": 0
+      },
+      {
+        "tag": "VIDEO",
+        "at": 3992,
+        "current": 0
+      }
+    ],
+    "pauses": 1,
+    "loads": 0,
+    "hero": "false"
+  },
+  "finished": {
+    "same": true,
+    "time": 12.3519523,
+    "paused": false,
+    "audioCalls": 1,
+    "pauses": 1,
+    "loads": 0
+  },
+  "pausedAt": 13.0844524,
+  "resumedAt": 13.267244,
+  "errors": []
+}

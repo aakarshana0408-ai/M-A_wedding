@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Music2, Pause, VolumeX } from 'lucide-react'
 import { wedding } from '../config/wedding'
 import { getSoundPreference, setSoundPreference } from '../lib/soundPreference'
 
 const FADE_IN_MS = 500
 
-export default function MusicToggle({ notify, playbackReady = true, soundEnabled, onSoundChange }) {
+function MusicToggle({ notify, playbackReady = false, soundEnabled, onSoundChange }, controller) {
   const audio = useRef(null)
   const fadeFrame = useRef(null)
   const playbackRequest = useRef(0)
@@ -93,8 +93,7 @@ export default function MusicToggle({ notify, playbackReady = true, soundEnabled
   }, [stopAudio])
 
   useEffect(() => {
-    // Attempt sound on the initial mount, including while the intro is loading.
-    // Video decoding and its reveal lifecycle never gate the persistent song.
+    // The explicit Play gesture unlocks this persistent player for the visit.
     if (available && enabled && (playbackReady || gestureUnlocked.current)) startAudio()
     else stopAudio()
     // Playback belongs to the invitation, rather than the video or visible section.
@@ -104,7 +103,7 @@ export default function MusicToggle({ notify, playbackReady = true, soundEnabled
     const resumeOnGesture = event => {
       if (event.target instanceof Element && event.target.closest('.music-button')) return
       if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey)) return
-      if (!soundAllowed.current) return
+      if (!soundAllowed.current || !playbackAllowed.current) return
       // Retry synchronously inside the first gesture, while mobile browsers
       // still allow it to unlock audible playback.
       gestureUnlocked.current = true
@@ -152,6 +151,16 @@ export default function MusicToggle({ notify, playbackReady = true, soundEnabled
     startAudio()
   }
 
+  useImperativeHandle(controller, () => ({
+    startFromGesture() {
+      if (!available || !audio.current) return
+      gestureUnlocked.current = true
+      updatePreference(true)
+      // Do not defer play() to an effect: iOS needs the original Play click.
+      startAudio()
+    },
+  }))
+
   return <div className="music-control">
     {configured && <audio ref={audio} src={wedding.music.src} loop preload="auto" onPlaying={() => {
       if (playbackAllowed.current) setPlaying(true)
@@ -169,3 +178,5 @@ export default function MusicToggle({ notify, playbackReady = true, soundEnabled
     <span className="music-caption">{available ? (playing ? 'Sound on' : 'Sound off') : 'Sound off'}</span>
   </div>
 }
+
+export default forwardRef(MusicToggle)
