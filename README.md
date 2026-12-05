@@ -40,7 +40,7 @@ The replaceable assets live in `public/`:
 public/
   illustrations/  wedding-couple.svg, temple.svg, blessings.svg
   decorations/    kolam.svg, thoranam.svg
-  images/         wedding-preview.png (1200 × 630)
+  images/         wedding-preview-v2.jpg (1200 × 630)
     hero/         transparent jasmine, botanical and rear-view couple layers
   audio/          your optional licensed instrumental track
   fonts/          font licence notices or your replacement fonts
@@ -73,7 +73,7 @@ No secrets or manually configured environment variables are required. Deployment
 
 Set `wedding.site.url` to the final full address, for example `https://your-invitation-domain.com`, and rebuild. If it is blank, the build uses Vercel's automatic `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL` when available. This generates an absolute canonical URL, `og:url`, and absolute Open Graph/Twitter image URLs. Local builds can leave it blank.
 
-The included `public/images/wedding-preview.png` is a real **1200 × 630 PNG** suitable for WhatsApp previews. Replace it with another image of the same size, or regenerate the original layout after changing names or dates:
+The included `public/images/wedding-preview-v2.jpg` is a **1200 × 630 JPEG** with maroon and gold typography for WhatsApp previews. Regenerate this stationery layout after changing names or dates:
 
 ```sh
 npm run preview:image

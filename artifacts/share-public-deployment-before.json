@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-05T10:36:35.372Z",
+  "url": "https://murali-archana.vercel.app/",
+  "status": 200,
+  "headers": {
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "public, max-age=0, must-revalidate",
+    "server": "Vercel"
+  },
+  "meta": [
+    {
+      "key": "og:type",
+      "value": "website"
+    },
+    {
+      "key": "og:locale",
+      "value": "en_IN"
+    },
+    {
+      "key": "og:title",
+      "value": "Murali krishnan &amp; Archana | Wedding Invitation · 08.02.2027"
+    },
+    {
+      "key": "og:description",
+      "value": "Together with our families, we cordially invite you to celebrate our wedding and bless us as we begin our beautiful journey together. 08 February 2027 · SSKR Thirumana Mahal, Velagoundan Pudhur, Omalur."
+    },
+    {
+      "key": "og:image",
+      "value": "https://murali-archana.vercel.app/images/wedding-preview.png"
+    },
+    {
+      "key": "og:image:width",
+      "value": "1200"
+    },
+    {
+      "key": "og:image:height",
+      "value": "630"
+    },
+    {
+      "key": "og:image:alt",
+      "value": "Murali krishnan and Archana"
+    },
+    {
+      "key": "twitter:card",
+      "value": "summary_large_image"
+    },
+    {
+      "key": "twitter:title",
+      "value": "Murali krishnan &amp; Archana | Wedding Invitation · 08.02.2027"
+    },
+    {
+      "key": "twitter:description",
+      "value": "Together with our families, we cordially invite you to celebrate our wedding and bless us as we begin our beautiful journey together. 08 February 2027 · SSKR Thirumana Mahal, Velagoundan Pudhur, Omalur."
+    },
+    {
+      "key": "twitter:image",
+      "value": "https://murali-archana.vercel.app/images/wedding-preview.png"
+    },
+    {
+      "key": "og:url",
+      "value": "https://murali-archana.vercel.app"
+    }
+  ],
+  "asset": {
+    "url": "https://murali-archana.vercel.app/images/wedding-preview.png",
+    "status": 200,
+    "contentType": "image/png",
+    "contentLength": "157287",
+    "cacheControl": "public, max-age=0, must-revalidate"
+  }
+}

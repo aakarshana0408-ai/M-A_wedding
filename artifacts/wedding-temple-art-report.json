@@ -1,0 +1,28 @@
+{
+  "mode": "built-in image_gen edits",
+  "reference": "user attached wedding invitation",
+  "background": {
+    "path": "public/images/celebrations/wedding-temple-ivory.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 281636,
+    "source": "artifacts/wedding-temple-art-source.png",
+    "textFree": true
+  },
+  "ganesha": {
+    "path": "public/images/celebrations/wedding-ganesha-gold.png",
+    "width": 798,
+    "height": 1054,
+    "bytes": 854364,
+    "trueAlpha": true,
+    "source": "artifacts/wedding-ganesha-gold-source.png",
+    "crop": {
+      "x": 227,
+      "y": 45,
+      "width": 798,
+      "height": 1054,
+      "padding": 16
+    }
+  },
+  "promptSet": "artifacts/wedding-temple-art-prompts.txt"
+}

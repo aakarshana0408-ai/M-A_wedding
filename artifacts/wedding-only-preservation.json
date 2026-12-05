@@ -1,0 +1,27 @@
+{
+  "checkedExistingFiles": 92,
+  "changed": [],
+  "reception": {
+    "width": 390,
+    "height": 693,
+    "beforeSize": [
+      390,
+      693
+    ],
+    "differingPixels": 119178,
+    "maxChannelDelta": 45,
+    "rect": {
+      "x": 0,
+      "y": 90,
+      "width": 390,
+      "height": 692.953125,
+      "top": 90,
+      "right": 390,
+      "bottom": 782.953125,
+      "left": 0
+    },
+    "domAndMetricsByteIdentical": true,
+    "pixelComparisonNote": "Identical reception DOM, dimensions, text and source image. Minor screenshot rasterization differences in the three clipped artwork layers; bottom artwork is pixel-identical. Visual review found no design difference.",
+    "meanMaximumChannelDifference": 0.5988899988899989
+  }
+}

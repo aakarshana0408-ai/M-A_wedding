@@ -1,0 +1,22 @@
+Mode: built-in image_gen (edit / precise-object-edit and background-extraction). No CLI generation.
+Reference: user attached approved ivory temple wedding invitation, 1024x1536.
+
+BACKGROUND PROMPT
+Use case: precise-object-edit.
+Asset type: text-free wedding invitation background, portrait 1024 by 1536 pixels.
+Input image: the latest user-attached portrait wedding invitation is the EDIT TARGET and exact composition source of truth.
+Primary request: remove EVERY letter, numeral, all text, both clock and location icons, ALL horizontal gold divider lines/lotus ornaments, and the top central Lord Ganesha symbol. Seamlessly reconstruct the pale ivory cream parchment and softly faded temple architecture underneath the removed elements. This is artwork extraction for responsive HTML typography; leave all former text locations clean with no writing or pseudo-writing.
+Invariants: preserve the identical reference composition, positions, proportions, natural ivory-cream color and traditional texture; preserve large pale softly faded South Indian temple gopuram behind central area; white jasmine/red flower garlands with green mango leaves along top and sides; thin ornamental gold borders at left/right; four chain-hung gold oil lamps, NOT BELLS; bottom left tall brass kuthuvilakku, kalasam with coconut and jasmine, bananas and red/white flowers; bottom right short brass oil lamp with flowers/green leaves; white kolam bottom centre. Keep every decorative object exactly in the reference's location and relative size. Preserve the pale temple architectural perspective. The text-free background must have generous calm readable central region just like reference after its text is removed.
+Materials: finely illustrated traditional brass with warm gold highlights, soft natural cream paper without yellow/orange grading.
+Avoid: no text, no numerals, no letters, no watermark, no Ganesha in this background (it will be a separate asset), no clock icons, no map pins, no horizontal dividers, no added objects, no additional borders, no bells, no modern UI cards, no recropping, no alternative design.
+
+GANESHA PROMPT
+Use case: background-extraction.
+Asset type: isolated transparent gold Lord Ganesha symbol for premium traditional Tamil wedding stationery.
+Input images: Image 1 (the user-attached complete invitation with text) is the exact edit target for its small top-centre seated Lord Ganesha symbol; Image 2 is a cleaned background only and must not supply new icon geometry.
+Primary request: isolate ONLY the seated, four-armed, elephant-headed Lord Ganesha symbol from the top centre of Image 1. Preserve its exact delicate outlined form, face, crown, four hands, curved trunk, seated feet and proportions. Remove all other objects, paper, temple, flowers and text.
+Color/material enhancement requested by client: render its existing gold strokes in refined metallic antique-gold foil, subtly varying from warm deep gold in creases to champagne highlights. Golden effect should be visibly real gold rather than flat mustard, without expanding the contours or adding new elements.
+Composition: the full Ganesha alone centred on a genuinely TRANSPARENT background; a tight clean crop with a little transparent breathing room all around. High resolution crisp edges; transparency through the open line-art spaces as well.
+Constraints: no ivory paper backdrop, no gradient square, no visible halo, no cast shadow, no circle, no lotus pedestal, no extra border, no extra ornaments, no text, no extra limbs, no cartoon redesign. Keep exact original thin elegant line symbol.
+
+Post-processing: lossless alpha-preserving tight bounds crop of transparent Ganesha with 16px padding; background encoded WebP quality94 with no resizing; original PNG sources retained in artifacts.

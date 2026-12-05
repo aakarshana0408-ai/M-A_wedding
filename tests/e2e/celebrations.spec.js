@@ -9,7 +9,7 @@ import { skipIntro } from './invitation-setup'
 const phoneSizes = [[320, 568], [360, 640], [375, 667], [390, 844], [430, 932]]
 const events = [
   { id: 'reception', selector: '#celebrations', heading: 'Our Reception', day: 'SUNDAY', date: /FEBRUARY\s*07\s*2027/, dayNumber: '07', dateTime: '2027-02-07', source: 'reception-reference-clean.webp' },
-  { id: 'wedding', selector: '#wedding', heading: 'OUR WEDDING', day: 'MONDAY', date: /08\s*FEBRUARY\s*2027/, dayNumber: '08', dateTime: '2027-02-08', source: 'wedding-reference-clean.webp' },
+  { id: 'wedding', selector: '#wedding', heading: 'Our Wedding', day: 'MONDAY', date: /08\s*FEBRUARY\s*2027/, dayNumber: '08', dateTime: '2027-02-08', source: 'wedding-temple-ivory.webp' },
 ]
 
 async function openEvents(page) {
@@ -42,7 +42,7 @@ async function liveDetails(section, event) {
   await expect(section.locator('.ce-time')).toHaveText(`${configured.timeLabel} IST`)
   await expect(section.locator('.ce-time svg')).toHaveCount(1)
   await expect(section.locator('button.event-calendar')).toHaveAccessibleName(/Add .* to calendar/)
-  await expect(section.locator('.ce-venue')).toHaveText(/SSKR THIRUMANA MAHAL\s*OMALUR/)
+  await expect(section.locator('.ce-venue')).toHaveText(event.id === 'reception' ? /SSKR THIRUMANA MAHAL\s*OMALUR/ : /SSKR Thirumana Mahal\s*Omalur/)
   await expect(section.locator('.ce-venue svg')).toHaveCount(1)
   await expect(section.locator('.event-card, .ce-date-frame, .venue-qr, iframe, a')).toHaveCount(0)
   await expect(section).not.toContainText('Velagoundan')
@@ -68,11 +68,17 @@ for (const [width, height] of phoneSizes) {
       const layout = await section.evaluate((element) => {
         const canvas = element.querySelector('.ce-canvas').getBoundingClientRect()
         const textBounds = (node) => { const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect().toJSON() }
+        const inkHeight = (node) => {
+          const style = getComputedStyle(node), context = document.createElement('canvas').getContext('2d')
+          context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+          const metrics = context.measureText(node.textContent)
+          return metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent
+        }
         const details = [...element.querySelectorAll('.ce-heading, .ce-invitation-line, .ce-weekday, .ce-time, .ce-venue')].map((node) => ({
-          text: node.textContent, rect: textBounds(node), size: parseFloat(getComputedStyle(node).fontSize),
+          text: node.textContent, rect: textBounds(node), size: parseFloat(getComputedStyle(node).fontSize), inkHeight: inkHeight(node),
         }))
         const dateParts = [...element.querySelector('.ce-date time').children].map((node) => ({
-          text: node.textContent, rect: node.getBoundingClientRect().toJSON(), size: parseFloat(getComputedStyle(node).fontSize),
+          text: node.textContent, rect: node.getBoundingClientRect().toJSON(), size: parseFloat(getComputedStyle(node).fontSize), inkHeight: inkHeight(node),
         }))
         const heading = element.querySelector('.ce-heading'), style = getComputedStyle(heading)
         const timingRange = document.createRange(); timingRange.selectNodeContents(element.querySelector('.ce-time span'))
@@ -103,8 +109,8 @@ for (const [width, height] of phoneSizes) {
         expect(layout.precedingID).toBe('celebrations')
         expect(layout.followingID).toBe('venue')
       }
-      expect(layout.heading.font).toMatch(/Cormorant Garamond/i)
-      expect(layout.heading.weight).toBe('500')
+      expect(layout.heading.font).toMatch(event.id === 'reception' ? /Cormorant Garamond/i : /Wedding Invitation Script/i)
+      expect(layout.heading.weight).toBe(event.id === 'reception' ? '500' : '400')
       expect(layout.heading.style).toBe(event.id === 'reception' ? 'italic' : 'normal')
       expect(layout.heading.loaded).toBe(true)
       expect(layout.heading.size).toBeGreaterThanOrEqual(24)
@@ -120,10 +126,18 @@ for (const [width, height] of phoneSizes) {
         const centers = layout.dateParts.map((part) => (part.rect.top + part.rect.bottom) / 2)
         expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(8)
       } else {
-        expect(dominantDay.size).toBeGreaterThan(layout.heading.size * 2.2)
+        expect(dominantDay.inkHeight, '08 remains the largest actual lettering above the calligraphic heading').toBeGreaterThan(layout.details.find((part) => part.text === event.heading).inkHeight)
         for (const [partIndex, part] of layout.dateParts.entries()) {
           expect((part.rect.left + part.rect.right) / 2).toBeCloseTo((layout.canvas.left + layout.canvas.right) / 2, 0)
           if (partIndex) expect(part.rect.top, `${part.text}: date stack overlap`).toBeGreaterThanOrEqual(layout.dateParts[partIndex - 1].rect.bottom - 2)
+        }
+        const contentOrder = [
+          ...layout.details.filter((part) => part.text === 'We invite you to' || part.text === event.heading || part.text === event.day).sort((a, b) => a.rect.top - b.rect.top),
+          ...layout.dateParts,
+          ...layout.details.filter((part) => /AM|SSKR/.test(part.text)).sort((a, b) => a.rect.top - b.rect.top),
+        ]
+        for (let i = 1; i < contentOrder.length; i++) {
+          expect(contentOrder[i].rect.top, `${contentOrder[i - 1].text} and ${contentOrder[i].text} must not overlap`).toBeGreaterThanOrEqual(contentOrder[i - 1].rect.bottom - 2)
         }
       }
       for (const detail of [...layout.details, ...layout.dateParts]) {
@@ -157,6 +171,29 @@ test('desktop preserves two centered portrait invitations in the exact existing 
   }
   expect(await page.locator('main > section').evaluateAll((nodes) => nodes.map((node) => node.id || (node.classList.contains('families-section') ? 'families' : null)))).toEqual(['home', 'families', 'celebrations', 'wedding', 'venue', 'save-the-date', 'closing'])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1440)
+})
+
+test('wedding Ganesha remains a separate crisp golden illustration above the live invitation text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const [, section] = await openEvents(page)
+  await showSection(section)
+  await artworkLoaded(section)
+  const ganesha = section.locator('.ce-ganesha')
+  await expect(ganesha).toHaveCount(1)
+  await expect(ganesha).toBeVisible()
+  await expect(section.locator('.ce-heading')).toHaveText('Our Wedding')
+  const image = ganesha.locator('img')
+  await expect(image).toHaveAttribute('alt', '')
+  const source = await image.getAttribute('src')
+  const png = PNG.sync.read(await (await page.request.get(source)).body())
+  const alpha = [...png.data].filter((_, index) => index % 4 === 3)
+  expect(alpha.filter((value) => value === 0).length, 'the gold artwork has no rectangular baked background').toBeGreaterThan(png.width * png.height * .1)
+  expect(alpha.filter((value) => value > 0).length).toBeGreaterThan(png.width * png.height * .05)
+  const bounds = await image.boundingBox()
+  const invitation = await section.locator('.ce-invitation-line').boundingBox()
+  expect(png.width).toBeGreaterThan(bounds.width * 2)
+  expect(png.height).toBeGreaterThan(bounds.height * 2)
+  expect(bounds.y + bounds.height, 'Ganesha leaves clear space above the invitation line').toBeLessThanOrEqual(invitation.y + 1)
 })
 
 test('each invitation independently reveals once on scroll without changing its height', async ({ page }) => {

@@ -78,7 +78,7 @@ test('native sharing and live metadata use the corrected groom name', async ({ p
   await expect.poll(() => page.evaluate(() => window.correctedShare)).toEqual({
     title: `${groom} & Archana — Wedding Invitation`,
     text: expect.stringContaining(groom),
-    url: page.url().split('#')[0],
+    url: 'https://murali-archana.vercel.app/',
   })
   expect(await page.locator('body').innerText()).not.toContain('Muralikrishnan')
 })

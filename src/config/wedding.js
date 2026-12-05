@@ -1,8 +1,11 @@
 // All times include the explicit Indian Standard Time offset.
 // Replace public assets here; no personal photos or licensed music are assumed.
 export const wedding = {
-  // Optional: set your final HTTPS address, or let Vercel supply its production URL.
-  site: { url: '' },
+  site: {
+    url: 'https://murali-archana.vercel.app/',
+    title: 'Murali krishnan & Archana | Wedding Invitation · 07 & 08 February 2027',
+    description: 'Together with our families, we cordially invite you to celebrate our reception on 7 February and wedding on 8 February 2027 at SSKR Thirumana Mahal, Omalur, Salem, Tamil Nadu.',
+  },
   couple: { groom: 'Murali krishnan', bride: 'Archana', initials: 'M & A' },
   groom: {
     name: 'Murali krishnan',
@@ -39,6 +42,17 @@ export const wedding = {
     closing: 'Your presence and blessings will make our special day even more memorable.',
     lookingForward: 'We look forward to celebrating with you.',
     compliments: 'With best compliments from friends and relatives.',
+    share: `Together with our families, we warmly invite you to celebrate the wedding of Murali krishnan & Archana.
+
+Reception: 07 February 2027
+6:00 PM – 9:00 PM IST
+
+Wedding: 08 February 2027
+6:00 AM – 7:00 AM IST
+
+Venue: SSKR Thirumana Mahal, Omalur, Salem, Tamil Nadu.
+
+Your presence and blessings would make our celebration even more special.`,
   },
   theme: {
     maroon: '#641E2B', gold: '#C5A059', ivory: '#FFF8E7',
@@ -52,7 +66,7 @@ export const wedding = {
     thoranam: '/decorations/thoranam.svg',
     groomPortrait: null,
     bridePortrait: null,
-    preview: '/images/wedding-preview.png',
+    preview: '/images/wedding-preview-v2.jpg',
   },
   // The reference-inspired opening has its own palette; the other sections keep theirs.
   hero: {

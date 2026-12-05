@@ -4,6 +4,19 @@ import { skipIntro } from './invitation-setup'
 const phoneSizes = [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915], [430, 932]]
 const previousHeights = { 320: 160.09375, 360: 169.1875, 375: 172.71875, 390: 176.8125, 412: 184.359375, 430: 191.5625, 1440: 302.796875 }
 const title = 'Murali krishnan & Archana — Wedding Invitation'
+const invitationUrl = 'https://murali-archana.vercel.app/'
+const invitationMessage = `Together with our families, we warmly invite you to celebrate the wedding of Murali krishnan & Archana.
+
+Reception: 07 February 2027
+6:00 PM – 9:00 PM IST
+
+Wedding: 08 February 2027
+6:00 AM – 7:00 AM IST
+
+Venue: SSKR Thirumana Mahal, Omalur, Salem, Tamil Nadu.
+
+Your presence and blessings would make our celebration even more special.`
+const invitationText = `${invitationMessage}\n\n${invitationUrl}`
 const overlaps = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1
 
 async function openFooter(page, path = '/') {
@@ -134,26 +147,28 @@ test('one footer follows the unchanged closing and contains only the approved co
   expect(errors).toEqual([])
 })
 
-test('native sharing uses the exact invitation title and the current runtime URL', async ({ page }) => {
+test('native sharing sends the exact invitation message and one canonical URL to mobile share targets', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { configurable: true, value: async (payload) => { window.sharedInvitation = payload } })
   })
   const footer = await openFooter(page, '/?guest=family#footer')
   await share(page, footer)
-  const expectedUrl = page.url().split('#')[0]
-  await expect.poll(() => page.evaluate(() => window.sharedInvitation)).toEqual({ title, text: expect.any(String), url: expectedUrl })
-  expect((await page.evaluate(() => window.sharedInvitation.text)).length).toBeGreaterThan(15)
+  await expect.poll(() => page.evaluate(() => window.sharedInvitation)).toEqual({ title, text: invitationMessage, url: invitationUrl })
+  const payload = await page.evaluate(() => window.sharedInvitation)
+  expect(`${payload.text}\n\n${payload.url}`.match(/https:\/\/murali-archana\.vercel\.app\//g)).toHaveLength(1)
+  expect(payload.text).not.toContain('localhost')
+  expect(payload.text).not.toContain('guest=family')
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
-test('unsupported native sharing copies the same URL and announces success', async ({ page }) => {
+test('unsupported native sharing copies the exact WhatsApp-ready message and canonical URL and announces success', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.copiedInvitation = text } } })
   })
   const footer = await openFooter(page, '/?guest=friends#footer')
   await share(page, footer)
-  await expect.poll(() => page.evaluate(() => window.copiedInvitation)).toBe(page.url().split('#')[0])
+  await expect.poll(() => page.evaluate(() => window.copiedInvitation)).toBe(invitationText)
   await expect(page.getByRole('status')).toContainText('Invitation link copied')
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
@@ -177,7 +192,7 @@ test('native sharing errors fall back to clipboard copying', async ({ page }) =>
   })
   const footer = await openFooter(page)
   await share(page, footer)
-  await expect.poll(() => page.evaluate(() => window.copiedInvitation)).toBe(page.url().split('#')[0])
+  await expect.poll(() => page.evaluate(() => window.copiedInvitation)).toBe(invitationText)
   await expect(page.getByRole('status')).toContainText('Invitation link copied')
 })
 
@@ -192,7 +207,7 @@ test('failed copying retains an accessible manual sharing fallback and returns f
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   await expect(dialog.getByRole('textbox')).toBeFocused()
-  expect(await dialog.getByRole('textbox').inputValue()).toContain(page.url().split('#')[0])
+  expect(await dialog.getByRole('textbox').inputValue()).toBe(invitationText)
   await dialog.getByRole('button', { name: 'Done', exact: true }).focus()
   await page.keyboard.press('Tab')
   await expect(dialog.getByRole('button', { name: 'Close share invitation' })).toBeFocused()

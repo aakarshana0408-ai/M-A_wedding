@@ -1,0 +1,31 @@
+{
+  "before": {
+    "time": 0.108554,
+    "duration": 65.546213,
+    "src": "/audio/wedding-music.mp3",
+    "loop": true,
+    "counts": {
+      "plays": 1,
+      "pauses": 1,
+      "loads": 0
+    },
+    "at": 3110.5
+  },
+  "after": {
+    "time": 5.411693,
+    "same": true,
+    "paused": false,
+    "counts": {
+      "plays": 1,
+      "pauses": 1,
+      "loads": 0
+    },
+    "at": 8416.200000000186
+  },
+  "errors": [],
+  "preview": {
+    "status": 200,
+    "contentType": "image/jpeg",
+    "url": "https://murali-archana.vercel.app/images/wedding-preview-v2.jpg"
+  }
+}

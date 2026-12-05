@@ -9,7 +9,7 @@ import './celebrations.css'
 const EASE = [.22, 1, .36, 1]
 const ARTWORK = {
   reception: { src: '/images/celebrations/reception-reference-clean.webp', width: 941, height: 1672 },
-  wedding: { src: '/images/celebrations/wedding-reference-clean.webp', width: 1024, height: 1536 },
+  wedding: { src: '/images/celebrations/wedding-temple-ivory.webp', width: 1024, height: 1536 },
 }
 const PETALS = [
   { left: '6%', size: 8, duration: 15, delay: -1, drift: 9, start: -12, turn: 45 },
@@ -51,6 +51,10 @@ function useInvitationReveal(kind, reduced) {
           document.fonts?.load('500 1em "Celebrations Cormorant Garamond"'),
           document.fonts?.load('italic 500 1em "Celebrations Cormorant Garamond"'),
           image?.decode(),
+          ...(kind === 'wedding' ? [
+            document.fonts?.load('400 1em "Wedding Invitation Script"', 'Our Wedding'),
+            scope.current?.querySelector('.ce-ganesha img')?.decode(),
+          ] : []),
         ]),
         new Promise(resolve => { watchdog = setTimeout(resolve, 5000) }),
       ])
@@ -73,11 +77,13 @@ function useInvitationReveal(kind, reduced) {
         ...dividerReveal('.ce-top-divider', .16),
         ...dividerReveal('.ce-date-divider', .96),
       ] : [
+        ['.ce-ganesha', { opacity: [0, 1] }, { at: .08, duration: 1.05 }],
         ['.ce-invitation-line', { opacity: [0, 1], y: [4, 0] }, { at: .16, duration: .75 }],
         ...dividerReveal('.ce-top-divider', .26),
         ['.ce-wedding-day', { opacity: [0, 1], scale: [.985, 1] }, { at: .66, duration: .85 }],
         ['.ce-wedding-month', { opacity: [0, 1], y: [4, 0] }, { at: .86, duration: .7 }],
         ['.ce-wedding-year', { opacity: [0, 1], y: [4, 0] }, { at: 1, duration: .7 }],
+        ...dividerReveal('.ce-date-divider', 1.02),
       ]
       try {
         controls = animate([
@@ -104,6 +110,9 @@ function InvitationArtwork({ kind }) {
     {['paper', 'top', 'bottom'].map(part => <div className={`ce-art-layer ce-art-${part}`} key={part} data-ce-reveal>
       <img src={artwork.src} alt="" width={artwork.width} height={artwork.height} loading="lazy" decoding="async" />
     </div>)}
+    {kind === 'wedding' && <div className="ce-ganesha" data-ce-reveal>
+      <img src="/images/celebrations/wedding-ganesha-gold.png" alt="" width="798" height="1054" loading="lazy" decoding="async" />
+    </div>}
   </div>
 }
 
@@ -143,8 +152,16 @@ function EventTime({ event }) {
   return <p className="ce-time" data-ce-reveal><Clock3 aria-hidden="true" strokeWidth={1.3} /><span>{event.timeLabel} IST</span></p>
 }
 
-function EventVenue() {
-  return <p className="ce-venue" data-ce-reveal><MapPin aria-hidden="true" strokeWidth={1.5} /><span>{wedding.venue.name.toUpperCase()}<br />OMALUR</span></p>
+function EventVenue({ reception }) {
+  return <p className="ce-venue" data-ce-reveal><MapPin aria-hidden="true" strokeWidth={1.5} /><span>{reception ? wedding.venue.name.toUpperCase() : wedding.venue.name}<br />{reception ? 'OMALUR' : 'Omalur'}</span></p>
+}
+
+function WeddingDateRule() {
+  return <svg className="ce-divider ce-date-divider" width="500" height="52" viewBox="0 0 500 52" fill="none" aria-hidden="true" focusable="false">
+    <path className="ce-ornament-line-left" d="M0 26H244" stroke="currentColor" strokeWidth="1" />
+    <path className="ce-ornament-line-right" d="M256 26H500" stroke="currentColor" strokeWidth="1" />
+    <path className="ce-ornament-centre" d="M245 26L250 22L255 26L250 30Z" fill="currentColor" />
+  </svg>
 }
 
 function EventInvitation({ kind, event, onCalendar }) {
@@ -159,14 +176,14 @@ function EventInvitation({ kind, event, onCalendar }) {
       <div className={`ce-content ce-${kind}`}>
         {!reception && <p className="ce-invitation-line" data-ce-reveal>We invite you to</p>}
         <Divider className="ce-divider ce-top-divider" animateParts />
-        <h2 id={`ce-${kind}-title`} className={`ce-heading ce-${kind}-heading`} data-ce-reveal>{reception ? 'Our Reception' : 'OUR WEDDING'}</h2>
+        <h2 id={`ce-${kind}-title`} className={`ce-heading ce-${kind}-heading`} data-ce-reveal>{reception ? 'Our Reception' : 'Our Wedding'}</h2>
         <Divider className="ce-divider ce-heading-divider" animateParts />
         <p className="ce-weekday" data-ce-reveal>{event.day.toUpperCase()}</p>
         {reception ? <ReceptionDate event={event} onCalendar={onCalendar} /> : <WeddingDate event={event} onCalendar={onCalendar} />}
-        {reception && <Divider className="ce-divider ce-date-divider" animateParts />}
+        {reception ? <Divider className="ce-divider ce-date-divider" animateParts /> : <WeddingDateRule />}
         <EventTime event={event} />
         <Divider className="ce-divider ce-venue-divider" animateParts />
-        <EventVenue />
+        <EventVenue reception={reception} />
         <Divider className="ce-divider ce-final-divider" animateParts />
       </div>
       <CelebrationPetals running={petalsRunning} />

@@ -5,7 +5,7 @@ import { getSoundPreference, setSoundPreference } from '../lib/soundPreference'
 
 const FADE_IN_MS = 500
 
-export default function MusicToggle({ notify, playbackReady = false, soundEnabled, onSoundChange }) {
+export default function MusicToggle({ notify, playbackReady = true, soundEnabled, onSoundChange }) {
   const audio = useRef(null)
   const fadeFrame = useRef(null)
   const playbackRequest = useRef(0)
@@ -19,8 +19,11 @@ export default function MusicToggle({ notify, playbackReady = false, soundEnable
   const configured = Boolean(wedding.music.enabled && wedding.music.src)
   const available = configured && !failed
   const targetVolume = Math.min(1, Math.max(0, wedding.music.volume ?? 0.35))
+  const gestureUnlocked = useRef(false)
+  const soundAllowed = useRef(false)
   const playbackAllowed = useRef(false)
-  playbackAllowed.current = available && enabled && playbackReady
+  soundAllowed.current = available && enabled
+  playbackAllowed.current = soundAllowed.current && (playbackReady || gestureUnlocked.current)
 
   const cancelFade = useCallback(() => {
     if (fadeFrame.current !== null) cancelAnimationFrame(fadeFrame.current)
@@ -90,7 +93,9 @@ export default function MusicToggle({ notify, playbackReady = false, soundEnable
   }, [stopAudio])
 
   useEffect(() => {
-    if (available && enabled && playbackReady) startAudio()
+    // Attempt sound on the initial mount, including while the intro is loading.
+    // Video decoding and its reveal lifecycle never gate the persistent song.
+    if (available && enabled && (playbackReady || gestureUnlocked.current)) startAudio()
     else stopAudio()
     // Playback belongs to the invitation, rather than the video or visible section.
   }, [available, enabled, playbackReady, startAudio, stopAudio])
@@ -99,22 +104,37 @@ export default function MusicToggle({ notify, playbackReady = false, soundEnable
     const resumeOnGesture = event => {
       if (event.target instanceof Element && event.target.closest('.music-button')) return
       if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey)) return
+      if (!soundAllowed.current) return
+      // Retry synchronously inside the first gesture, while mobile browsers
+      // still allow it to unlock audible playback.
+      gestureUnlocked.current = true
+      playbackAllowed.current = true
+      if (audio.current?.paused) startAudio()
+    }
+    const retryWithIntro = event => {
+      if (!(event.target instanceof Element) || !event.target.matches('.wedding-intro-video')) return
+      // A blocked initial attempt may succeed once the intro is active. This
+      // never touches an already-playing song or overrides a guest's mute.
       if (playbackAllowed.current && audio.current?.paused) startAudio()
     }
     document.addEventListener('pointerdown', resumeOnGesture, true)
     document.addEventListener('touchend', resumeOnGesture, true)
     document.addEventListener('click', resumeOnGesture, true)
     document.addEventListener('keydown', resumeOnGesture, true)
+    document.addEventListener('playing', retryWithIntro, true)
     return () => {
       document.removeEventListener('pointerdown', resumeOnGesture, true)
       document.removeEventListener('touchend', resumeOnGesture, true)
       document.removeEventListener('click', resumeOnGesture, true)
       document.removeEventListener('keydown', resumeOnGesture, true)
+      document.removeEventListener('playing', retryWithIntro, true)
     }
   }, [startAudio])
 
   const updatePreference = nextEnabled => {
     setSoundPreference(nextEnabled)
+    soundAllowed.current = available && nextEnabled
+    playbackAllowed.current = soundAllowed.current && (playbackReady || gestureUnlocked.current)
     if (typeof soundEnabled !== 'boolean') setLocalSoundEnabled(nextEnabled)
     onSoundChange?.(nextEnabled)
   }
@@ -127,8 +147,8 @@ export default function MusicToggle({ notify, playbackReady = false, soundEnable
       updatePreference(false)
       return
     }
+    gestureUnlocked.current = true
     updatePreference(true)
-    playbackAllowed.current = playbackReady
     startAudio()
   }
 

@@ -7,11 +7,15 @@
   font-family: 'Celebrations Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap;
   src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2') format('woff2');
 }
+@font-face {
+  font-family: 'Wedding Invitation Script'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/countdown-great-vibes-latin-400.woff2') format('woff2');
+}
 .celebrations-section.celebrations-invitation {
   --ce-ivory: #fff9eb; --ce-maroon: #780e18; --ce-gold: #b38421;
   position: relative; display: block; padding: 0; border: 0; color: var(--ce-maroon); background: var(--ce-ivory);
 }
-.celebrations-section.ce-wedding-page { --ce-ivory: #fff1df; }
+.celebrations-section.ce-wedding-page { --ce-ivory: #fff2df; --ce-gold: #b48220; }
 .celebrations-invitation .ce-canvas {
   position: relative; isolation: isolate; container-type: inline-size; width: min(580px, 100%);
   margin-inline: auto; background: var(--ce-ivory); overflow: clip;
@@ -32,26 +36,36 @@
   line-height: 1.12; letter-spacing: .015em; white-space: nowrap;
 }
 .ce-reception-page .ce-reception-heading { top: 22%; font-style: italic; font-size: clamp(2.4rem, 12.5cqw, 4.6rem); letter-spacing: -.025em; }
-.ce-wedding-page .ce-wedding-heading { top: 25.7%; font-size: clamp(1.7rem, 8.7cqw, 3.2rem); letter-spacing: .01em; }
+.ce-wedding-page .ce-wedding-heading {
+  top: 28.3%; left: 12%; width: 76%;
+  font: 400 clamp(2.75rem, 13.8cqw, 5rem)/1.25 'Wedding Invitation Script', cursive;
+  letter-spacing: 0;
+}
+.ce-wedding-page .ce-ganesha {
+  position: absolute; top: 7.2%; left: 44.5%; width: 11%; aspect-ratio: 798 / 1054;
+  filter: drop-shadow(0 .3px .25px #a3692430);
+}
+.ce-wedding-page .ce-ganesha img { display: block; width: 100%; height: auto; }
 .celebrations-invitation .ce-divider { position: absolute; left: 24%; width: 52%; height: 5.2cqw; color: var(--ce-gold); overflow: visible; }
 .ce-reception-page .ce-top-divider { top: 18.7%; left: 30%; width: 40%; height: 4.6cqw; }
 .ce-reception-page .ce-heading-divider { top: 30.3%; }
 .ce-reception-page .ce-date-divider { top: 47.8%; left: 33%; width: 34%; height: 4.1cqw; }
 .ce-reception-page .ce-venue-divider { top: 56.5%; }
 .ce-reception-page .ce-final-divider { top: 66.9%; }
-.ce-wedding-page .ce-top-divider { top: 21.8%; left: 35%; width: 30%; height: 5cqw; }
-.ce-wedding-page .ce-heading-divider { top: 32%; }
-.ce-wedding-page .ce-venue-divider { top: 68.5%; }
-.ce-wedding-page .ce-final-divider { top: 81.6%; }
+.ce-wedding-page .ce-top-divider { top: 24.6%; left: 30%; width: 40%; height: 5cqw; }
+.ce-wedding-page .ce-heading-divider { top: 38%; left: 29%; width: 42%; }
+.ce-wedding-page .ce-date-divider { top: 65.3%; left: 34%; width: 32%; }
+.ce-wedding-page .ce-venue-divider { top: 71.9%; left: 27%; width: 46%; }
+.ce-wedding-page .ce-final-divider { top: 82.6%; left: 30%; width: 40%; }
 .celebrations-invitation .ce-weekday {
   position: absolute; left: 15%; width: 70%; margin: 0;
   color: var(--ce-maroon); font: 500 clamp(.875rem, 4.4cqw, 1.65rem)/1.3 'Celebrations Cormorant Garamond', serif;
   letter-spacing: .4em; text-indent: .4em; white-space: nowrap;
 }
 .ce-reception-page .ce-weekday { top: 35.1%; }
-.ce-wedding-page .ce-weekday { top: 36.5%; letter-spacing: .46em; text-indent: .46em; }
+.ce-wedding-page .ce-weekday { top: 41.3%; letter-spacing: .46em; text-indent: .46em; }
 .ce-wedding-page .ce-weekday::before,
-.ce-wedding-page .ce-weekday::after { content: '\25C6'; display: inline-block; padding-inline: 2.5cqw; font-size: .48em; vertical-align: .1em; }
+.ce-wedding-page .ce-weekday::after { content: '\25C7'; display: inline-block; padding-inline: 2.5cqw; color: var(--ce-gold); font-size: .65em; vertical-align: .05em; }
 .celebrations-invitation .ce-date {
   position: absolute; display: block; pointer-events: auto; min-height: 0; max-width: 100%;
   margin: 0; padding: 0; border: 0; border-radius: 0; color: var(--ce-maroon); background: transparent; box-shadow: none;
@@ -75,16 +89,16 @@
 .ce-reception-page .ce-reception-day::before { left: 0; }
 .ce-reception-page .ce-reception-day::after { right: 0; }
 .ce-reception-page .ce-reception-year { letter-spacing: .13em; text-indent: .13em; }
-.ce-wedding-page .ce-wedding-date { top: 40.5%; left: 20%; width: 60%; }
+.ce-wedding-page .ce-wedding-date { top: 45.15%; left: 20%; width: 60%; }
 .ce-wedding-page .ce-wedding-date time { display: flex; flex-direction: column; align-items: center; }
 .ce-wedding-page .ce-wedding-day {
-  display: block; font-size: clamp(5.5rem, 28cqw, 10.2rem); line-height: .8; letter-spacing: -.055em;
+  display: block; font-size: clamp(5.8rem, 29.8cqw, 10.8rem); line-height: .6; letter-spacing: -.055em;
   text-indent: -.055em; transform-origin: center;
 }
-.ce-wedding-page .ce-wedding-month { display: block; margin-top: .4cqw; font-size: clamp(1.25rem, 6.4cqw, 2.35rem); line-height: 1.08; letter-spacing: .13em; text-indent: .13em; }
-.ce-wedding-page .ce-wedding-year { display: block; margin-top: .5cqw; font-size: clamp(1rem, 4.9cqw, 1.8rem); line-height: 1.1; letter-spacing: .23em; text-indent: .23em; }
+.ce-wedding-page .ce-wedding-month { display: block; margin-top: 1cqw; font-size: clamp(1.1rem, 5.6cqw, 2.05rem); line-height: 1.08; letter-spacing: .22em; text-indent: .22em; }
+.ce-wedding-page .ce-wedding-year { display: block; margin-top: .2cqw; font-size: clamp(.9375rem, 4.8cqw, 1.75rem); line-height: 1.1; letter-spacing: .3em; text-indent: .3em; }
 .ce-wedding-page .ce-invitation-line {
-  position: absolute; top: 18%; left: 20%; width: 60%; margin: 0;
+  position: absolute; top: 20.9%; left: 20%; width: 60%; margin: 0;
   font: italic 500 clamp(.9375rem, 4.6cqw, 1.7rem)/1.2 'Celebrations Cormorant Garamond', Georgia, serif; letter-spacing: .015em;
 }
 .celebrations-invitation .ce-time {
@@ -93,7 +107,7 @@
   letter-spacing: .015em; white-space: nowrap; font-variant-numeric: lining-nums;
 }
 .ce-reception-page .ce-time { top: 51.9%; }
-.ce-wedding-page .ce-time { top: 65%; }
+.ce-wedding-page .ce-time { top: 68.3%; }
 .celebrations-invitation .ce-time svg { flex: none; width: 4.9cqw; height: 4.9cqw; color: var(--ce-gold); }
 .celebrations-invitation .ce-venue {
   position: absolute; left: 8%; width: 84%; display: flex; align-items: flex-start; justify-content: center; gap: 1.6cqw; margin: 0;
@@ -101,7 +115,7 @@
   letter-spacing: .015em; white-space: nowrap;
 }
 .ce-reception-page .ce-venue { top: 60.4%; }
-.ce-wedding-page .ce-venue { top: 73.2%; left: 12%; width: 76%; font-size: clamp(.875rem, 4.35cqw, 1.6rem); }
+.ce-wedding-page .ce-venue { top: 75.5%; left: 19%; width: 62%; font-size: clamp(.9375rem, 4.65cqw, 1.7rem); }
 .celebrations-invitation .ce-venue svg { flex: none; width: 4.2cqw; height: 4.9cqw; margin-top: .15cqw; color: var(--ce-gold); }
 .celebrations-invitation .ce-ornament-line-left,
 .celebrations-invitation .ce-ornament-line-right { transform-box: fill-box; }

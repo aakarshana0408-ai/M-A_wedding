@@ -1,9 +1,9 @@
 {
-  "holdMilliseconds": 436.69999999995343,
-  "crossfadeMilliseconds": 1570.8000000000466,
+  "holdMilliseconds": 444,
+  "crossfadeMilliseconds": 1584,
   "midpoint": {
-    "opacity": 0.288849,
-    "elapsed": 912.1999999999534,
+    "opacity": 0.273424,
+    "elapsed": 923.5,
     "artwork": [
       1,
       1,

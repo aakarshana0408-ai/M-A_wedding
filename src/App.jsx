@@ -19,7 +19,6 @@ export default function App() {
   const [heroRevealEnabled, setHeroRevealEnabled] = useState(prefersReducedMotion)
   const [heroPrepared, setHeroPrepared] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(getSoundPreference)
-  const [musicPlaybackReady, setMusicPlaybackReady] = useState(prefersReducedMotion)
   const [toast, setToast] = useState('')
   const [manualShare, setManualShare] = useState(null)
   const main = useRef(null)
@@ -31,10 +30,8 @@ export default function App() {
     timer.current = setTimeout(() => setToast(''), 4500)
   }, [])
   const prepareHero = useCallback(() => setHeroPrepared(true), [])
-  const startMusic = useCallback(() => setMusicPlaybackReady(true), [])
   const revealHero = useCallback(() => {
     setHeroRevealEnabled(true)
-    setMusicPlaybackReady(true)
   }, [])
   const completeIntro = useCallback(() => {
     setIntroVisible(false)
@@ -65,7 +62,7 @@ export default function App() {
   useEffect(() => () => clearTimeout(timer.current), [])
   const share = async () => {
     shareTrigger.current = document.activeElement
-    const result = await shareInvitation({ title: `${wedding.couple.groom} & ${wedding.couple.bride} — Wedding Invitation`, text: `With our families, we invite you to celebrate the wedding of ${wedding.couple.groom} & ${wedding.couple.bride} on ${wedding.dateLabel} at ${wedding.venue.name}.`, url: window.location.href.split('#')[0] })
+    const result = await shareInvitation({ title: `${wedding.couple.groom} & ${wedding.couple.bride} — Wedding Invitation`, text: wedding.messages.share, url: wedding.site.url })
     if (result.status === 'copied') notify('Invitation link copied')
     if (result.status === 'shared') notify('Thank you for sharing our invitation.')
     if (result.status === 'unavailable') setManualShare(result.text)
@@ -84,9 +81,9 @@ export default function App() {
     </div>
     <div className="toast-region" role="status" aria-live="polite"><AnimatePresence>{toast && <motion.div className="toast" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Check size={17} />{toast}</motion.div>}</AnimatePresence></div>
     {manualShare && <ShareDialog text={manualShare} onClose={closeShare} />}
-    {introVisible && <Opening prepared={heroPrepared} onPlaybackStart={startMusic} onReveal={revealHero} onComplete={completeIntro} />}
+    {introVisible && <Opening prepared={heroPrepared} onReveal={revealHero} onComplete={completeIntro} />}
     <div id="invitation-sound" className="persistent-sound" data-intro-active={introVisible} inert={manualShare ? true : undefined} aria-hidden={manualShare ? true : undefined}>
-      <MusicToggle notify={notify} playbackReady={musicPlaybackReady} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} />
+      <MusicToggle notify={notify} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} />
     </div>
   </>
 }

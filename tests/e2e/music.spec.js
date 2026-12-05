@@ -39,7 +39,7 @@ async function fixture(page, { preference, blockUntilGesture = true } = {}) {
     HTMLMediaElement.prototype.play = function () {
       if (this.tagName !== 'AUDIO') return originalPlay.call(this)
       window.__music.calls.push({ at: performance.now(), current: this.currentTime, volume: this.volume,
-        videoPlaying: Boolean(document.querySelector('video') && !document.querySelector('video').paused),
+        videoPlaying: Boolean(document.querySelector('video') && !document.querySelector('video').paused && document.querySelector('video').readyState >= 3),
         gesture: window.__music.gesture })
       if (blockUntilGesture && !window.__music.gesture) {
         return Promise.reject(new DOMException('Gesture required by the test browser', 'NotAllowedError'))
@@ -90,11 +90,14 @@ test('fresh visits try the local soundtrack with the muted video and recover on 
   await openPlayingIntro(page)
   await expect.poll(() => page.evaluate(() => window.__music.calls.length)).toBeGreaterThan(0)
   const attempt = await page.evaluate(() => window.__music.calls[0])
-  expect(attempt.videoPlaying).toBe(true)
   expect(attempt.gesture).toBe(false)
   expect(await video(page).evaluate((element) => element.muted)).toBe(true)
   expect(await audio(page).evaluate((element) => element.paused)).toBe(true)
+  await expect(page.locator('.music-caption')).toHaveText('Sound off')
+  await expect(page.locator('.music-button')).toHaveAttribute('aria-pressed', 'false')
   await unlockAudio(page)
+  await expect(page.locator('.music-caption')).toHaveText('Sound on')
+  await expect(page.locator('.music-button')).toHaveAttribute('aria-pressed', 'true')
   expect(await page.evaluate(() => window.__music.calls.at(-1).gesture)).toBe(true)
   await expect(intro(page)).toHaveAttribute('data-state', 'playing')
   const media = await audio(page).evaluate((element) => ({ loop: element.loop, src: element.getAttribute('src'), controls: element.controls }))
@@ -103,6 +106,45 @@ test('fresh visits try the local soundtrack with the muted video and recover on 
   const samples = await page.evaluate(() => window.__music.volume)
   expect(samples.some((sample) => sample.elapsed < 300 && sample.volume > 0 && sample.volume < .34)).toBe(true)
   expect(samples.some((sample) => sample.elapsed >= 450 && sample.elapsed <= 750 && Math.abs(sample.volume - .35) < .015)).toBe(true)
+})
+
+test('allowed autoplay starts without a guest gesture during the intro', async ({ page }) => {
+  await fixture(page, { blockUntilGesture: false })
+  await openPlayingIntro(page)
+  await expect(audio(page)).toHaveJSProperty('paused', false)
+  await expect.poll(() => audio(page).evaluate((element) => element.currentTime)).toBeGreaterThan(.04)
+  expect(await page.evaluate(() => window.__music.calls[0].gesture)).toBe(false)
+  await expect(page.locator('.music-caption')).toHaveText('Sound on')
+})
+
+test('music attempts autoplay immediately while the intro video is loading and retries on the first tap', async ({ page }) => {
+  await fixture(page)
+  let releaseVideo
+  const delayedVideo = new Promise(resolve => { releaseVideo = resolve })
+  await page.route('**/videos/wedding-intro.mp4', async route => {
+    await delayedVideo
+    await route.continue()
+  })
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(audio(page)).toHaveCount(1)
+    await expect(intro(page)).toHaveAttribute('data-state', 'playing')
+    await expect.poll(() => page.evaluate(() => window.__music.calls.length)).toBeGreaterThan(0)
+    const initialAttempt = await page.evaluate(() => window.__music.calls[0])
+    expect(initialAttempt.gesture).toBe(false)
+    expect(initialAttempt.videoPlaying).toBe(false)
+    await unlockAudio(page)
+    const attempt = await page.evaluate(() => window.__music.calls.at(-1))
+    expect(attempt.gesture).toBe(true)
+    expect(attempt.videoPlaying).toBe(false)
+    const calls = await page.evaluate(() => window.__music.calls.length)
+    releaseVideo()
+    await expect.poll(() => video(page).evaluate(element => element.currentTime)).toBeGreaterThan(.04)
+    expect(await page.evaluate(() => window.__music.calls.length)).toBe(calls)
+    await expect(audio(page)).toHaveJSProperty('paused', false)
+  } finally {
+    releaseVideo()
+  }
 })
 
 test('one audio element keeps playing across real video completion, the crossfade, hero reveal, closing and footer', async ({ page }) => {
@@ -155,19 +197,35 @@ test('one audio element keeps playing across real video completion, the crossfad
   expect(errors).toEqual([])
 })
 
-test('the saved off preference stays off through the intro and the first guest gesture', async ({ page }) => {
+test('a previous visit mute does not suppress the default-on attempt or first-tap playback', async ({ page }) => {
   await fixture(page, { preference: false })
   await openPlayingIntro(page)
-  await tapIntro(page)
-  expect(await page.evaluate(() => window.__music.calls.length)).toBe(0)
-  expect(await audio(page).evaluate((element) => element.paused)).toBe(true)
+  await expect.poll(() => page.evaluate(() => window.__music.calls.length)).toBeGreaterThan(0)
+  await unlockAudio(page)
   expect(await video(page).evaluate((element) => element.muted)).toBe(true)
+  await expect(page.locator('.music-caption')).toHaveText('Sound on')
+  // Reading or migrating stale storage is unnecessary; the new visit owns its choice.
+  expect(await page.evaluate(() => localStorage.getItem('wedding-sound-enabled'))).toBe('false')
+})
+
+test('manual mute remains respected by later intro taps, transitions, scrolling and clicks', async ({ page }) => {
+  await fixture(page)
+  await openPlayingIntro(page)
+  await unlockAudio(page)
+  await page.getByRole('button', { name: 'Pause background music', exact: true }).click()
+  await expect(audio(page)).toHaveJSProperty('paused', true)
+  const calls = await page.evaluate(() => window.__music.calls.length)
+  const position = await audio(page).evaluate(element => element.currentTime)
+  await tapIntro(page)
   await page.getByRole('button', { name: 'Skip intro', exact: true }).click()
   await expect(intro(page)).toHaveCount(0, { timeout: 3000 })
   await page.locator('#footer').scrollIntoViewIfNeeded()
+  await page.locator('.ft-initials').click()
   await expect(page.getByRole('button', { name: 'Play background music', exact: true })).toBeVisible()
-  expect(await page.evaluate(() => window.__music.calls.length)).toBe(0)
-  expect(await page.evaluate(() => localStorage.getItem('wedding-sound-enabled'))).toBe('false')
+  expect(await page.evaluate(() => window.__music.calls.length)).toBe(calls)
+  await expect(audio(page)).toHaveJSProperty('paused', true)
+  expect(await audio(page).evaluate(element => element.currentTime)).toBeCloseTo(position, 2)
+  await expect(page.locator('.music-caption')).toHaveText('Sound off')
 })
 
 test('the existing sound toggle pauses and resumes the same track from its current position', async ({ page }) => {
@@ -183,13 +241,12 @@ test('the existing sound toggle pauses and resumes the same track from its curre
     return element.currentTime
   })
   expect(pausedAt).toBeGreaterThan(.1)
-  expect(await page.evaluate(() => localStorage.getItem('wedding-sound-enabled'))).toBe('false')
   await expect(audio(page)).toHaveJSProperty('paused', true)
   await page.getByRole('button', { name: 'Play background music', exact: true }).click()
   await expect(audio(page)).toHaveJSProperty('paused', false)
   await expect.poll(() => audio(page).evaluate((element) => element.currentTime)).toBeGreaterThan(pausedAt)
   expect(await audio(page).evaluate((element) => element === window.__toggleAudio)).toBe(true)
-  expect(await page.evaluate(() => localStorage.getItem('wedding-sound-enabled'))).toBe('true')
+  await expect(page.locator('.music-caption')).toHaveText('Sound on')
 })
 
 test('reduced-motion entry still uses one playable soundtrack without requiring a video', async ({ page }) => {
