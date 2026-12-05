@@ -1,0 +1,92 @@
+[
+  {
+    "viewport": 320,
+    "height": 480,
+    "overflow": false,
+    "headings": [
+      "OUR RECEPTION",
+      "OUR WEDDING"
+    ],
+    "receptionFrame": 1,
+    "weddingFrames": 0,
+    "weddingDate": [
+      {
+        "text": "08",
+        "size": "89.6px",
+        "color": "rgb(120, 14, 24)"
+      },
+      {
+        "text": "FEBRUARY",
+        "size": "19.84px",
+        "color": "rgb(120, 14, 24)"
+      },
+      {
+        "text": "2027",
+        "size": "16px",
+        "color": "rgb(120, 14, 24)"
+      }
+    ],
+    "artwork": "/images/celebrations/combined-reference-clean.webp",
+    "errors": []
+  },
+  {
+    "viewport": 390,
+    "height": 585,
+    "overflow": false,
+    "headings": [
+      "OUR RECEPTION",
+      "OUR WEDDING"
+    ],
+    "receptionFrame": 1,
+    "weddingFrames": 0,
+    "weddingDate": [
+      {
+        "text": "08",
+        "size": "109.2px",
+        "color": "rgb(120, 14, 24)"
+      },
+      {
+        "text": "FEBRUARY",
+        "size": "24.18px",
+        "color": "rgb(120, 14, 24)"
+      },
+      {
+        "text": "2027",
+        "size": "19.5px",
+        "color": "rgb(120, 14, 24)"
+      }
+    ],
+    "artwork": "/images/celebrations/combined-reference-clean.webp",
+    "errors": []
+  },
+  {
+    "viewport": 430,
+    "height": 645,
+    "overflow": false,
+    "headings": [
+      "OUR RECEPTION",
+      "OUR WEDDING"
+    ],
+    "receptionFrame": 1,
+    "weddingFrames": 0,
+    "weddingDate": [
+      {
+        "text": "08",
+        "size": "120.4px",
+        "color": "rgb(120, 14, 24)"
+      },
+      {
+        "text": "FEBRUARY",
+        "size": "26.66px",
+        "color": "rgb(120, 14, 24)"
+      },
+      {
+        "text": "2027",
+        "size": "21.5px",
+        "color": "rgb(120, 14, 24)"
+      }
+    ],
+    "artwork": "/images/celebrations/combined-reference-clean.webp",
+    "errors": []
+  }
+]

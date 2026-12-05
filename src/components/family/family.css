@@ -1,0 +1,52 @@
+@font-face {
+  font-family: 'Family Cinzel'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/family-cinzel-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Family Script'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/countdown-great-vibes-latin-400.woff2') format('woff2');
+}
+.families-section.family-stationery {
+  --fa-ivory: #faf3e4; --fa-green: #24452d; --fa-gold: #ae8b35; --fa-gold-ink: #886817;
+  display: block; position: relative; padding: 0; border: 0; overflow: visible; color: var(--fa-green); background: var(--fa-ivory);
+}
+.family-stationery .fa-canvas { position: relative; isolation: isolate; container-type: inline-size; width: min(580px, 100%); aspect-ratio: 390 / 710; margin-inline: auto; background: var(--fa-ivory); }
+.family-stationery .fa-art { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+.family-stationery .fa-art img { display: block; width: 100%; height: auto; mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 82%); }
+.family-stationery .fa-arch { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; color: var(--fa-gold); pointer-events: none; }
+.family-stationery .fa-landscape { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; height: 30cqw; overflow: clip; pointer-events: none; mask-image: linear-gradient(to bottom, transparent, #000 25%); }
+.family-stationery .fa-landscape img { position: absolute; bottom: 0; width: 100%; height: auto; }
+.family-stationery .fa-content { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; padding: 12cqw 12cqw 28cqw; text-align: center; }
+.family-stationery .fa-top-lotus { flex: none; width: 10cqw; height: 5.2cqw; color: var(--fa-gold); margin-bottom: 1.3cqw; }
+.family-stationery .fa-top-lotus path { stroke-width: 1.8; }
+.family-stationery .fa-eyebrow { color: var(--fa-green); font: 400 clamp(.5625rem, 2.55cqw, .95rem)/1.4 'Family Cinzel', serif; letter-spacing: .15em; white-space: nowrap; }
+.family-stationery .fa-divider { display: flex; flex: none; align-items: center; justify-content: center; gap: 1.8cqw; width: 38cqw; max-width: 100%; height: 3.6cqw; color: var(--fa-gold); }
+.family-stationery .fa-divider > span { flex: 1; height: 1px; background: currentColor; opacity: .8; }
+.family-stationery .fa-divider > svg { flex: none; width: 6cqw; height: 3.6cqw; }
+.family-stationery .fa-divider > .fa-diamond { width: 1.6cqw; height: 1.6cqw; }
+.family-stationery .fa-top-line { width: 46cqw; height: 1.6cqw; margin: 1.8cqw 0 2.6cqw; }
+.family-stationery .fa-heading { width: 100%; max-width: none; margin: 0; color: var(--fa-green); font: 500 clamp(1.9rem, 8.2cqw, 3.25rem)/1.05 var(--font-serif); letter-spacing: -.025em; }
+.family-stationery .fa-heading > span { display: block; }
+.family-stationery .fa-heading > .fa-heading-line { display: flex; justify-content: center; align-items: baseline; gap: 1.2cqw; }
+.family-stationery .fa-heading em { color: var(--fa-gold-ink); font: 400 1.36em/1 'Family Script', cursive; letter-spacing: 0; padding: .05em .06em .03em; }
+.family-stationery .fa-heading-divider { width: 25cqw; height: 1.6cqw; margin: 1.8cqw 0 2.3cqw; }
+.family-stationery .fa-invitation { width: 100%; margin: 0 0 4.1cqw; color: var(--fa-green); font: italic 400 clamp(.8125rem, 3.6cqw, 1.375rem)/1.35 var(--font-serif); }
+.family-stationery .fa-family { width: 100%; }
+.family-stationery .fa-family-label { display: flex; align-items: center; justify-content: center; gap: 1.8cqw; color: var(--fa-gold-ink); font: 400 clamp(.625rem, 2.8cqw, 1.1rem)/1.4 'Family Cinzel', serif; letter-spacing: .13em; white-space: nowrap; }
+.family-stationery .fa-label-branch { flex: 0 0 8.8cqw; width: 8.8cqw; height: 2cqw; color: var(--fa-gold); }
+.family-stationery .fa-label-branch-right { transform: scaleX(-1); }
+.family-stationery .fa-parents { margin: 1.5cqw 0 0; color: var(--fa-green); font: 500 clamp(1.5rem, 6.7cqw, 2.75rem)/1 var(--font-serif); letter-spacing: -.015em; }
+.family-stationery .fa-name { display: block; font: inherit; }
+.family-stationery .fa-ampersand { display: block; color: var(--fa-gold-ink); font: italic 400 .66em/1 var(--font-serif); }
+.family-stationery .fa-address { display: flex; align-items: center; justify-content: center; gap: 1.5cqw; margin: 1.5cqw 0 0; color: var(--fa-green); font: italic 400 clamp(.8125rem, 3.5cqw, 1.35rem)/1.3 var(--font-serif); }
+.family-stationery .fa-address svg { flex: none; width: 3.3cqw; height: 3.9cqw; color: var(--fa-gold); fill: var(--fa-gold); }
+.family-stationery .fa-address svg circle { fill: var(--fa-ivory); stroke: none; }
+.family-stationery .fa-between { margin-block: 2cqw; }
+.family-stationery .fa-after { margin: 2cqw 0 2.3cqw; }
+.family-stationery .fa-closing { margin: 0; color: var(--fa-green); font: 500 clamp(.875rem, 3.7cqw, 1.5rem)/1.4 var(--font-serif); }
+.family-stationery .fa-bottom-line { width: 44cqw; margin-top: 2cqw; }
+.family-stationery[data-reveal='waiting'] [data-family-reveal] { opacity: 0; }
+.family-stationery[data-reveal='complete'] [data-family-reveal] { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .family-stationery [data-family-reveal] { opacity: 1 !important; transform: none !important; }
+}

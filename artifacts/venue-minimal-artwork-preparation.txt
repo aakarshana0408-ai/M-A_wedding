@@ -1,0 +1,12 @@
+Mode: built-in image_gen, precise-object-edit of the existing venue background.
+Input: public/images/venue/divine-hands-lotus-background.webp
+Selected output: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-8353a6a7-86e7-4ce0-bb34-6af36fed6f0d.png
+Project asset: public/images/venue/divine-hands-lotus-no-top-ornaments.webp
+The top bells, garlands, ornamental arch and floral filigree were removed from the image itself. The original asset remains on disk. Post-edit processing was limited to WebP format conversion.
+
+Final prompt:
+Use case: precise-object-edit.
+Edit target: the single local reference image provided, the existing wedding venue background at 941x1672 pixels.
+Make ONE strictly localized change: remove every hanging brass bell (all six), all their orange/pink/yellow flower garlands, the entire gold ornamental arch including its thin curved side edges near the wrists, and all gold floral filigree at the TOP of the image. Replace ONLY those removed decorations with seamless empty warm ivory parchment matching the surrounding existing grain, texture and colour. No visible patches, gradients, hard mask edges or borders.
+Hard invariants: retain the exact original canvas dimensions, framing and aspect ratio. Preserve the blue divine groom's hand with rudraksha beads and the bride's henna hand, bangles and sari EXACTLY as they are. Preserve all pink lotus blossoms, botanical plants and the whole lower half EXACTLY as they are. Do not move, redraw, recolour, resize, fade, brighten, soften or reinterpret any hand, flower or plant. Preserve the existing parchment everywhere outside the removed top ornaments. The hands will remain faded by the website's existing CSS, so DO NOT fade them in this asset.
+The finished image should look identical to the input with the top ornaments carefully erased and inpainted. No new artwork, no text, no pin, no heading, no hall, no QR frame, no extra flowers or replacement ornaments. Do not crop the image or any artwork.

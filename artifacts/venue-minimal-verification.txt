@@ -1,0 +1,19 @@
+Venue simplification
+
+Changes:
+- Edited the background image itself to erase all six brass bells, colourful garlands, gold ornamental arch and top floral filigree, replacing the removed areas with matching parchment. No CSS crop or hidden unrelated element is used to remove them. The original source is retained; the new asset is public/images/venue/divine-hands-lotus-no-top-ornaments.webp.
+- Heading is now exactly Venue in the existing maroon calligraphy. The location pin and Join us at remain.
+- Removed the former responsive bell-clearance gap, reduced the heading modestly and tightened the remaining heading margin. The section is shorter at every tested phone width.
+- Retained the hand fade, marriage-hall SVG, name/address, QR frame/ornaments, 144px QR, caption, flowers, closing message and 1.75-second reveal.
+- QR component, QR frame SVG, QR styles, hall SVG, central configuration and all other invitation sections have unchanged source hashes.
+
+Validation:
+- 44 venue and wedding browser checks passed, including six phone layouts, source image proportions, exact heading, real QR screenshot decoding and white quiet zone, caption tap/keyboard Maps navigation, once/reduced reveal, calendars, sharing, countdown and Axe accessibility.
+- After the final two-pixel spacing adjustment, independently rechecked every phone width against its previous height and decoded the final displayed QR again. All are strictly shorter, with no horizontal overflow or page errors.
+- Final width -> height:320->570.297px;360->576.234px;375->581.266px;390->589.609px;412->603.656px;430->615.094px.
+- Actual source and 390px rendering visually inspected: no top bells/garlands/arch/filigree, seamless parchment, retained hands and floral artwork, intact QR ornamental border.
+- Final production build passed and contains the edited background asset.
+
+Final mobile preview: artifacts/venue-minimal-final-390.png
+Background asset: public/images/venue/divine-hands-lotus-no-top-ornaments.webp
+Built-in imagegen mode, source path and exact edit prompt: artifacts/venue-minimal-artwork-preparation.txt

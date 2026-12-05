@@ -1,0 +1,3 @@
+/* Keep the existing control above the intro and the closing stationery. */
+.persistent-sound .music-control { z-index: 122; }
+.persistent-sound[data-intro-active='true'] .music-control { z-index: 201; }

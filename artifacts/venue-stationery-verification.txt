@@ -1,0 +1,25 @@
+Dedicated common wedding venue section
+
+Implementation:
+- Replaced the existing large two-column venue presentation with a compact stationery composition immediately after the combined celebrations.
+- Live headings: JOIN US AT / The Wedding Venue, with Venue in the existing locally hosted Great Vibes calligraphy font.
+- Venue name and three address lines come from src/config/wedding.js. The existing temporary Maps URL remains the single destination for both QR encoding and its enclosing link.
+- Small ornamental pin, thin architectural double border, subtle corner botanicals, lotus divider, faint existing kolam and ivory parchment texture.
+- One maroon/gold ornamental QR panel: 144px SVG generated with qrcode.react, error correction M, four-module white quiet zone, no embedded image or modules covered by ornaments. Caption: Scan or Tap for Directions. Accessible label includes the visible caption and destination. Entire panel supports pointer and keyboard navigation.
+- Coordinated once-only scroll reveal lasts 1.45 seconds. QR fades in once with its panel. Reduced motion displays the completed design immediately.
+- Natural content height; no viewport-height rules, iframe, large map or temple illustration.
+
+Validation:
+- Final production rendering at 390x844: section height 479.609375px, no horizontal overflow; previous section #celebrations, next section .closing-section.
+- Browser checks cover 320x568, 360x640, 375x667, 390x844, 412x915, 430x932 and desktop 1440x1000.
+- 62 unique browser checks passed across desktop/mobile: venue layout/live copy, QR decoding and white quiet zone, pointer/keyboard destination, reveal/reduced motion/no layout shift, combined celebrations, calendars, sharing, countdown and accessibility.
+- Actual 144px QR screenshot decodes to wedding.venue.mapsUrl. The SVG viewBox is 49x49; black modules occupy x4,y4,width41,height41, preserving four full white modules on each side.
+- Production smoke test: final build renders correctly, QR decodes at actual display size, no page errors or failed asset requests.
+- All five unit tests passed. Final npm run build passed.
+- App, global CSS, opening hero, family, combined celebrations and countdown source hashes are unchanged. Existing closing and footer implementations are preserved. Only venue implementation/configuration and relevant tests changed.
+
+Final mobile preview: artifacts/venue-production-final-390.png
+Main implementation: src/components/venue/Venue.jsx
+Venue styles: src/components/venue/venue.css
+QR implementation: src/components/venue/VenueQRCode.jsx
+Shared destination and address: src/config/wedding.js

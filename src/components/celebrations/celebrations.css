@@ -1,0 +1,145 @@
+/* These two portrait invitations share type and ornaments, while retaining their own composition. */
+@font-face {
+  font-family: 'Celebrations Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Celebrations Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap;
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+}
+.celebrations-section.celebrations-invitation {
+  --ce-ivory: #fff9eb; --ce-maroon: #780e18; --ce-gold: #b38421;
+  position: relative; display: block; padding: 0; border: 0; color: var(--ce-maroon); background: var(--ce-ivory);
+}
+.celebrations-section.ce-wedding-page { --ce-ivory: #fff1df; }
+.celebrations-invitation .ce-canvas {
+  position: relative; isolation: isolate; container-type: inline-size; width: min(580px, 100%);
+  margin-inline: auto; background: var(--ce-ivory); overflow: clip;
+}
+.ce-reception-page .ce-canvas { aspect-ratio: 941 / 1672; }
+.ce-wedding-page .ce-canvas { aspect-ratio: 2 / 3; }
+.celebrations-invitation .ce-artwork,
+.celebrations-invitation .ce-art-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.celebrations-invitation .ce-art-layer img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Adjacent bands use the same unscaled image, preserving every painted detail at rest. */
+.celebrations-invitation .ce-art-top { clip-path: inset(0 0 80%); }
+.celebrations-invitation .ce-art-paper { clip-path: inset(20% 0 29%); }
+.celebrations-invitation .ce-art-bottom { clip-path: inset(71% 0 0); }
+.celebrations-invitation .ce-content { position: absolute; inset: 0; z-index: 2; text-align: center; pointer-events: none; }
+.celebrations-invitation .ce-heading {
+  position: absolute; left: 8%; width: 84%; margin: 0; padding: 0;
+  color: var(--ce-maroon); font-family: 'Celebrations Cormorant Garamond', Georgia, serif; font-weight: 500; font-style: normal;
+  line-height: 1.12; letter-spacing: .015em; white-space: nowrap;
+}
+.ce-reception-page .ce-reception-heading { top: 22%; font-style: italic; font-size: clamp(2.4rem, 12.5cqw, 4.6rem); letter-spacing: -.025em; }
+.ce-wedding-page .ce-wedding-heading { top: 25.7%; font-size: clamp(1.7rem, 8.7cqw, 3.2rem); letter-spacing: .01em; }
+.celebrations-invitation .ce-divider { position: absolute; left: 24%; width: 52%; height: 5.2cqw; color: var(--ce-gold); overflow: visible; }
+.ce-reception-page .ce-top-divider { top: 18.7%; left: 30%; width: 40%; height: 4.6cqw; }
+.ce-reception-page .ce-heading-divider { top: 30.3%; }
+.ce-reception-page .ce-date-divider { top: 47.8%; left: 33%; width: 34%; height: 4.1cqw; }
+.ce-reception-page .ce-venue-divider { top: 56.5%; }
+.ce-reception-page .ce-final-divider { top: 66.9%; }
+.ce-wedding-page .ce-top-divider { top: 21.8%; left: 35%; width: 30%; height: 5cqw; }
+.ce-wedding-page .ce-heading-divider { top: 32%; }
+.ce-wedding-page .ce-venue-divider { top: 68.5%; }
+.ce-wedding-page .ce-final-divider { top: 81.6%; }
+.celebrations-invitation .ce-weekday {
+  position: absolute; left: 15%; width: 70%; margin: 0;
+  color: var(--ce-maroon); font: 500 clamp(.875rem, 4.4cqw, 1.65rem)/1.3 'Celebrations Cormorant Garamond', serif;
+  letter-spacing: .4em; text-indent: .4em; white-space: nowrap;
+}
+.ce-reception-page .ce-weekday { top: 35.1%; }
+.ce-wedding-page .ce-weekday { top: 36.5%; letter-spacing: .46em; text-indent: .46em; }
+.ce-wedding-page .ce-weekday::before,
+.ce-wedding-page .ce-weekday::after { content: '\25C6'; display: inline-block; padding-inline: 2.5cqw; font-size: .48em; vertical-align: .1em; }
+.celebrations-invitation .ce-date {
+  position: absolute; display: block; pointer-events: auto; min-height: 0; max-width: 100%;
+  margin: 0; padding: 0; border: 0; border-radius: 0; color: var(--ce-maroon); background: transparent; box-shadow: none;
+  font: 500 1rem/1 'Celebrations Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; white-space: nowrap;
+  transition: color .2s ease;
+}
+.celebrations-invitation .ce-date:hover { color: #a12f24; background: transparent; }
+.celebrations-invitation .ce-date:focus-visible { outline: 1px solid var(--ce-gold); outline-offset: 6px; }
+.ce-reception-page .ce-reception-date { top: 39.1%; left: 11.5%; width: 77%; }
+.ce-reception-page .ce-reception-date time { display: grid; grid-template-columns: 1.12fr 1fr .96fr; align-items: center; gap: 2.8cqw; }
+.ce-reception-page .ce-date-side {
+  display: grid; place-items: center; height: 11cqw; border-block: 1px solid var(--ce-gold);
+  font-size: clamp(.875rem, 4.6cqw, 1.7rem); letter-spacing: .035em;
+}
+.ce-reception-page .ce-reception-day {
+  position: relative; display: block; padding-inline: 3cqw;
+  font-size: clamp(3.8rem, 18.8cqw, 6.9rem); line-height: .95; letter-spacing: -.055em; text-indent: -.055em;
+}
+.ce-reception-page .ce-reception-day::before,
+.ce-reception-page .ce-reception-day::after { content: ''; position: absolute; top: 3%; bottom: 3%; width: 1px; background: var(--ce-gold); }
+.ce-reception-page .ce-reception-day::before { left: 0; }
+.ce-reception-page .ce-reception-day::after { right: 0; }
+.ce-reception-page .ce-reception-year { letter-spacing: .13em; text-indent: .13em; }
+.ce-wedding-page .ce-wedding-date { top: 40.5%; left: 20%; width: 60%; }
+.ce-wedding-page .ce-wedding-date time { display: flex; flex-direction: column; align-items: center; }
+.ce-wedding-page .ce-wedding-day {
+  display: block; font-size: clamp(5.5rem, 28cqw, 10.2rem); line-height: .8; letter-spacing: -.055em;
+  text-indent: -.055em; transform-origin: center;
+}
+.ce-wedding-page .ce-wedding-month { display: block; margin-top: .4cqw; font-size: clamp(1.25rem, 6.4cqw, 2.35rem); line-height: 1.08; letter-spacing: .13em; text-indent: .13em; }
+.ce-wedding-page .ce-wedding-year { display: block; margin-top: .5cqw; font-size: clamp(1rem, 4.9cqw, 1.8rem); line-height: 1.1; letter-spacing: .23em; text-indent: .23em; }
+.ce-wedding-page .ce-invitation-line {
+  position: absolute; top: 18%; left: 20%; width: 60%; margin: 0;
+  font: italic 500 clamp(.9375rem, 4.6cqw, 1.7rem)/1.2 'Celebrations Cormorant Garamond', Georgia, serif; letter-spacing: .015em;
+}
+.celebrations-invitation .ce-time {
+  position: absolute; left: 12%; width: 76%; display: flex; align-items: center; justify-content: center; gap: 1.9cqw; margin: 0;
+  color: var(--ce-maroon); font: 500 clamp(.9375rem, 4.65cqw, 1.7rem)/1.25 'Celebrations Cormorant Garamond', Georgia, serif;
+  letter-spacing: .015em; white-space: nowrap; font-variant-numeric: lining-nums;
+}
+.ce-reception-page .ce-time { top: 51.9%; }
+.ce-wedding-page .ce-time { top: 65%; }
+.celebrations-invitation .ce-time svg { flex: none; width: 4.9cqw; height: 4.9cqw; color: var(--ce-gold); }
+.celebrations-invitation .ce-venue {
+  position: absolute; left: 8%; width: 84%; display: flex; align-items: flex-start; justify-content: center; gap: 1.6cqw; margin: 0;
+  color: var(--ce-maroon); font: 500 clamp(.9375rem, 4.6cqw, 1.7rem)/1.28 'Celebrations Cormorant Garamond', Georgia, serif;
+  letter-spacing: .015em; white-space: nowrap;
+}
+.ce-reception-page .ce-venue { top: 60.4%; }
+.ce-wedding-page .ce-venue { top: 73.2%; left: 12%; width: 76%; font-size: clamp(.875rem, 4.35cqw, 1.6rem); }
+.celebrations-invitation .ce-venue svg { flex: none; width: 4.2cqw; height: 4.9cqw; margin-top: .15cqw; color: var(--ce-gold); }
+.celebrations-invitation .ce-ornament-line-left,
+.celebrations-invitation .ce-ornament-line-right { transform-box: fill-box; }
+.celebrations-invitation .ce-ornament-line-left { transform-origin: right center; }
+.celebrations-invitation .ce-ornament-line-right { transform-origin: left center; }
+.celebrations-invitation[data-reveal-state='waiting'] [data-ce-reveal],
+.celebrations-invitation[data-reveal-state='waiting'] .ce-ornament-centre,
+.celebrations-invitation[data-reveal-state='waiting'] .ce-ornament-line-left,
+.celebrations-invitation[data-reveal-state='waiting'] .ce-ornament-line-right { opacity: 0; }
+.celebrations-invitation[data-reveal-state='complete'] [data-ce-reveal],
+.celebrations-invitation[data-reveal-state='complete'] .ce-ornament-centre,
+.celebrations-invitation[data-reveal-state='complete'] .ce-ornament-line-left,
+.celebrations-invitation[data-reveal-state='complete'] .ce-ornament-line-right { opacity: 1 !important; transform: none !important; }
+.celebrations-invitation .ce-petals { position: absolute; inset: 0; z-index: 1; overflow: clip; pointer-events: none; }
+.celebrations-invitation .ce-petal {
+  position: absolute; top: -18px; left: var(--ce-petal-left); width: var(--ce-petal-size); height: calc(var(--ce-petal-size) * 1.25);
+  opacity: 0; will-change: transform, opacity; animation: ce-petal-fall var(--ce-petal-duration) var(--ce-petal-delay) linear infinite; animation-play-state: paused;
+}
+.celebrations-invitation .ce-petals[data-running='true'] .ce-petal { animation-play-state: running; }
+.celebrations-invitation .ce-petal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@keyframes ce-petal-fall {
+  0% { opacity: 0; transform: translate3d(0, -18px, 0) rotate(var(--ce-petal-start)); }
+  9% { opacity: .4; }
+  48% { transform: translate3d(calc(var(--ce-petal-drift) * -.35), calc(78cqw + 18px), 0) rotate(calc(var(--ce-petal-start) + 14deg)); }
+  82% { opacity: .3; }
+  100% { opacity: 0; transform: translate3d(var(--ce-petal-drift), calc(180cqw + 36px), 0) rotate(var(--ce-petal-turn)); }
+}
+@media (max-width: 600px) {
+  .ce-reception-page .ce-canvas {
+    width: min(100%, calc(100vh * 941 / 1672));
+    width: min(100%, calc(100svh * 941 / 1672));
+    min-width: min(320px, 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebrations-invitation [data-ce-reveal], .celebrations-invitation .ce-ornament-centre,
+  .celebrations-invitation .ce-ornament-line-left, .celebrations-invitation .ce-ornament-line-right { opacity: 1 !important; transform: none !important; }
+  .celebrations-invitation .ce-petals { display: none; }
+  .celebrations-invitation .ce-petal { animation: none; }
+  .celebrations-invitation .ce-date { transition: none; }
+}

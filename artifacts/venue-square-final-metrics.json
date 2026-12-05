@@ -1,0 +1,57 @@
+{
+  "viewport": 390,
+  "section": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 495.828125,
+    "top": 0,
+    "right": 390,
+    "bottom": 495.828125,
+    "left": 0
+  },
+  "pinCount": 0,
+  "heading": "Venue",
+  "box": {
+    "x": 98,
+    "y": 214.46875,
+    "width": 194,
+    "height": 194,
+    "top": 214.46875,
+    "right": 292,
+    "bottom": 408.46875,
+    "left": 98
+  },
+  "inner": {
+    "x": 106,
+    "y": 222.46875,
+    "width": 178,
+    "height": 178,
+    "top": 222.46875,
+    "right": 284,
+    "bottom": 400.46875,
+    "left": 106
+  },
+  "qr": {
+    "x": 106,
+    "y": 222.46875,
+    "width": 178,
+    "height": 178,
+    "top": 222.46875,
+    "right": 284,
+    "bottom": 400.46875,
+    "left": 106
+  },
+  "margins": {
+    "top": 8,
+    "right": 8,
+    "bottom": 8,
+    "left": 8
+  },
+  "innerPadding": "0px",
+  "captionGap": 8,
+  "overflow": false,
+  "url": "https://www.google.com/maps/search/?api=1&query=SSKR+Thirumana+Mahal+Velagoundan+Pudhur+Omalur",
+  "tapDestination": "https://www.google.com/maps/search/?api=1&query=SSKR+Thirumana+Mahal+Velagoundan+Pudhur+Omalur",
+  "errors": []
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "viewport": 320,
+    "height": 523.75,
+    "overflow": false,
+    "sectionCount": 1,
+    "position": 6,
+    "mainSections": 6,
+    "paperMask": "none",
+    "artwork": "/images/closing/reference-stationery.webp",
+    "bodyFont": "500 13.76px / 17.6128px \"Cormorant Garamond\", Georgia, serif",
+    "errors": []
+  },
+  {
+    "viewport": 390,
+    "height": 638.3125,
+    "overflow": false,
+    "sectionCount": 1,
+    "position": 6,
+    "mainSections": 6,
+    "paperMask": "none",
+    "artwork": "/images/closing/reference-stationery.webp",
+    "bodyFont": "500 16.77px / 21.4656px \"Cormorant Garamond\", Georgia, serif",
+    "errors": []
+  },
+  {
+    "viewport": 430,
+    "height": 703.78125,
+    "overflow": false,
+    "sectionCount": 1,
+    "position": 6,
+    "mainSections": 6,
+    "paperMask": "none",
+    "artwork": "/images/closing/reference-stationery.webp",
+    "bodyFont": "500 18.49px / 23.6672px \"Cormorant Garamond\", Georgia, serif",
+    "errors": []
+  }
+]

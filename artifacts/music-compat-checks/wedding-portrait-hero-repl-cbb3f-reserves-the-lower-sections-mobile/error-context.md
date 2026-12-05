@@ -1,0 +1,236 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: wedding.spec.js >> portrait hero replaces the gate, loads its artwork, and preserves the lower sections
+- Location: tests\e2e\wedding.spec.js:20:1
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - link "Skip to invitation" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - main [ref=e5]:
+      - region "Muralikrishnan & Archana" [ref=e6]:
+        - generic [ref=e7]:
+          - group "With divine blessings of Shiva and Parvati, Ganesha, and Murugan" [ref=e8]
+          - img "Muralikrishnan and Archana's custom intertwined gold MA monogram" [ref=e117]
+          - generic [ref=e118]:
+            - paragraph [ref=e119]: THE WEDDING OF
+            - heading "Muralikrishnan & Archana" [level=1] [ref=e120]:
+              - generic [ref=e121]: Muralikrishnan
+              - generic [ref=e123]: "&"
+              - generic [ref=e124]: Archana
+          - generic [ref=e126]:
+            - time [ref=e127]:
+              - generic [ref=e128]: Monday, 08 February 2027
+              - generic [aria-hidden] [ref=e129]: Monday
+              - generic [aria-hidden] [ref=e130]:
+                - generic [ref=e131]: Feb
+                - generic [ref=e135]: "08"
+                - generic [ref=e139]: "2027"
+            - paragraph [ref=e144]: Omalur, Tamil Nadu
+          - generic [ref=e145]:
+            - img "A Tamil bride in a golden silk saree and jasmine braid and a groom in an ivory veshti seated together, viewed from behind." [ref=e148]
+            - button "Continue to invitation" [ref=e149] [cursor=pointer]
+      - region "Together with our Families" [ref=e152]:
+        - generic [ref=e154]:
+          - paragraph [ref=e159]: A UNION OF HEARTS & FAMILIES
+          - heading "Together with our Families" [level=2] [ref=e165]:
+            - generic [ref=e166]: Together with
+            - generic [ref=e167]:
+              - text: our
+              - emphasis [ref=e168]: Families
+          - paragraph [ref=e174]: With the blessings of our parents, we warmly invite you to celebrate our wedding.
+          - group "GROOM'S FAMILY" [ref=e175]:
+            - paragraph [ref=e176]:
+              - generic [ref=e179]: GROOM'S FAMILY
+            - heading "V. Gnanavel & S. Usharani" [level=3] [ref=e182]:
+              - generic [ref=e183]: V. Gnanavel
+              - generic [ref=e184]: "&"
+              - generic [ref=e185]: S. Usharani
+            - paragraph [ref=e186]:
+              - generic [ref=e190]: Narasothipatty, Salem – 4
+          - group "BRIDE'S FAMILY" [ref=e198]:
+            - paragraph [ref=e199]:
+              - generic [ref=e202]: BRIDE'S FAMILY
+            - heading "T. Jaysankar & J. Jaya" [level=3] [ref=e205]:
+              - generic [ref=e206]: T. Jaysankar
+              - generic [ref=e207]: "&"
+              - generic [ref=e208]: J. Jaya
+            - paragraph [ref=e209]:
+              - generic [ref=e213]: P.N. Pudhur, Coimbatore
+          - paragraph [ref=e221]: Your presence is our happiness.
+      - region "The wedding celebrations" [ref=e229]:
+        - heading "The wedding celebrations" [level=2] [ref=e230]
+        - generic [ref=e232]:
+          - group "OUR RECEPTION":
+            - heading "OUR RECEPTION" [level=3]
+            - generic:
+              - paragraph: ◆ SUNDAY ◆
+              - button "Add wedding reception on 07 February 2027 to calendar" [ref=e233] [cursor=pointer]:
+                - time [ref=e234]: 07 FEBRUARY 2027
+              - paragraph:
+                - generic: 6:00 PM – 9:00 PM IST
+          - group "OUR WEDDING":
+            - heading "OUR WEDDING" [level=3]
+            - generic:
+              - paragraph: ◆ MONDAY ◆
+              - button "Add wedding muhurtham on 08 February 2027 to calendar" [ref=e243] [cursor=pointer]:
+                - time [ref=e244]:
+                  - generic [ref=e245]: "08"
+                  - generic [ref=e246]: FEBRUARY
+                  - generic [ref=e247]: "2027"
+              - paragraph:
+                - generic: 6:00 AM – 7:00 AM IST
+      - region "Venue" [ref=e256]:
+        - generic [ref=e258]:
+          - heading [level=2] [ref=e259]:
+            - emphasis [ref=e260]: Venue
+          - heading "SSKR Thirumana Mahal" [level=3] [ref=e312]
+          - generic [ref=e313]:
+            - generic [ref=e314]: Velagoundan Pudhur, Omalur,
+            - generic [ref=e315]: Omalur–Tharamangalam Main Road,
+            - generic [ref=e316]: Tamil Nadu.
+          - link "Scan or Tap for Directions — open venue location in Google Maps" [ref=e318] [cursor=pointer]:
+            - /url: https://www.google.com/maps/search/?api=1&query=SSKR+Thirumana+Mahal+Velagoundan+Pudhur+Omalur
+            - img "Google Maps location for SSKR Thirumana Mahal" [ref=e321]
+            - generic [ref=e324]: Scan or Tap for Directions
+          - paragraph [ref=e325]: We look forward to celebrating with you.
+      - region "Save the Date" [ref=e333]:
+        - generic [ref=e335]:
+          - heading "Save the Date" [level=2] [ref=e337]
+          - heading "February 2027" [level=3] [ref=e345]
+          - table "February 2027" [ref=e346]:
+            - rowgroup [ref=e347]:
+              - row [ref=e348]:
+                - columnheader "Sunday" [ref=e349]: S
+                - columnheader "Monday" [ref=e350]: M
+                - columnheader "Tuesday" [ref=e351]: T
+                - columnheader "Wednesday" [ref=e352]: W
+                - columnheader "Thursday" [ref=e353]: T
+                - columnheader "Friday" [ref=e354]: F
+                - columnheader "Saturday" [ref=e355]: S
+            - rowgroup [ref=e356]:
+              - row [ref=e357]:
+                - cell [ref=e358]
+                - cell [ref=e359]:
+                  - time [ref=e360]: "1"
+                - cell [ref=e361]:
+                  - time [ref=e362]: "2"
+                - cell [ref=e363]:
+                  - time [ref=e364]: "3"
+                - cell [ref=e365]:
+                  - time [ref=e366]: "4"
+                - cell [ref=e367]:
+                  - time [ref=e368]: "5"
+                - cell [ref=e369]:
+                  - time [ref=e370]: "6"
+              - row [ref=e371]:
+                - cell [ref=e372]:
+                  - time [ref=e373]: "7"
+                - cell [ref=e374]:
+                  - button "Add 8 February 2027 wedding to your calendar" [ref=e375] [cursor=pointer]:
+                    - time [ref=e378]: "8"
+                - cell [ref=e379]:
+                  - time [ref=e380]: "9"
+                - cell [ref=e381]:
+                  - time [ref=e382]: "10"
+                - cell [ref=e383]:
+                  - time [ref=e384]: "11"
+                - cell [ref=e385]:
+                  - time [ref=e386]: "12"
+                - cell [ref=e387]:
+                  - time [ref=e388]: "13"
+              - row [ref=e389]:
+                - cell [ref=e390]:
+                  - time [ref=e391]: "14"
+                - cell [ref=e392]:
+                  - time [ref=e393]: "15"
+                - cell [ref=e394]:
+                  - time [ref=e395]: "16"
+                - cell [ref=e396]:
+                  - time [ref=e397]: "17"
+                - cell [ref=e398]:
+                  - time [ref=e399]: "18"
+                - cell [ref=e400]:
+                  - time [ref=e401]: "19"
+                - cell [ref=e402]:
+                  - time [ref=e403]: "20"
+              - row [ref=e404]:
+                - cell [ref=e405]:
+                  - time [ref=e406]: "21"
+                - cell [ref=e407]:
+                  - time [ref=e408]: "22"
+                - cell [ref=e409]:
+                  - time [ref=e410]: "23"
+                - cell [ref=e411]:
+                  - time [ref=e412]: "24"
+                - cell [ref=e413]:
+                  - time [ref=e414]: "25"
+                - cell [ref=e415]:
+                  - time [ref=e416]: "26"
+                - cell [ref=e417]:
+                  - time [ref=e418]: "27"
+              - row [ref=e419]:
+                - cell [ref=e420]:
+                  - time [ref=e421]: "28"
+                - cell [ref=e422]
+                - cell [ref=e423]
+                - cell [ref=e424]
+                - cell [ref=e425]
+                - cell [ref=e426]
+                - cell [ref=e427]
+          - timer "64 days, 19 hours, 29 minutes, 9 seconds until the wedding" [ref=e451]:
+            - generic [ref=e452]:
+              - generic [ref=e453]: "64"
+              - generic [ref=e454]: Days
+            - generic [ref=e455]:
+              - generic [ref=e456]: "19"
+              - generic [ref=e457]: Hours
+            - generic [ref=e458]:
+              - generic [ref=e459]: "29"
+              - generic [ref=e460]: Minutes
+            - generic [ref=e461]:
+              - generic [ref=e462]: "09"
+              - generic [ref=e463]: Seconds
+      - region "Come for the celebration." [ref=e471]:
+        - generic [ref=e473]:
+          - paragraph [ref=e474]: இனிய திருமண நல்வாழ்த்துக்கள்
+          - paragraph [ref=e475]: A DAY TO CHERISH, WITH YOU
+          - heading "Come for the celebration." [level=2] [ref=e476]
+          - paragraph [ref=e477]: Stay in our memories.
+          - paragraph [ref=e478]: Your presence and blessings will make our special day even more memorable. We look forward to celebrating with you.
+          - paragraph [ref=e479]: With love,
+          - paragraph [ref=e480]: Muralikrishnan
+          - paragraph [ref=e481]: "&"
+          - paragraph [ref=e482]: Archana
+          - paragraph [ref=e483]: With best compliments from friends and relatives.
+    - contentinfo "Wedding invitation footer" [ref=e484]:
+      - generic [ref=e485]:
+        - generic [ref=e486]:
+          - link "M and A — back to invitation" [ref=e487] [cursor=pointer]:
+            - /url: "#home"
+            - text: M & A
+          - generic [ref=e491]:
+            - paragraph [ref=e492]: 08 FEBRUARY 2027
+            - paragraph [ref=e493]:
+              - generic [ref=e494]: Made with love.
+        - button "Share invitation" [ref=e503] [cursor=pointer]
+  - status
+  - generic [ref=e511]:
+    - button "Play background music" [ref=e512] [cursor=pointer]
+    - generic [ref=e516]: Sound off
+```

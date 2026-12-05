@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MA Invitation//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reception-1802003400000@ma-invitation.local
+DTSTAMP:20261203T150741Z
+DTSTART:20270207T123000Z
+DTEND:20270207T153000Z
+SUMMARY:Wedding Reception
+DESCRIPTION:Celebrate the wedding reception of Muralikrishnan & Archana. Wi
+ th best compliments from friends and relatives.
+LOCATION:SSKR Thirumana Mahal\, Velagoundan Pudhur\, Omalur\, Omalur to Tha
+ ramangalam Main Road
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

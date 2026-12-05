@@ -1,0 +1,33 @@
+Save the Date implementation verification
+
+Placement and scope:
+- Added SaveTheDate immediately after the common Venue and before Closing.
+- Preserved the existing landscape countdown at its current position at the end of the invitation.
+- Only App.jsx imports/inserts the new component. All new styling is scoped to .save-date-section. Existing hero, family, celebrations, venue, closing, countdown, central configuration and QR functionality are preserved.
+- Confirmed unchanged SHA256 hashes for the hero, family, celebrations, existing countdown, global CSS, Sections.jsx and wedding configuration against their prior values.
+
+Content and functionality:
+- Faithfully prepared the supplied text-free watercolour feet and marigold artwork as a WebP. Artwork retains its original aspect ratio; a separate layer uses its blank lower paper texture. No baked-in text or additional bells/temple arches.
+- Live calligraphic headings, thin lotus dividers, Sunday-first HTML/CSS Grid February 2027 calendar and maroon heart with a white 8.
+- February 1 is Monday; February 28 is Sunday. February 7 remains normal. The heart is an accessible keyboard/touch button downloading wedding.ics.
+- Actual downloaded event title: Muralikrishnan & Archana — Wedding. DTSTART20270208T003000Z and DTEND20270208T013000Z represent 6–7 AM IST on February 8. Location is the exact requested SSKR venue string.
+- Four equal countdown columns reuse existing getCountdown and the central wedding.date timestamp, update every second, handle rollover and stop at zero.
+- Entrance completes in two seconds, runs once, leaves all artwork still and supports reduced motion.
+
+Validation:
+- All 9 unit tests passed, including the correct month grid, Indian civil date on a west-of-UTC device, leap months and exact calendar event fields.
+- All 80 browser checks passed: 24 new SaveDate cases across desktop/mobile profiles, existing invitation and landscape countdown checks, and focused Venue/Family/Celebrations adjacency/order regressions.
+- Scoped SaveDate accessibility audit: 0 violations; 22 rules passed. Existing whole-page accessibility regression also passed.
+- Actual phone widths 320,360,375,390,412,430px rendered without horizontal overflow. Heights respectively 481,521.063,538.750,556.625,583.609,605.750px. The 390px artwork is 140.391px tall (~25.2%) and countdown is 88% wide. Minimum digit font at 320px is 26.24px.
+- Production build passed. Real production preview at 390px confirmed 28 dates, touch download of the correct ICS, ticking countdown, loaded artwork, no overflow and no page errors. Task-owned preview server was stopped; existing development server was left running.
+- No deployment performed.
+
+Review artifacts:
+- Final production mobile preview: artifacts/save-date-production-390.png
+- Other phone previews: artifacts/save-date-mobile-320.png and artifacts/save-date-mobile-430.png
+- Production checks: artifacts/save-date-production-checks.json
+- Downloaded calendar: artifacts/save-date-wedding.ics
+- Mobile dimensions: artifacts/save-date-mobile-metrics.json
+- Accessibility: artifacts/save-date-accessibility.json
+- Artwork: public/images/save-date/watercolour-feet-paper.webp
+- Image editing mode, source and exact prompt: artifacts/save-date-artwork-preparation.txt

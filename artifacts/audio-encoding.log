@@ -1,0 +1,34 @@
+﻿Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Aakarshana\Downloads\vidssave.com Endhayya Saami (Violin Cover) 240P.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Duration: 00:01:14.56, start: 0.000000, bitrate: 178 kb/s
+    Stream #0:0(und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709), 240x240 [SAR 1:1 DAR 1:1], 44 kb/s, 25 fps, 25 tbr, 12800 tbn, 50 tbc (default)
+    Metadata:
+      handler_name    : ISO Media file produced by Google Inc.
+    Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      handler_name    : ISO Media file produced by Google Inc.
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+Output #0, mp3, to 'public\audio\wedding-music.mp3':
+  Metadata:
+    TSSE            : Lavf58.24.101
+    Stream #0:0: Audio: mp3 (libmp3lame), 44100 Hz, stereo, fltp (default)
+    Metadata:
+      encoder         : Lavc58.42.102 libmp3lame
+size=     172kB time=00:00:05.90 bitrate= 238.5kbits/s speed=11.8x    
+size=     256kB time=00:00:11.83 bitrate= 177.2kbits/s speed=11.8x    
+size=     512kB time=00:00:18.36 bitrate= 228.4kbits/s speed=12.2x    
+size=     512kB time=00:00:24.79 bitrate= 169.2kbits/s speed=12.4x    
+size=     768kB time=00:00:30.72 bitrate= 204.8kbits/s speed=12.3x    
+size=    1024kB time=00:00:36.59 bitrate= 229.2kbits/s speed=12.2x    
+size=    1024kB time=00:00:42.60 bitrate= 196.9kbits/s speed=12.1x    
+size=    1280kB time=00:00:48.58 bitrate= 215.8kbits/s speed=12.1x    
+size=    1536kB time=00:00:54.54 bitrate= 230.7kbits/s speed=12.1x    
+size=    1536kB time=00:01:00.42 bitrate= 208.2kbits/s speed=12.1x    
+size=    1866kB time=00:01:05.56 bitrate= 233.1kbits/s speed=12.1x    
+video:0kB audio:1865kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.013245%

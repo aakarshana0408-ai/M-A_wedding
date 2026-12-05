@@ -1,0 +1,250 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "layout": {
+      ".oh-hero": {
+        "top": 17,
+        "height": 568,
+        "bottom": 585,
+        "rows": "568px",
+        "gap": "normal"
+      },
+      ".oh-canvas": {
+        "top": 17,
+        "height": 568,
+        "bottom": 585,
+        "rows": "27px 112px 130.734px 39.7344px 191.031px",
+        "gap": "4px"
+      },
+      ".oh-blessings": {
+        "top": 55,
+        "height": 27,
+        "bottom": 82,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-monogram": {
+        "top": 88.375,
+        "height": 112,
+        "bottom": 200.375,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-names": {
+        "top": 206.75,
+        "height": 130.734375,
+        "bottom": 337.484375,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-details": {
+        "top": 343.859375,
+        "height": 39.734375,
+        "bottom": 383.59375,
+        "rows": "18.7188px 18.1875px",
+        "gap": "2.84px"
+      },
+      ".oh-hero-bottom": {
+        "top": 389.96875,
+        "height": 191.03125,
+        "bottom": 581,
+        "rows": "159.031px 28px",
+        "gap": "4px"
+      },
+      ".oh-couple-layer": {
+        "top": 389.96875,
+        "height": 159.03125,
+        "bottom": 549,
+        "rows": "none",
+        "gap": "normal"
+      }
+    }
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "layout": {
+      ".oh-hero": {
+        "top": 0,
+        "height": 640,
+        "bottom": 640,
+        "rows": "640px",
+        "gap": "normal"
+      },
+      ".oh-canvas": {
+        "top": 0,
+        "height": 640,
+        "bottom": 640,
+        "rows": "28.1562px 118.391px 130.906px 40.0938px 211.188px",
+        "gap": "4.48px"
+      },
+      ".oh-blessings": {
+        "top": 38.390625,
+        "height": 28.15625,
+        "bottom": 66.546875,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-monogram": {
+        "top": 83.765625,
+        "height": 118.390625,
+        "bottom": 202.15625,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-names": {
+        "top": 219.375,
+        "height": 130.90625,
+        "bottom": 350.28125,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-details": {
+        "top": 367.5,
+        "height": 40.09375,
+        "bottom": 407.59375,
+        "rows": "18.7188px 18.1875px",
+        "gap": "3.2px"
+      },
+      ".oh-hero-bottom": {
+        "top": 424.8125,
+        "height": 211.1875,
+        "bottom": 636,
+        "rows": "179.188px 28px",
+        "gap": "4px"
+      },
+      ".oh-couple-layer": {
+        "top": 424.8125,
+        "height": 179.1875,
+        "bottom": 604,
+        "rows": "none",
+        "gap": "normal"
+      }
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "layout": {
+      ".oh-hero": {
+        "top": 0,
+        "height": 844,
+        "bottom": 844,
+        "rows": "844px",
+        "gap": "normal"
+      },
+      ".oh-canvas": {
+        "top": 0,
+        "height": 844,
+        "bottom": 844,
+        "rows": "37.125px 156.125px 157.812px 46.2344px 268.312px",
+        "gap": "5.908px"
+      },
+      ".oh-blessings": {
+        "top": 50.625,
+        "height": 37.125,
+        "bottom": 87.75,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-monogram": {
+        "top": 118.6875,
+        "height": 156.125,
+        "bottom": 274.8125,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-names": {
+        "top": 305.75,
+        "height": 157.8125,
+        "bottom": 463.5625,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-details": {
+        "top": 494.5,
+        "height": 46.234375,
+        "bottom": 540.734375,
+        "rows": "21.9375px 20.0781px",
+        "gap": "4.22px"
+      },
+      ".oh-hero-bottom": {
+        "top": 571.671875,
+        "height": 268.3125,
+        "bottom": 839.984375,
+        "rows": "236.312px 28px",
+        "gap": "4px"
+      },
+      ".oh-couple-layer": {
+        "top": 571.671875,
+        "height": 236.3125,
+        "bottom": 807.984375,
+        "rows": "none",
+        "gap": "normal"
+      }
+    }
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "layout": {
+      ".oh-hero": {
+        "top": 0,
+        "height": 932,
+        "bottom": 932,
+        "rows": "932px",
+        "gap": "normal"
+      },
+      ".oh-canvas": {
+        "top": 0,
+        "height": 932,
+        "bottom": 932,
+        "rows": "40px 160px 171.203px 50.2188px 292.953px",
+        "gap": "6.524px"
+      },
+      ".oh-blessings": {
+        "top": 52,
+        "height": 40,
+        "bottom": 92,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-monogram": {
+        "top": 132.40625,
+        "height": 160,
+        "bottom": 292.40625,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-names": {
+        "top": 332.8125,
+        "height": 171.203125,
+        "bottom": 504.015625,
+        "rows": "none",
+        "gap": "normal"
+      },
+      ".oh-details": {
+        "top": 544.421875,
+        "height": 50.21875,
+        "bottom": 594.640625,
+        "rows": "23.3906px 22.1719px",
+        "gap": "4.66px"
+      },
+      ".oh-hero-bottom": {
+        "top": 635.046875,
+        "height": 292.953125,
+        "bottom": 928,
+        "rows": "260.953px 28px",
+        "gap": "4px"
+      },
+      ".oh-couple-layer": {
+        "top": 635.046875,
+        "height": 260.953125,
+        "bottom": 896,
+        "rows": "none",
+        "gap": "normal"
+      }
+    }
+  }
+]

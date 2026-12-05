@@ -1,0 +1,9 @@
+Mode: built-in image_gen; precise-object-edit.
+
+Reception — use Reference Image 1 as the edit target. Preserve the exact soft ivory parchment, golden Ganesha, hanging pink lotus flowers and stems, lower banana plants, divine wedding ceremony figures, sacred fire, kalasams and offerings. Remove all lettering, numbers, clock/location icons, horizontal dividers and date separators, restoring seamless paper texture. No new decorations, grading, cards or borders. Preserve the original 941×1672 composition.
+Saved: public/images/celebrations/reception-reference-clean.webp
+
+Wedding — use Reference Image 2 as the edit target. Preserve the exact cream parchment, golden arch, bells, marigold garlands, Ganesha, side lotus, bottom-right temple gopuram, bottom-left kalasam, jasmine, brass lamp and edge florals. Remove all lettering, numbers, clock/location icons and horizontal dividers, restoring seamless paper texture. No new decorations or orange grading. Preserve the 1024×1536 portrait composition.
+Saved: public/images/celebrations/wedding-reference-clean.webp
+
+All invitation text and gold dividers are rendered separately in React. WebP encoding preserves each generated image's intrinsic dimensions; source PNGs are retained under artifacts/.

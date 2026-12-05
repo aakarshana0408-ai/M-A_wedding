@@ -1,0 +1,35 @@
+Venue redesign using the supplied two-image reference
+
+Composition:
+- The first supplied image determines typography, hierarchy, gold marriage-hall line art and maroon/gold/ivory QR silhouette.
+- The second supplied image supplies the visual source for the prepared text-free background: arch, bells/garlands, joining hands, side lotuses and lower botanicals. See venue-reference-artwork-preparation.txt for the exact built-in imagegen edit prompt and saved asset path.
+- Background images retain their source aspect ratio. Separate upper/lower positioning adapts the tall source to the compact composition. A feathered ivory overlay is localized to the hands; arch/bells/floral artwork remains fully opaque after the reveal.
+- All heading, venue and address copy is live HTML. Great Vibes supplies the refined calligraphy equivalent for Venue; Cormorant Garamond supplies all other visible typography.
+- Hall line art is decorative and is not labelled as an accurate depiction of the actual venue.
+- QR frame uses a custom SVG curved silhouette, deep maroon band, multiple gold outlines, ivory interior, floral corners and top/bottom lotus ornaments. Its contents are the small maroon pin/gold flourish, genuine QR, live maroon italic caption and small gold divider.
+- The whole QR frame and caption link to wedding.venue.mapsUrl. QRCodeSVG uses the same value, black modules, solid white background, four-module quiet zone and error correction M.
+- One coordinated 1.75-second entrance plays once, then the QR remains still. Reduced motion shows the completed layout immediately.
+
+Final phone width -> section height:
+320 -> 575.203px
+360 -> 577.766px
+375 -> 586.563px
+390 -> 595.844px
+412 -> 612.703px
+430 -> 626.469px
+QR width remains 144px; no horizontal overflow at any tested width. Wider phones naturally expand typography and content height.
+
+Verification:
+- 64 browser checks passed across desktop/mobile profiles.
+- All 14 targeted layout repeats passed after the final responsive header-spacing change.
+- Real rendered QR screenshot decodes at 144px to the exact shared Maps URL; caption tapping and keyboard Enter open that same URL.
+- Verified four-module quiet zone, readable live copy, no text/QR collision with side lotuses, proportional background rendering and hand-only localized fade.
+- Verified section adjacency, once-only reveal, reduced motion, no animation layout shift, no serious/critical Axe violations and existing calendar/sharing/countdown behavior.
+- All five unit tests passed; final production build passed.
+- Final production smoke test at390x844:595.84375px height, no overflow, actual QR decodes, no page errors, previous section #celebrations and next section .closing-section.
+- App, global CSS, central wedding configuration, opening hero, green family section, combined celebrations and compact countdown were preserved. Implementation changes are confined to venue components/styles/background; only the venue test file changed for this brief.
+
+Final mobile preview: artifacts/venue-reference-production-final-390.png
+Final desktop preview: artifacts/venue-reference-production-final-1440.png
+Prepared background: public/images/venue/divine-hands-lotus-background.webp
+Exact image edit prompt: artifacts/venue-reference-artwork-preparation.txt

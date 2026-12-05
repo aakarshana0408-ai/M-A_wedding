@@ -1,0 +1,48 @@
+@font-face {
+  font-family: 'Venue Calligraphy'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/countdown-great-vibes-latin-400.woff2') format('woff2');
+}
+.venue-section.venue-stationery {
+  --ve-ivory: #fff3e2; --ve-maroon: #800d24; --ve-gold: #b58b32;
+  display: block; position: relative; padding: 0; border: 0; color: var(--ve-maroon); background: var(--ve-ivory);
+}
+.venue-stationery .ve-canvas {
+  position: relative; isolation: isolate; container-type: inline-size; width: min(580px, 100%); margin-inline: auto;
+  background: var(--ve-ivory);
+}
+.venue-stationery .ve-stationery-art { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+.venue-stationery .ve-background-top { position: absolute; inset: 0; mask-image: linear-gradient(to bottom, #000 0, #000 65cqw, transparent 94cqw); }
+.venue-stationery .ve-background-top img,
+.venue-stationery .ve-background-bottom img { display: block; width: 100%; height: auto; }
+.venue-stationery .ve-hand-veil {
+  position: absolute; top: 34cqw; inset-inline: 0; height: 65cqw; background: var(--ve-ivory); opacity: .88;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 84%, transparent);
+}
+.venue-stationery .ve-background-bottom {
+  position: absolute; inset-inline: 0; bottom: 0; height: 68cqw; overflow: clip;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%);
+}
+.venue-stationery .ve-background-bottom img { position: absolute; bottom: -22cqw; }
+.venue-stationery .ve-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding: 10px 26px 14px; text-align: center; }
+.venue-stationery .ve-heading {
+  margin: 4px 0 0; color: var(--ve-maroon); font: 500 clamp(1.65rem, 8cqw, 2.7rem)/1.14 var(--font-serif); letter-spacing: -.025em;
+  display: flex; flex-wrap: nowrap; justify-content: center; align-items: baseline; column-gap: .15em; white-space: nowrap;
+}
+.venue-stationery .ve-heading em { color: var(--ve-maroon); font: 400 1.28em/1.06 'Venue Calligraphy', cursive; letter-spacing: 0; padding: .09em .14em .05em; }
+.venue-stationery .ve-hall { flex: none; width: clamp(164px, 44cqw, 235px); height: auto; margin: 6px 0 0; color: #a36916; }
+.venue-stationery .ve-name { margin: 3px 0 0; color: var(--ve-maroon); font: 600 clamp(1.375rem, 6.6cqw, 2.05rem)/1.03 var(--font-serif); letter-spacing: -.02em; }
+.venue-stationery .ve-address { display: block; margin: 3px 0 0; color: #704522; font: 500 clamp(.875rem, 3.8cqw, 1.1rem)/1.16 var(--font-serif); }
+.venue-stationery .ve-address span { display: block; }
+.venue-stationery .ve-directions { flex: none; max-width: 100%; margin-top: 6px; }
+.venue-stationery .ve-closing { margin: 8px 0 0; color: var(--ve-maroon); font: italic 400 clamp(.875rem, 3.8cqw, 1.125rem)/1.2 var(--font-serif); }
+.venue-stationery .ve-divider { flex: none; width: 190px; max-width: 75%; height: 14px; margin: 4px 0 0; color: var(--ve-gold); }
+.venue-stationery[data-reveal-state='waiting'] [data-ve-reveal],
+.venue-stationery[data-reveal-state='waiting'] .ve-hall,
+.venue-stationery[data-reveal-state='waiting'] .ve-divider { opacity: 0; }
+.venue-stationery[data-reveal-state='complete'] [data-ve-reveal],
+.venue-stationery[data-reveal-state='complete'] .ve-hall,
+.venue-stationery[data-reveal-state='complete'] .ve-divider { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .venue-stationery [data-ve-reveal],
+  .venue-stationery .ve-hall, .venue-stationery .ve-divider { opacity: 1 !important; transform: none !important; }
+}

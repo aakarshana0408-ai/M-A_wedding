@@ -1,0 +1,80 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "sections": {
+      "hero": {
+        "before": 568,
+        "after": 568,
+        "delta": 0
+      },
+      "family": {
+        "before": 619.234375,
+        "after": 619.234375,
+        "delta": 0
+      },
+      "venue": {
+        "before": 478.3125,
+        "after": 478.3125,
+        "delta": 0
+      },
+      "calendar": {
+        "before": 465.9375,
+        "after": 465.9375,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "sections": {
+      "hero": {
+        "before": 844,
+        "after": 844,
+        "delta": 0
+      },
+      "family": {
+        "before": 710,
+        "after": 710,
+        "delta": 0
+      },
+      "venue": {
+        "before": 495.828125,
+        "after": 495.828125,
+        "delta": 0
+      },
+      "calendar": {
+        "before": 536.609375,
+        "after": 536.609375,
+        "delta": 0
+      }
+    }
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "sections": {
+      "hero": {
+        "before": 932,
+        "after": 932,
+        "delta": 0
+      },
+      "family": {
+        "before": 782.8125,
+        "after": 782.8125,
+        "delta": 0
+      },
+      "venue": {
+        "before": 516.4375,
+        "after": 516.4375,
+        "delta": 0
+      },
+      "calendar": {
+        "before": 582.015625,
+        "after": 582.015625,
+        "delta": 0
+      }
+    }
+  }
+]

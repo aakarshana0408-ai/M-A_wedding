@@ -1,0 +1,199 @@
+{
+  "data": {
+    "section": {
+      "x": 0,
+      "y": 90.453125,
+      "width": 390,
+      "height": 638.3125,
+      "top": 90.453125,
+      "right": 390,
+      "bottom": 728.765625,
+      "left": 0
+    },
+    "overflow": false,
+    "state": "complete",
+    "items": [
+      {
+        "class": "cl-art-detail cl-lamp-left",
+        "rect": {
+          "x": 9.9375,
+          "y": 385.71875,
+          "width": 58.5,
+          "height": 108.234375,
+          "top": 385.71875,
+          "right": 68.4375,
+          "bottom": 493.953125,
+          "left": 9.9375
+        },
+        "font": "16px / 24px \"DM Sans\", Arial, sans-serif",
+        "innerText": ""
+      },
+      {
+        "class": "cl-art-detail cl-lamp-right",
+        "rect": {
+          "x": 321.546875,
+          "y": 385.71875,
+          "width": 58.5,
+          "height": 108.234375,
+          "top": 385.71875,
+          "right": 380.046875,
+          "bottom": 493.953125,
+          "left": 321.546875
+        },
+        "font": "16px / 24px \"DM Sans\", Arial, sans-serif",
+        "innerText": ""
+      },
+      {
+        "class": "cl-tamil",
+        "rect": {
+          "x": 48.1875,
+          "y": 177.125,
+          "width": 293.609375,
+          "height": 24.484375,
+          "top": 177.125,
+          "right": 341.796875,
+          "bottom": 201.609375,
+          "left": 48.1875
+        },
+        "font": "15.795px / 24.4823px \"Noto Serif Tamil\", serif",
+        "innerText": "இனிய திருமண நல்வாழ்த்துக்கள்"
+      },
+      {
+        "class": "cl-eyebrow",
+        "rect": {
+          "x": 73.53125,
+          "y": 241.46875,
+          "width": 242.921875,
+          "height": 17.375,
+          "top": 241.46875,
+          "right": 316.453125,
+          "bottom": 258.84375,
+          "left": 73.53125
+        },
+        "font": "600 12.87px / 17.3745px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "A DAY TO CHERISH, WITH YOU"
+      },
+      {
+        "class": "cl-main-line",
+        "rect": {
+          "x": 49.328125,
+          "y": 285.125,
+          "width": 291.328125,
+          "height": 35.90625,
+          "top": 285.125,
+          "right": 340.65625,
+          "bottom": 321.03125,
+          "left": 49.328125
+        },
+        "font": "500 31.785px / 35.917px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "Come for the celebration."
+      },
+      {
+        "class": "cl-memory-line",
+        "rect": {
+          "x": 94.453125,
+          "y": 323.109375,
+          "width": 201.078125,
+          "height": 31.390625,
+          "top": 323.109375,
+          "right": 295.53125,
+          "bottom": 354.5,
+          "left": 94.453125
+        },
+        "font": "italic 27.3px / 31.395px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "Stay in our memories."
+      },
+      {
+        "class": "cl-message",
+        "rect": {
+          "x": 78.0625,
+          "y": 378.328125,
+          "width": 233.859375,
+          "height": 85.875,
+          "top": 378.328125,
+          "right": 311.921875,
+          "bottom": 464.203125,
+          "left": 78.0625
+        },
+        "font": "500 15.795px / 21.4812px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "Your presence and blessings will make\nour special day even more\nmemorable. We look forward to\ncelebrating with you."
+      },
+      {
+        "class": "cl-love",
+        "rect": {
+          "x": 165.328125,
+          "y": 505.671875,
+          "width": 59.328125,
+          "height": 19.421875,
+          "top": 505.671875,
+          "right": 224.65625,
+          "bottom": 525.09375,
+          "left": 165.328125
+        },
+        "font": "italic 16.185px / 19.422px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "With love,"
+      },
+      {
+        "class": "cl-groom",
+        "rect": {
+          "x": 116.3125,
+          "y": 526.40625,
+          "width": 157.359375,
+          "height": 31.34375,
+          "top": 526.40625,
+          "right": 273.671875,
+          "bottom": 557.75,
+          "left": 116.3125
+        },
+        "font": "500 27.495px / 31.3443px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "Muralikrishnan"
+      },
+      {
+        "class": "cl-ampersand",
+        "rect": {
+          "x": 187.078125,
+          "y": 556.40625,
+          "width": 15.828125,
+          "height": 23.15625,
+          "top": 556.40625,
+          "right": 202.90625,
+          "bottom": 579.5625,
+          "left": 187.078125
+        },
+        "font": "italic 500 21.06px / 23.166px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "&"
+      },
+      {
+        "class": "cl-bride",
+        "rect": {
+          "x": 151.484375,
+          "y": 578.4375,
+          "width": 87.015625,
+          "height": 31.34375,
+          "top": 578.4375,
+          "right": 238.5,
+          "bottom": 609.78125,
+          "left": 151.484375
+        },
+        "font": "500 27.495px / 31.3443px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "Archana"
+      },
+      {
+        "class": "cl-compliments",
+        "rect": {
+          "x": 85.265625,
+          "y": 640.34375,
+          "width": 219.46875,
+          "height": 35.71875,
+          "top": 640.34375,
+          "right": 304.734375,
+          "bottom": 676.0625,
+          "left": 85.265625
+        },
+        "font": "500 15.405px / 17.8698px \"Cormorant Garamond\", Georgia, serif",
+        "innerText": "With best compliments from friends\nand relatives."
+      }
+    ]
+  },
+  "errors": []
+}

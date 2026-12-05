@@ -1,0 +1,75 @@
+[
+  {
+    "width": 320,
+    "height": 508.3125,
+    "square": {
+      "width": 194,
+      "height": 194
+    },
+    "code": {
+      "width": 158,
+      "height": 158
+    },
+    "padding": [
+      18,
+      18,
+      18,
+      18
+    ],
+    "captionGap": 8,
+    "captionHeight": 21.59375,
+    "noOverflow": true,
+    "url": "https://www.google.com/maps/search/?api=1&query=SSKR+Thirumana+Mahal+Velagoundan+Pudhur+Omalur",
+    "eyebrows": 0,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 525.84375,
+    "square": {
+      "width": 194,
+      "height": 194
+    },
+    "code": {
+      "width": 158,
+      "height": 158
+    },
+    "padding": [
+      18,
+      18,
+      18,
+      18
+    ],
+    "captionGap": 8,
+    "captionHeight": 21.59375,
+    "noOverflow": true,
+    "url": "https://www.google.com/maps/search/?api=1&query=SSKR+Thirumana+Mahal+Velagoundan+Pudhur+Omalur",
+    "eyebrows": 0,
+    "actualQrTapDestination": "https://www.google.com/maps/search/?api=1&query=SSKR+Thirumana+Mahal+Velagoundan+Pudhur+Omalur",
+    "errors": []
+  },
+  {
+    "width": 430,
+    "height": 549.546875,
+    "square": {
+      "width": 194,
+      "height": 194
+    },
+    "code": {
+      "width": 158,
+      "height": 158
+    },
+    "padding": [
+      18,
+      18,
+      18,
+      18
+    ],
+    "captionGap": 8,
+    "captionHeight": 21.59375,
+    "noOverflow": true,
+    "url": "https://www.google.com/maps/search/?api=1&query=SSKR+Thirumana+Mahal+Velagoundan+Pudhur+Omalur",
+    "eyebrows": 0,
+    "errors": []
+  }
+]

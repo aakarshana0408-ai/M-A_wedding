@@ -1,0 +1,22 @@
+Combined celebrations implementation verification
+
+Replaced the two event cards with one continuous portrait invitation. All event headings, dates and times are live HTML, sourced from the central events configuration. Date buttons retain the existing calendar downloads. Venue information appears in the following common venue section, including one real linked QR code.
+
+Layout: 390px wide / 692.546875px tall. No viewport-height sizing. The original 941x1671 decorative plate retains its proportions. Wedding is the largest heading. A feathered heading reveal and overlapping fades finish in approximately 2.05 seconds, play once, do not change height, and respect reduced motion.
+
+Browser validation:
+- 20 combined invitation and QR checks passed across both configured projects.
+- Final mobile matrix rerun: 12 checks passed at 360x640, 375x667, 390x844, 393x852, 412x915 and 430x932 across both projects.
+- 18 existing wedding regression checks pass after correcting accessible names; final affected accessibility/QR/calendar rerun: 6 passed.
+- Actual rendered 144px QR screenshot decodes to wedding.venue.mapsUrl. Linked QR opens the same configured Google Maps destination.
+- Calendar downloads contain the exact reception and wedding start/end timestamps.
+- No critical or serious Axe accessibility violations on mobile or desktop.
+- Production build passed. All 5 unit tests passed.
+- Production preview smoke test on 390x844: correct headings/dates/times, 692.55px height, no horizontal overflow, common venue next, actual QR decoded, no client errors or failed script/style/font/image requests.
+
+Scope: App, global CSS, opening hero, family section, and countdown source hashes remained unchanged. Changes are confined to the combined celebrations component, its styles and ornaments; the common venue QR integration and central Maps destination; dependencies and relevant tests.
+
+Preview: artifacts/celebrations-production-390.png
+Animation recording: artifacts/celebrations-reveal-390.webm
+Clean background: public/images/celebrations/combined-invitation-clean.webp
+Image preparation method and exact final prompt: artifacts/celebrations-artwork-preparation.txt

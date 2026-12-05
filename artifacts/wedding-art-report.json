@@ -1,0 +1,10 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "precise-object-edit",
+  "reference": "Latest user Reference Image 2",
+  "output": "public/images/celebrations/wedding-reference-clean.webp",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 263202,
+  "prompt": "Preserve exact portrait wedding decorative artwork; remove all text, numerals, clock/location icons and horizontal lotus dividers. Keep gold arch, bells, marigold garlands, Ganesha, cream parchment, right lotus/gopuram, bottom-left kalasam/jasmine/lamp and edge florals unchanged; no new decorations or orange grading."
+}

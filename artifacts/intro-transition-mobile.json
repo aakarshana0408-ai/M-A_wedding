@@ -1,0 +1,29 @@
+{
+  "holdMilliseconds": 410.40000000037253,
+  "crossfadeMilliseconds": 1567.4000000003725,
+  "midpoint": {
+    "opacity": 0.310893,
+    "elapsed": 892.9000000003725,
+    "artwork": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "heroBefore": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844
+  },
+  "heroAfter": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844
+  }
+}

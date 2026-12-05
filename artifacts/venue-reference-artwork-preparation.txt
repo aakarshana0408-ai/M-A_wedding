@@ -1,0 +1,11 @@
+Mode: built-in image_gen, precise-object-edit of the supplied second venue background reference.
+Source: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-43d1117c-5e38-4608-8446-d1e324798387.png
+Saved project asset: public/images/venue/divine-hands-lotus-background.webp
+Selected source dimensions: 941x1672. Format conversion only after the image edit. CSS provides the localized hand fade and responsive composition; artwork proportions are preserved.
+
+Final prompt:
+Use case: precise-object-edit.
+Asset type: background artwork asset for a responsive Tamil wedding venue section.
+Input image is the EDIT TARGET: the user's SECOND attached image, the tall TEXT-FREE ivory wedding background with gold arch and hanging bells at the top, joining divine hands through the middle, and pink lotus flowers and botanical foliage along both sides and bottom.
+Primary request: prepare a faithful clean raster copy of THIS EXACT supplied background artwork. Preserve its full portrait framing and original aspect ratio. Preserve the original visual composition and every existing motif: intricate gold arch, orange/pink/yellow floral garlands, brass bells, parchment texture, dark blue groom's divine hand with rudraksha beads on the left, bride's red henna hand with stacked bangles and red/gold sari on the right, lotus flowers at the same locations and all bottom botanicals. Keep the joining hands at their current original dark opacity; a precisely localized feathered ivory overlay will be applied with CSS in the website.
+Change only minor ragged edge/compression artefacts around the cutout hands and lotus flower edges so they blend naturally into the same ivory parchment. Do not redesign or reinterpret any retained artwork. No extra objects, no building, no text, no location pin, no frame in the centre, no QR or scanning symbol, no headings, no watermark. Do not use the other reference layout as an edit target. Do not crop, stretch or reposition anything. Maintain the supplied original warm colours and detailed traditional Tamil artwork.

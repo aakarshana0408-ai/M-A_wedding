@@ -1,0 +1,12 @@
+Mode: Built-in image_gen; precise-object-edit of the user-supplied combined invitation reference.
+Selected source: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-eb697f82-639a-4f5b-82a6-825e514b7f29.png
+Project asset: public/images/celebrations/combined-invitation-clean.webp
+Only format conversion to WebP was applied after the edit. All live text and central ornaments are rendered separately in React.
+
+Final prompt:
+Use case: precise-object-edit.
+Asset type: clean decorative background plate for a live HTML Tamil wedding invitation.
+Input image 1 is the EDIT TARGET: the most recent portrait combined Reception and Wedding invitation supplied by the user.
+Primary request: carefully remove ALL printed lettering, numbers, date/time text, weekday words, and both little clock icons from this exact image. Also remove the small central gold lotus dividers, the central floral separators, the flourish directly beneath Wedding, and the ornamental thin gold frame around the wedding date; these small central ornaments will be live responsive SVG overlays in the website. Seamlessly inpaint these removed areas with the identical warm ivory parchment texture.
+Invariants: keep the exact portrait dimensions and framing, warm ivory parchment, intricate gold outer arch and side ornamentation, hanging orange/yellow/pink flower garlands and brass bells, small gold Ganesha at the top centre, subtle side botanical patterns, colourful Tamil temple gopuram on the bottom right, auspicious kalasam with coconut mango leaves and jasmine on the bottom left, the small brass oil lamp, pink lotuses and all bottom botanicals. Preserve their original scale, positions, detail, colours and texture. Do not redesign, simplify, move, enlarge or replace any of the retained artwork.
+The result must be the SAME invitation artwork with a completely clean empty ivory centre. No text, numerals, clock icons, centre separators, central date frames, watermark, new motifs or additional decoration. Do not crop, stretch or change the aspect ratio. Preserve all original artwork except the explicitly removed central text and small ornaments.

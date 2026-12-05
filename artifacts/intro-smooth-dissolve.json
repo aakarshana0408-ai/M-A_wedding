@@ -1,0 +1,45 @@
+{
+  "samples": [
+    {
+      "target": 0,
+      "elapsed": 14.599999999999909,
+      "videoOpacity": 0.997649,
+      "held": "true",
+      "backgroundOpacity": 1,
+      "backgroundVisibility": "visible"
+    },
+    {
+      "target": 375,
+      "elapsed": 381.1999999999998,
+      "videoOpacity": 0.845017,
+      "held": "true",
+      "backgroundOpacity": 1,
+      "backgroundVisibility": "visible"
+    },
+    {
+      "target": 750,
+      "elapsed": 797.9000000000001,
+      "videoOpacity": 0.392971,
+      "held": "true",
+      "backgroundOpacity": 1,
+      "backgroundVisibility": "visible"
+    },
+    {
+      "target": 1125,
+      "elapsed": 1131.1999999999998,
+      "videoOpacity": 0.0900299,
+      "held": "true",
+      "backgroundOpacity": 1,
+      "backgroundVisibility": "visible"
+    },
+    {
+      "target": 1450,
+      "elapsed": 1464.5,
+      "videoOpacity": 0,
+      "held": "true",
+      "backgroundOpacity": 1,
+      "backgroundVisibility": "visible"
+    }
+  ],
+  "errors": []
+}

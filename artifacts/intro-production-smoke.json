@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "width": 720,
+    "height": 1280,
+    "duration": 10.026667,
+    "inline": true,
+    "loop": false,
+    "muted": true
+  },
+  "gated": "false",
+  "result": {
+    "heroHeight": 844,
+    "pageWidth": 390,
+    "overflow": "visible",
+    "sections": 6,
+    "videoElements": 0
+  },
+  "errors": []
+}

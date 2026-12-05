@@ -1,0 +1,290 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 568,
+      "top": 0,
+      "right": 320,
+      "bottom": 568,
+      "left": 0
+    },
+    "groom": {
+      "text": "Muralikrishnan",
+      "rect": {
+        "x": 61.53125,
+        "y": 205.046875,
+        "width": 196.90625,
+        "height": 42,
+        "top": 205.046875,
+        "right": 258.4375,
+        "bottom": 247.046875,
+        "left": 61.53125
+      },
+      "lines": [
+        {
+          "x": 61.53125,
+          "y": 205.046875,
+          "width": 196.90625,
+          "height": 42,
+          "top": 205.046875,
+          "right": 258.4375,
+          "bottom": 247.046875,
+          "left": 61.53125
+        }
+      ],
+      "font": "500 34.4px / 34.4px \"Cormorant Garamond\", Georgia, serif"
+    },
+    "closing": {
+      "text": "Muralikrishnan",
+      "rect": {
+        "x": 89.9375,
+        "y": 2966.203125,
+        "width": 140.125,
+        "height": 30,
+        "top": 2966.203125,
+        "right": 230.0625,
+        "bottom": 2996.203125,
+        "left": 89.9375
+      },
+      "lines": [
+        {
+          "x": 89.9375,
+          "y": 2966.203125,
+          "width": 140.125,
+          "height": 30,
+          "top": 2966.203125,
+          "right": 230.0625,
+          "bottom": 2996.203125,
+          "left": 89.9375
+        }
+      ],
+      "font": "500 24.48px / 24.9696px \"Cormorant Garamond\", Georgia, serif"
+    },
+    "family": {
+      "x": 0,
+      "y": 568,
+      "width": 320,
+      "height": 619.234375,
+      "top": 568,
+      "right": 320,
+      "bottom": 1187.234375,
+      "left": 0
+    },
+    "venue": {
+      "x": 0,
+      "y": 1667.234375,
+      "width": 320,
+      "height": 478.3125,
+      "top": 1667.234375,
+      "right": 320,
+      "bottom": 2145.546875,
+      "left": 0
+    },
+    "calendar": {
+      "x": 0,
+      "y": 2145.546875,
+      "width": 320,
+      "height": 465.9375,
+      "top": 2145.546875,
+      "right": 320,
+      "bottom": 2611.484375,
+      "left": 0
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "left": 0
+    },
+    "groom": {
+      "text": "Muralikrishnan",
+      "rect": {
+        "x": 73.328125,
+        "y": 305.53125,
+        "width": 243.328125,
+        "height": 51,
+        "top": 305.53125,
+        "right": 316.65625,
+        "bottom": 356.53125,
+        "left": 73.328125
+      },
+      "lines": [
+        {
+          "x": 73.328125,
+          "y": 305.53125,
+          "width": 243.328125,
+          "height": 51,
+          "top": 305.53125,
+          "right": 316.65625,
+          "bottom": 356.53125,
+          "left": 73.328125
+        }
+      ],
+      "font": "500 42.51px / 42.51px \"Cormorant Garamond\", Georgia, serif"
+    },
+    "closing": {
+      "text": "Muralikrishnan",
+      "rect": {
+        "x": 109.625,
+        "y": 3603.390625,
+        "width": 170.75,
+        "height": 37,
+        "top": 3603.390625,
+        "right": 280.375,
+        "bottom": 3640.390625,
+        "left": 109.625
+      },
+      "lines": [
+        {
+          "x": 109.625,
+          "y": 3603.390625,
+          "width": 170.75,
+          "height": 37,
+          "top": 3603.390625,
+          "right": 280.375,
+          "bottom": 3640.390625,
+          "left": 109.625
+        }
+      ],
+      "font": "500 29.835px / 30.4317px \"Cormorant Garamond\", Georgia, serif"
+    },
+    "family": {
+      "x": 0,
+      "y": 844,
+      "width": 390,
+      "height": 710,
+      "top": 844,
+      "right": 390,
+      "bottom": 1554,
+      "left": 0
+    },
+    "venue": {
+      "x": 0,
+      "y": 2139,
+      "width": 390,
+      "height": 495.828125,
+      "top": 2139,
+      "right": 390,
+      "bottom": 2634.828125,
+      "left": 0
+    },
+    "calendar": {
+      "x": 0,
+      "y": 2634.828125,
+      "width": 390,
+      "height": 536.609375,
+      "top": 2634.828125,
+      "right": 390,
+      "bottom": 3171.4375,
+      "left": 0
+    }
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "hero": {
+      "x": 0,
+      "y": 0,
+      "width": 430,
+      "height": 932,
+      "top": 0,
+      "right": 430,
+      "bottom": 932,
+      "left": 0
+    },
+    "groom": {
+      "text": "Muralikrishnan",
+      "rect": {
+        "x": 83.34375,
+        "y": 335.25,
+        "width": 263.3125,
+        "height": 56,
+        "top": 335.25,
+        "right": 346.65625,
+        "bottom": 391.25,
+        "left": 83.34375
+      },
+      "lines": [
+        {
+          "x": 83.34375,
+          "y": 335.25,
+          "width": 263.3125,
+          "height": 56,
+          "top": 335.25,
+          "right": 346.65625,
+          "bottom": 391.25,
+          "left": 83.34375
+        }
+      ],
+      "font": "500 46px / 46px \"Cormorant Garamond\", Georgia, serif"
+    },
+    "closing": {
+      "text": "Muralikrishnan",
+      "rect": {
+        "x": 120.859375,
+        "y": 3935.9375,
+        "width": 188.265625,
+        "height": 39,
+        "top": 3935.9375,
+        "right": 309.125,
+        "bottom": 3974.9375,
+        "left": 120.859375
+      },
+      "lines": [
+        {
+          "x": 120.859375,
+          "y": 3935.9375,
+          "width": 188.265625,
+          "height": 39,
+          "top": 3935.9375,
+          "right": 309.125,
+          "bottom": 3974.9375,
+          "left": 120.859375
+        }
+      ],
+      "font": "500 32.895px / 33.5529px \"Cormorant Garamond\", Georgia, serif"
+    },
+    "family": {
+      "x": 0,
+      "y": 932,
+      "width": 430,
+      "height": 782.8125,
+      "top": 932,
+      "right": 430,
+      "bottom": 1714.8125,
+      "left": 0
+    },
+    "venue": {
+      "x": 0,
+      "y": 2359.8125,
+      "width": 430,
+      "height": 516.4375,
+      "top": 2359.8125,
+      "right": 430,
+      "bottom": 2876.25,
+      "left": 0
+    },
+    "calendar": {
+      "x": 0,
+      "y": 2876.25,
+      "width": 430,
+      "height": 582.015625,
+      "top": 2876.25,
+      "right": 430,
+      "bottom": 3458.265625,
+      "left": 0
+    }
+  }
+]

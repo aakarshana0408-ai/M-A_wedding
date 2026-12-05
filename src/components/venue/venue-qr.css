@@ -1,0 +1,71 @@
+.venue-stationery .venue-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #800d24;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.venue-stationery .venue-qr:focus-visible {
+  outline: 2px solid #9b691b;
+  outline-offset: 5px;
+}
+
+.venue-stationery .venue-qr-square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 194px;
+  height: 194px;
+  padding: 8px;
+  aspect-ratio: 1;
+  background: var(--ve-maroon, #800d24);
+  border-radius: 0;
+}
+
+.venue-stationery .venue-qr-square::before,
+.venue-stationery .venue-qr-square::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid #c5a059;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.venue-stationery .venue-qr-square::after {
+  inset: 6px;
+}
+
+.venue-stationery .venue-qr-inner {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.venue-stationery .venue-qr-code {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.venue-stationery .venue-qr-caption {
+  display: block;
+  margin: 0;
+  color: #800d24;
+  font: italic 500 18px/1.2 var(--font-serif);
+  white-space: nowrap;
+}

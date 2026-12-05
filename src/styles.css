@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #641e2b;
+  --color-gold: #c5a059;
+  --color-ivory: #fff8e7;
+  --color-temple: #234d36;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', Arial, sans-serif;
+}
+
+:root { font-family: var(--font-sans); color: #3d2417; background: #fff8e7; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --maroon: #641e2b; --gold: #c5a059; --ivory: #fff8e7; --green: #234d36; --beige: #e8d6b8; --brown: #3d2417; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; min-width: 320px; }
+body::after { content: ''; pointer-events: none; position: fixed; z-index: 120; inset: 0; opacity: .028; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.8' filter='url(%23n)'/%3E%3C/svg%3E"); }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font-family: inherit; }
+img, svg { display: block; }
+img { max-width: 100%; }
+button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+main:focus { outline: none; }
+::selection { background: #c5a05950; color: #641e2b; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; }
+h2 { font-size: clamp(2.6rem, 4.2vw, 4rem); line-height: 1.06; color: var(--maroon); letter-spacing: -.035em; }
+em { font-weight: 400; }
+.shell { width: min(1200px, calc(100% - 104px)); margin-inline: auto; }
+.section-space { padding-block: 112px; }
+.eyebrow { font-size: .75rem; letter-spacing: .19em; line-height: 1.8; font-weight: 500; text-transform: uppercase; }
+.tamil { font-family: 'Noto Serif Tamil', serif; font-size: .875rem; line-height: 1.9; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 50px; padding: 14px 24px; border: 1px solid transparent; font-size: .8125rem; font-weight: 500; letter-spacing: .025em; transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+.button:hover { transform: translateY(-2px); }
+.button-maroon { color: var(--ivory); background: var(--maroon); }
+.button-maroon:hover { background: #4b1420; box-shadow: 0 8px 24px #641e2b17; }
+.button-gold { color: #431621; background: #d2b373; border-color: #e1c88e; }
+.button-gold:hover { background: #e6cc91; }
+.button-icon { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid #641e2b35; border-radius: 50%; color: var(--maroon); background: transparent; transition: background .2s; }
+.button-icon:hover { background: #e8d6b855; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 17px; color: var(--gold); }
+.ornament > span { height: 1px; width: 60px; background: currentColor; opacity: .6; }
+.ornament svg { width: 35px; height: 28px; }
+.section-heading { max-width: 650px; text-align: center; margin: 0 auto 58px; }
+.section-heading > .eyebrow { color: #86672e; margin-bottom: 14px; }
+.section-heading > .ornament { margin: 23px auto 18px; }
+.section-heading > p:last-child { color: #796554; font-size: .9375rem; line-height: 1.8; }
+.skip-link { position: fixed; left: 16px; top: -100px; z-index: 130; background: var(--maroon); color: var(--ivory); padding: 15px 22px; }
+.skip-link:focus { top: 16px; }
+
+/* Navigation and the opening blessing. */
+.site-header { position: sticky; z-index: 30; top: 0; background: var(--ivory); border-bottom: 1px solid #c5a05940; }
+.header-inner { width: min(1320px, calc(100% - 80px)); margin: auto; height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { color: var(--maroon); font-family: var(--font-serif); font-size: 2.1rem; line-height: 1; white-space: nowrap; }
+.brand span { display: block; font-family: var(--font-sans); font-size: .5rem; letter-spacing: .19em; margin-top: 8px; }
+.desktop-nav { display: flex; gap: 36px; margin-left: 50px; }
+.desktop-nav a { font-size: .8125rem; color: #6b5140; padding-block: 14px; transition: color .2s; }
+.desktop-nav a:hover { color: var(--maroon); }
+.header-actions { display: flex; align-items: center; gap: 18px; }
+.header-share { display: flex; align-items: center; gap: 9px; background: transparent; border: 1px solid #c5a05970; padding: 11px 18px; min-height: 44px; font-size: .75rem; color: var(--maroon); }
+.header-share:hover { background: #e8d6b840; }
+.menu-toggle { background: none; border: 0; color: var(--maroon); width: 44px; height: 44px; display: none; place-items: center; }
+.mobile-nav { display: none; }
+.blessings-section { padding: 17px 0 4px; }
+.blessings-inner { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.blessings-line { height: 1px; background: #c5a05940; flex: 1; max-width: 200px; }
+.blessings-art { width: 170px; height: 64px; object-fit: contain; }
+.blessings-copy .eyebrow { font-size: .625rem; color: #947538; }
+.blessings-copy p:last-child { font-family: var(--font-serif); font-size: .9375rem; color: #715341; margin-top: 2px; }
+.blessings-copy span { color: var(--gold); padding: 0 5px; }
+
+/* A mandapam on warm ivory. */
+.hero-section { position: relative; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 45px; padding: 34px 0 58px; }
+.hero-copy { position: relative; z-index: 2; padding-bottom: 12px; }
+.hero-tamil { color: #90703a; font-size: .875rem; margin-bottom: 21px; }
+.with-line { display: flex; align-items: center; gap: 13px; color: var(--maroon); font-size: .6875rem; letter-spacing: .22em; }
+.with-line::before { content: ''; width: 31px; height: 1px; background: var(--gold); }
+.hero-copy h1 { margin-top: 24px; color: var(--maroon); font-size: clamp(3.7rem, 6.55vw, 6.1rem); line-height: .98; letter-spacing: -.055em; }
+.hero-copy h1 span { display: block; }
+.hero-copy h1 i { display: block; font-size: .56em; color: var(--gold); line-height: 1.1; margin: 1px 0 2px 102px; font-weight: 400; }
+.hero-tagline { font: italic 1.5rem/1.4 var(--font-serif); color: #8f6d38; margin-top: 27px; }
+.hero-message { font-size: .875rem; color: #7a6250; line-height: 1.95; max-width: 380px; margin-top: 15px; }
+.hero-details { margin-top: 27px; display: flex; flex-wrap: wrap; gap: 13px 22px; }
+.hero-details > div { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: #6a4938; }
+.hero-details svg { color: #9c7b43; }
+.hero-buttons { display: flex; align-items: center; gap: 15px; margin-top: 30px; }
+.hero-art { position: relative; max-width: 480px; width: 100%; justify-self: center; }
+.art-arch { position: relative; height: 590px; border: 1px solid #b99b6359; border-radius: 240px 240px 3px 3px; background: #f0e2c9; overflow: hidden; }
+.arch-lines { position: absolute; inset: 10px; border: 1px solid #b68a4855; border-radius: 240px 240px 0 0; z-index: 3; pointer-events: none; }
+.arch-lines::after { content: ''; position: absolute; inset: 8px; border: 1px solid #c5a05933; border-radius: inherit; }
+.arch-thoranam { position: absolute; z-index: 4; top: 91px; left: -21%; width: 142%; max-width: none; height: 96px; object-fit: cover; }
+.arch-sun { position: absolute; top: 40px; width: 70px; left: calc(50% - 35px); color: #aa8441; }
+.arch-sun svg { width: 70px; height: 47px; }
+.hero-banana { position: absolute; width: 112px; bottom: 29px; height: 330px; opacity: .92; }
+.banana-left { left: -27px; transform: rotate(-8deg); }.banana-right { right: -29px; transform: scaleX(-1) rotate(-8deg); }
+.couple-illustration { position: absolute; z-index: 2; bottom: 6px; width: 96%; left: 2%; height: 465px; object-fit: contain; }
+.hero-lamp { position: absolute; color: #a78442; width: 48px; height: 116px; z-index: 3; bottom: 31px; }.hero-lamp-left { left: 20px; }.hero-lamp-right { right: 20px; }
+.arch-ground { position: absolute; height: 21px; bottom: 0; left: 0; right: 0; background: #ddc89f; border-top: 1px solid #c5a05960; }
+.art-caption { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 18px; font: italic 1.125rem var(--font-serif); color: #846634; white-space: nowrap; }
+.art-caption > span { width: 23px; height: 1px; background: #c5a05970; }
+.hero-bottom { border-top: 1px solid #c5a05945; display: flex; align-items: center; justify-content: center; gap: 40px; height: 59px; color: #886d42; }
+.hero-bottom span { font-size: .625rem; letter-spacing: .21em; }.hero-bottom > svg { width: 27px; height: 22px; color: var(--gold); }
+.petals { pointer-events: none; position: absolute; inset: 0; z-index: 5; overflow: hidden; }
+.petals i { position: absolute; left: var(--petal-x); top: -30px; width: 8px; height: 13px; background: #b95f651f; border-radius: 75% 8% 75% 8%; animation: fall var(--petal-duration) var(--petal-delay) linear infinite; }
+@keyframes fall { 0% { transform: translate3d(0,-30px,0) rotate(0deg); opacity: 0; } 8% { opacity: .85; } 95% { opacity: .65; } 100% { transform: translate3d(80px,800px,0) rotate(180deg); opacity: 0; } }
+.lamp-flame { transform-origin: 50% 100%; animation: flicker 3s ease-in-out infinite alternate; }
+@keyframes flicker { from { transform: scaleX(.92) rotate(-1deg); opacity: .8; } to { transform: scaleX(1.06) rotate(1deg); opacity: 1; } }
+
+/* Time, engraved onto a silk-maroon band. */
+.countdown-section { color: var(--ivory); background: var(--maroon); border-block: 4px double #c5a05995; position: relative; }
+.countdown-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-block: 42px; }
+.countdown-intro { display: flex; align-items: center; gap: 23px; }.countdown-intro > svg { width: 54px; height: 44px; color: var(--gold); }
+.countdown-intro .eyebrow { font-size: .625rem; color: #dfbd7b; letter-spacing: .15em; }
+.countdown-intro h2 { color: var(--ivory); font-size: 2.05rem; letter-spacing: -.02em; margin-top: 7px; }
+.countdown-intro p:last-child { margin-top: 10px; font-size: .6875rem; color: #e5cdb7; letter-spacing: .04em; }
+.countdown-clock { display: flex; align-items: center; }
+.countdown-unit { position: relative; text-align: center; padding-inline: 22px; min-width: 88px; }
+.countdown-unit + .countdown-unit::before { content: ':'; position: absolute; left: -2px; top: 7px; font-family: var(--font-serif); font-size: 1.7rem; color: #c5a059a0; }
+.countdown-value { display: block; font-family: var(--font-serif); font-size: 3.3rem; line-height: 1; font-variant-numeric: tabular-nums; color: #f4ddb1; }
+.countdown-label { display: block; font-size: .5625rem; text-transform: uppercase; letter-spacing: .17em; margin-top: 10px; color: #ddc5ad; }
+
+/* Individual portraits and family invitations. */
+.couple-section { background: #fffaf0; }
+.couple-grid { display: grid; grid-template-columns: 1fr 80px 1fr; max-width: 900px; margin: auto; align-items: center; }
+.person { text-align: center; }
+.portrait-frame { position: relative; width: 148px; height: 175px; margin: 0 auto 24px; background: #efe3cc80; border: 1px solid #c5a05970; border-radius: 85px 85px 6px 6px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.portrait-lines { position: absolute; inset: 7px; border: 1px solid #c5a05950; border-radius: 85px 85px 0 0; }
+.portrait-frame > svg { width: 30px; height: 20px; color: var(--gold); margin-top: 13px; }
+.portrait-initial { font: 5.4rem/.95 var(--font-serif); color: var(--maroon); padding: 5px 0; }
+.portrait-flourish { color: #ab8845; font-size: 1rem; line-height: 1; }
+.person-bride .portrait-frame { background: #eadcce80; }
+.person-photo { width: 100%; height: 100%; object-fit: cover; }
+.person-role { color: #8b6d37; font-size: .6875rem; margin-bottom: 8px; }
+.person h3 { font-size: 2.4rem; line-height: 1.12; color: var(--maroon); letter-spacing: -.025em; }
+.qualification { font: 1.25rem var(--font-serif); color: #8c6e44; margin-top: 6px; }
+.person-divider { width: 36px; height: 1px; background: var(--gold); margin: 20px auto; }
+.workplace { font-size: .875rem; color: #634c38; }.parent-label { font: italic 1.125rem var(--font-serif); color: #927d65; margin-top: 20px; }
+.parent-names { font: 1.375rem var(--font-serif); color: #5e3b2b; margin-top: 7px; }.hometown { font-size: .75rem; color: #7b6957; margin-top: 8px; line-height: 1.7; }
+.couple-connector { display: flex; flex-direction: column; gap: 28px; align-items: center; color: #b58e4c; padding-top: 35px; }
+.couple-connector > span { width: 1px; height: 75px; background: #c5a05955; }
+.families-section { position: relative; overflow: hidden; background: var(--green); color: var(--ivory); border-block: 5px double #c5a05980; }
+.family-kolam { position: absolute; width: 370px; height: 370px; top: calc(50% - 185px); opacity: .14; }.family-kolam-left { left: -205px; }.family-kolam-right { right: -205px; }
+.families-inner { position: relative; }
+.family-lotus { width: 45px; height: 34px; margin: 0 auto 18px; color: #dfbf7e; }
+.families-section .section-heading { max-width: 680px; margin-bottom: 49px; }
+.families-section .eyebrow { color: #dfbf7e; }.families-section h2 { color: var(--ivory); }
+.families-section .section-heading > .invitation-message { color: #e6dfca; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.65; margin: 26px auto 0; max-width: 620px; }
+.families-grid { display: grid; grid-template-columns: 1fr 90px 1fr; max-width: 850px; text-align: center; margin: auto; align-items: center; }
+.families-grid .eyebrow { font-size: .625rem; }.families-grid h3 { margin-top: 15px; font-size: 2rem; line-height: 1.1; color: #fff5dd; }
+.families-grid h3 i { display: block; font-size: 1.6rem; line-height: 1.2; color: #dfbf7e; margin-block: 3px; }
+.families-grid p:last-child { margin-top: 14px; font-size: .75rem; color: #d0d6bd; }
+.families-divider { height: 115px; width: 1px; background: #c5a05955; margin: auto; position: relative; }
+.families-divider svg { width: 36px; height: 33px; position: absolute; left: -18px; top: 40px; background: var(--green); color: #c5a059; padding-block: 5px; }
+.family-tamil { text-align: center; font-size: .875rem; color: #dcc58d; margin-top: 50px; }
+
+/* Evening and morning have their own colours and character. */
+.celebrations-section { background: var(--ivory); }
+.events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1010px; margin: auto; }
+.event-card { position: relative; padding: 34px 42px 43px; text-align: center; overflow: hidden; }
+.event-reception { background: var(--maroon); color: #fff1d6; }.event-wedding { background: #f0e4cd; color: var(--maroon); }
+.event-border { position: absolute; inset: 10px; border: 1px solid #c5a05980; pointer-events: none; }
+.event-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; color: #d8b775; }.event-top .eyebrow { font-size: .5625rem; letter-spacing: .14em; }.event-wedding .event-top { color: #95702f; }
+.event-illustration { height: 118px; display: flex; align-items: flex-end; justify-content: center; gap: 28px; margin: 17px auto 18px; color: #c5a059; }
+.event-illustration > .lamp { width: 36px; height: 104px; }.event-illustration > svg:not(.lamp):not(.event-leaf) { width: 60px; height: 45px; margin-bottom: 8px; }
+.event-illustration > img { width: 180px; height: 118px; object-fit: contain; }
+.event-illustration .event-leaf { width: 29px; height: 85px; margin-bottom: 5px; }.event-illustration .leaf-right { transform: scaleX(-1); }
+.event-wedding .event-illustration { gap: 9px; }
+.event-card h3 { font-size: 2.625rem; line-height: 1.1; letter-spacing: -.02em; }.event-subtitle { font: italic 1.125rem/1.5 var(--font-serif); color: #e3cbb3; margin-top: 9px; }.event-wedding .event-subtitle { color: #8f7354; }
+.event-rule { width: 40px; height: 1px; background: var(--gold); margin: 23px auto; }
+.event-day { font-size: .6875rem; text-transform: uppercase; letter-spacing: .18em; opacity: .8; }.event-date { font: 1.875rem var(--font-serif); margin-top: 5px; }
+.event-time { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: .8125rem; margin-top: 13px; }.event-time > span { font-size: .625rem; color: #d9b77a; }.event-wedding .event-time > span { color: #8f723c; }
+.event-calendar { margin-top: 30px; color: #f3ddb0; border-color: #c5a05990; background: transparent; font-size: .75rem; padding-inline: 25px; min-height: 46px; }.event-calendar:hover { background: #c5a05920; }
+.event-wedding .event-calendar { border-color: #b08b4b90; color: var(--maroon); }
+.celebrations-note { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .75rem; color: #81684b; margin-top: 27px; }
+
+/* The venue is drawn as a keepsake, with an actual address for navigation. */
+.venue-section { background: #f6efdf; border-block: 1px solid #c5a05940; }
+.venue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
+.venue-art { position: relative; min-height: 405px; display: grid; place-items: center; background: #efe1c7; border: 1px solid #c5a05970; padding: 30px; }
+.venue-art-inner { width: 100%; border: 1px solid #c5a05955; padding: 28px 20px 25px; text-align: center; }.venue-art-inner > .eyebrow { font-size: .5625rem; color: #886732; }.venue-art-inner > img { width: 100%; height: 220px; object-fit: contain; margin-top: 3px; }.venue-art-inner .ornament { margin-top: 2px; }.venue-art-inner p:last-child { font: italic 1.125rem var(--font-serif); color: #8b6b38; margin-top: 10px; }
+.venue-art-corner { position: absolute; width: 34px; height: 34px; border: solid #a8823d; }.corner-tl { top: -5px; left: -5px; border-width: 2px 0 0 2px; }.corner-br { bottom: -5px; right: -5px; border-width: 0 2px 2px 0; }
+.venue-copy > .eyebrow { color: #8d6a30; font-size: .6875rem; margin-bottom: 15px; }.venue-copy h2 { font-size: 4rem; }.venue-copy h2 em { color: #a98448; }
+.venue-location { display: flex; align-items: flex-start; gap: 14px; margin: 28px 0; }.venue-location > svg { flex: 0 0 auto; color: #a07e42; margin-top: 5px; }.venue-location h3 { font-size: 1.75rem; color: var(--maroon); }.venue-location p { font-size: .8125rem; line-height: 1.9; margin-top: 8px; color: #7c654d; }
+.maps-note { font-size: .6875rem; line-height: 1.6; color: #8d785f; margin-top: 15px; }
+.music-control { position: fixed; z-index: 35; right: 22px; bottom: 20px; display: flex; align-items: center; flex-direction: column; gap: 4px; }.music-button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--maroon); color: #e5c98c; border: 1px solid #c5a05985; box-shadow: 0 3px 18px #3d241722; }.music-button:disabled { background: var(--ivory); color: #9c7c51; }.music-caption { font-size: .5rem; color: #6c5138; background: var(--ivory); padding: 2px 5px; border-radius: 2px; }.music-button.is-playing { outline: 3px solid #c5a05930; outline-offset: 3px; }
+.toast-region { position: fixed; z-index: 150; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(440px, calc(100% - 100px)); pointer-events: none; }.toast { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--green); color: var(--ivory); border: 1px solid #c5a05980; font-size: .8125rem; line-height: 1.6; padding: 15px 20px; box-shadow: 0 8px 30px #3d241725; }.toast svg { flex-shrink: 0; color: #dfc38a; }
+.share-overlay { position: fixed; inset: 0; z-index: 160; background: #3d241780; display: grid; place-items: center; padding: 20px; }.share-dialog { position: relative; width: min(470px,100%); background: var(--ivory); border: 1px solid var(--gold); padding: 45px 30px 30px; }.share-dialog h2 { font-size: 2.5rem; }.share-dialog p { margin: 15px 0; font-size: .875rem; line-height: 1.8; }.share-dialog textarea { width: 100%; min-height: 125px; padding: 12px; border: 1px solid #c5a059; background: #fffaf1; font-size: 1rem; line-height: 1.6; margin-bottom: 20px; }.share-close { position: absolute; top: 10px; right: 10px; border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--maroon); }
+
+@media (min-width: 1500px) { .hero-grid { padding-top: 45px; padding-bottom: 65px; }.art-arch { height: 615px; }.couple-illustration { height: 490px; } }
+@media (max-width: 1100px) {
+  .shell { width: calc(100% - 72px); }.hero-grid { gap: 28px; }.hero-copy h1 { font-size: 6.5vw; }.art-arch { height: 520px; }.couple-illustration { height: 410px; }.arch-thoranam { top: 76px; }.arch-sun { top: 30px; }.hero-banana { width: 105px; height: 285px; }.hero-lamp { width: 39px; height: 100px; }.hero-lamp-left { left: 12px; }.hero-lamp-right { right: 12px; }.hero-details { gap: 12px; }.hero-details > div { font-size: .6875rem; }.hero-tagline { font-size: 1.35rem; }.countdown-inner { gap: 20px; }.countdown-intro { gap: 15px; }.countdown-intro > svg { display: none; }.countdown-intro h2 { font-size: 1.9rem; }.countdown-unit { padding-inline: 17px; min-width: 75px; }.countdown-value { font-size: 3rem; }.venue-grid { gap: 55px; }.event-card { padding-inline: 30px; }.event-card h3 { font-size: 2.4rem; }.desktop-nav { margin-left: 0; gap: 25px; }
+}
+@media (max-width: 800px) {
+  .shell { width: calc(100% - 44px); }.section-space { padding-block: 80px; }.header-inner { width: calc(100% - 40px); height: 75px; }.desktop-nav { display: none; }.menu-toggle { display: grid; }.header-share { padding-inline: 12px; }.mobile-nav { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; padding: 12px 22px 20px; background: var(--ivory); box-shadow: 0 10px 15px #3d24170d; border-bottom: 1px solid #c5a05960; }.mobile-nav a { padding: 14px 8px; font-size: .875rem; }.blessings-inner { gap: 12px; }.blessings-line { max-width: 75px; }.blessings-art { width: 145px; height: 56px; }.blessings-copy .eyebrow { font-size: .5625rem; }.blessings-copy p:last-child { font-size: .8125rem; }.blessings-copy span { padding-inline: 2px; }.hero-grid { grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 25px; padding-bottom: 40px; }.hero-tamil { font-size: .6875rem; margin-bottom: 16px; }.with-line { font-size: .5625rem; letter-spacing: .13em; gap: 8px; }.with-line::before { width: 18px; }.hero-copy h1 { margin-top: 19px; font-size: 6.7vw; }.hero-copy h1 i { margin-left: 60px; }.hero-tagline { font-size: 1.125rem; margin-top: 20px; }.hero-message { font-size: .8125rem; line-height: 1.8; }.hero-details { margin-top: 20px; flex-direction: column; }.hero-buttons { margin-top: 22px; gap: 10px; }.hero-buttons .button { font-size: .6875rem; padding-inline: 13px; min-height: 46px; gap: 8px; }.hero-buttons .button-icon { width: 43px; height: 43px; flex-shrink: 0; }.art-arch { height: 440px; }.couple-illustration { height: 350px; }.hero-banana { width: 84px; height: 235px; }.arch-thoranam { height: 75px; top: 60px; }.arch-sun { top: 22px; width: 48px; left: calc(50% - 24px); }.arch-sun svg { width: 48px; height: 34px; }.hero-lamp { width: 30px; height: 80px; bottom: 24px; }.art-caption { font-size: .875rem; gap: 6px; }.art-caption > span { width: 10px; }.countdown-inner { flex-direction: column; gap: 24px; padding-block: 36px; }.countdown-intro { text-align: center; }.countdown-clock { width: 100%; max-width: 370px; justify-content: center; }.countdown-unit { flex: 1; }.countdown-intro h2 { font-size: 2rem; }.couple-grid { grid-template-columns: 1fr 35px 1fr; }.person h3 { font-size: 2rem; }.parent-names { font-size: 1.1875rem; }.hometown { font-size: .6875rem; }.families-grid { grid-template-columns: 1fr 45px 1fr; }.families-grid h3 { font-size: 1.8rem; }.families-grid p:last-child { font-size: .6875rem; }.events-grid { gap: 20px; }.event-card { padding: 27px 25px 35px; }.event-top .eyebrow { max-width: 130px; text-align: left; font-size: .5rem; }.event-top > svg { width: 24px; flex-shrink: 0; }.event-card h3 { font-size: 2rem; }.event-subtitle { font-size: 1rem; }.event-date { font-size: 1.6rem; }.event-time { font-size: .75rem; gap: 6px; }.event-illustration > img { width: 150px; }.event-illustration { gap: 18px; }.venue-grid { gap: 35px; }.venue-art { padding: 16px; min-height: 335px; }.venue-art-inner { padding-inline: 10px; }.venue-art-inner > img { height: 180px; }.venue-copy h2 { font-size: 3rem; }.venue-copy > .eyebrow { font-size: .5625rem; }.venue-location { gap: 9px; margin-block: 20px; }.venue-location h3 { font-size: 1.5rem; }.venue-location p { font-size: .75rem; }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 90px; }.shell { width: calc(100% - 40px); }.section-space { padding-block: 68px; }.eyebrow { font-size: .6875rem; }.section-heading { margin-bottom: 38px; }.section-heading > p:last-child { font-size: .875rem; }.section-heading > .eyebrow { font-size: .625rem; }.section-heading > .ornament { margin-block: 19px 16px; }
+  .header-inner { width: calc(100% - 34px); height: 70px; gap: 12px; }.brand { font-size: 1.85rem; }.brand span { font-size: .4375rem; letter-spacing: .12em; margin-top: 6px; }.header-actions { gap: 4px; }.header-share { border: 0; min-width: 44px; min-height: 44px; padding: 12px; }.header-share > svg { width: 18px; height: 18px; }.header-share span { display: none; }.menu-toggle svg { width: 21px; }
+  .blessings-section { padding: 15px 0 0; }.blessings-inner { flex-direction: column; gap: 1px; }.blessings-line { display: none; }.blessings-art { width: 155px; height: 53px; }.blessings-copy { text-align: center; }.blessings-copy .eyebrow { font-size: .5rem; letter-spacing: .16em; }.blessings-copy p:last-child { font-size: .8125rem; margin-top: 2px; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; padding-top: 34px; padding-bottom: 33px; gap: 34px; }.hero-copy { padding-bottom: 0; }.hero-tamil { font-size: .75rem; margin-bottom: 15px; }.with-line { justify-content: center; font-size: .5625rem; }.with-line::after { content: ''; width: 18px; height: 1px; background: var(--gold); }.hero-copy h1 { font-size: clamp(3.35rem, 12.5vw, 4.8rem); margin-top: 22px; line-height: .98; letter-spacing: -.05em; }.hero-copy h1 i { margin: 5px 0; font-size: .56em; }.hero-tagline { font-size: 1.3rem; margin-top: 21px; }.hero-message { max-width: 310px; margin: 11px auto 0; font-size: .8125rem; line-height: 1.8; }.hero-details { flex-direction: row; justify-content: center; gap: 11px 17px; margin-top: 20px; }.hero-details > div { font-size: .625rem; gap: 6px; }.hero-details svg { width: 15px; height: 15px; }.hero-buttons { justify-content: center; margin-top: 23px; gap: 12px; }.hero-buttons .button { font-size: .75rem; padding-inline: 20px; min-height: 48px; }.hero-buttons .button-icon { width: 46px; height: 46px; }.hero-art { max-width: 360px; width: calc(100% - 20px); }.art-arch { height: 455px; border-radius: 190px 190px 3px 3px; }.couple-illustration { height: 360px; width: 100%; left: 0; }.hero-banana { width: 94px; height: 260px; }.arch-thoranam { top: 66px; height: 78px; }.arch-sun { top: 23px; }.hero-lamp { width: 34px; height: 90px; }.hero-lamp-left { left: 13px; }.hero-lamp-right { right: 13px; }.art-caption { font-size: .9375rem; margin-top: 16px; gap: 10px; }.art-caption > span { width: 15px; }.hero-bottom { gap: 18px; height: 53px; }.hero-bottom span { font-size: .5rem; letter-spacing: .12em; }.hero-bottom > svg { width: 23px; height: 19px; }
+  .countdown-inner { padding-block: 32px; gap: 25px; }.countdown-intro .eyebrow { font-size: .5625rem; }.countdown-intro h2 { font-size: 1.9rem; margin-top: 9px; }.countdown-intro p:last-child { font-size: .625rem; }.countdown-clock { max-width: 330px; }.countdown-unit { min-width: 0; padding-inline: 10px; }.countdown-value { font-size: 2.9rem; }.countdown-label { font-size: .5rem; letter-spacing: .15em; margin-top: 7px; }.countdown-unit + .countdown-unit::before { top: 4px; }
+  .couple-grid { grid-template-columns: 1fr; gap: 35px; }.portrait-frame { width: 142px; height: 169px; margin-bottom: 22px; }.person h3 { font-size: 2.5rem; }.parent-names { font-size: 1.4rem; }.hometown { font-size: .75rem; }.qualification { font-size: 1.25rem; }.person-role { font-size: .625rem; }.couple-connector { padding: 0; flex-direction: row; justify-content: center; gap: 22px; }.couple-connector > span { height: 1px; width: 57px; }.couple-connector > svg { width: 19px; height: 19px; }
+  .families-section .section-heading { margin-bottom: 35px; }.families-section h2 { font-size: 2.65rem; max-width: 330px; margin: auto; }.families-section .section-heading > .invitation-message { font-size: 1.25rem; line-height: 1.65; margin-top: 24px; }.families-grid { grid-template-columns: 1fr; gap: 28px; }.families-grid h3 { font-size: 2.2rem; margin-top: 12px; }.families-grid h3 i { font-size: 1.45rem; margin-block: 3px; }.families-grid .eyebrow { font-size: .625rem; }.families-grid p:last-child { font-size: .75rem; }.families-divider { height: 1px; width: 105px; margin-block: 8px; }.families-divider svg { left: calc(50% - 18px); top: -16px; padding: 5px; }.family-tamil { font-size: .75rem; margin-top: 35px; }.family-kolam { width: 300px; height: 300px; }.family-kolam-left { left: -220px; top: 14%; }.family-kolam-right { right: -220px; top: auto; bottom: 12%; }
+  .events-grid { grid-template-columns: 1fr; gap: 24px; max-width: 390px; }.event-card { padding: 30px 32px 38px; }.event-top .eyebrow { max-width: none; font-size: .5625rem; }.event-top > svg { width: 27px; }.event-card h3 { font-size: 2.65rem; }.event-subtitle { font-size: 1.125rem; }.event-illustration { margin-top: 16px; margin-bottom: 18px; height: 110px; }.event-illustration > img { width: 180px; height: 115px; }.event-date { font-size: 2rem; }.event-time { font-size: .8125rem; gap: 9px; }.event-day { font-size: .6875rem; }.event-calendar { margin-top: 27px; font-size: .75rem; min-height: 48px; }.celebrations-note { font-size: .6875rem; max-width: 260px; margin: 22px auto 0; line-height: 1.8; text-align: center; align-items: flex-start; }.celebrations-note svg { flex-shrink: 0; margin-top: 3px; }
+  .venue-grid { grid-template-columns: 1fr; gap: 40px; max-width: 390px; }.venue-art { min-height: 325px; padding: 20px; }.venue-art-inner { padding-block: 24px; }.venue-art-inner > img { height: 177px; }.venue-copy { text-align: center; }.venue-copy > .eyebrow { font-size: .625rem; }.venue-copy h2 { font-size: 3.5rem; }.venue-location { justify-content: center; text-align: left; margin-block: 24px; gap: 12px; }.venue-location h3 { font-size: 1.7rem; }.venue-location p { font-size: .75rem; }.venue-copy .button { padding-inline: 25px; }.maps-note { font-size: .625rem; }.music-control { right: 12px; bottom: 13px; }.music-button { width: 41px; height: 41px; }.toast-region { width: calc(100% - 90px); bottom: 20px; left: 15px; transform: none; }.toast { font-size: .75rem; padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } .petals { display: none; } }
+
+/* Keep information comfortable to read on the phones this invitation is shared on. */
+.hero-message, .section-heading > p:last-child, .workplace, .venue-location p, .share-dialog p { font-size: 1rem; }
+.hero-details > div, .event-time, .hometown, .families-grid p:last-child, .parent-label, .maps-note, .celebrations-note { font-size: .875rem; }
+.desktop-nav a, .header-share, .button, .event-calendar, .event-day { font-size: .875rem; }
+.countdown-label { font-size: .75rem; letter-spacing: .08em; }
+.hero-details { row-gap: 12px; }
+@media (max-width: 600px) { .hero-details { flex-direction: column; align-items: center; }.hero-details > div { font-size: .8125rem; }.hero-buttons .button { font-size: .8125rem; }.hero-message { max-width: 330px; }.event-time { font-size: .875rem; }.event-time > span { font-size: .75rem; }.hero-copy h1 { font-size: clamp(3.2rem, 12.5vw, 4.8rem); } }
+
+/* Gold remains ornamental; darker ink keeps small text readable on ivory. */
+.blessings-copy .eyebrow, .hero-tamil, .hero-tagline, .parent-label, .venue-art-inner > .eyebrow, .venue-art-inner p:last-child, .venue-copy > .eyebrow, .maps-note { color: #795c32; }
+.event-wedding .event-subtitle { color: #78593b; }
+.eyebrow, .section-heading > .eyebrow, .person-role, .families-grid .eyebrow, .event-top .eyebrow, .venue-art-inner > .eyebrow, .venue-copy > .eyebrow, .blessings-copy .eyebrow { font-size: .75rem; }
+.hero-bottom span, .countdown-intro .eyebrow, .countdown-intro p:last-child, .event-time > span { font-size: .75rem; }
+@media (max-width: 600px) {
+  .hero-message { display: none; }
+  .hero-details { flex-direction: row; gap: 12px 16px; }
+  .hero-details > div { font-size: .8125rem; }
+  .hero-grid { padding-top: 28px; gap: 29px; }
+  .hero-tamil { margin-bottom: 12px; }
+  .hero-copy h1 { margin-top: 19px; }
+  .hero-bottom span { font-size: .625rem; letter-spacing: .08em; }
+  .hero-bottom { gap: 15px; }
+  .with-line { font-size: .625rem; }
+  .blessings-copy .eyebrow { font-size: .625rem; }
+  .event-top .eyebrow { font-size: .625rem; }
+}

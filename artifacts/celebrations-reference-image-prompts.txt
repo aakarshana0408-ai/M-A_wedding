@@ -1,0 +1,23 @@
+Mode: built-in image_gen. Both final assets are saved in the project.
+
+Background edit source: user's latest attached 1024x1536 Reception/Wedding reference.
+Generated source: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-6eb8a6ab-8fa2-4aae-991e-1759fe32eb7a.png
+Final asset: public/images/celebrations/combined-reference-clean.webp (1024x1536; WebP export only, no subsequent content edits).
+
+Exact background prompt:
+Use case: precise-object-edit.
+Asset type: clean decorative background for the existing combined Reception and Wedding invitation section.
+Input images: EDIT TARGET is the user's latest attached 1024x1536 portrait invitation reference, with the words Reception and Wedding, dates and times. The other recent image is the older text-free 941x1671 background, for context only; DO NOT copy its taller layout or different arch.
+Primary request: Make an exact text-free decorative background from the NEW reference. Preserve its full 2:3 portrait composition and every retained decorative element at exactly its existing position, scale, colour and drawing style.
+Keep: warm cream paper; thick delicately sculpted antique golden temple arch with floral vine filigree near the top; orange/yellow marigold garlands; six hanging realistic golden bells; golden Ganesha at top centre; pink lotus at right around 38% height; golden kalasam and brass oil lamp at bottom left; colourful Tamil temple gopuram at bottom right; all bottom flowers and botanicals.
+Remove ONLY the central live-content graphics: both maroon headings, all weekday/date/time lettering and numbers, the two tiny clock icons, all horizontal lotus dividers, the calligraphic golden flourish below Wedding, and the thin ornamental frame around the wedding date. Fill their removed areas seamlessly with the same existing warm cream paper. These will be recreated in live HTML and native SVG at the same positions.
+Do not retain any letters, numbers, clock icons, central dividers, or date frame. Do not move, redraw, distort, crop, enlarge or add any retained artwork. Remove any narrow dark grey screenshot gutter at the far left edge; extend matching cream to the clean canvas edge. Keep the complete arch, bells, Ganesha, kalasam, lamp, lotus and gopuram. No new objects, no extra decorations. Output a clean full-bleed 2:3 portrait bitmap.
+
+Transparent petal generated source: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-97d3fa0f-484e-44e8-a103-3e0dc6a78328.png
+Final asset: public/images/celebrations/rose-petal.png (128x128 PNG web export; source aspect ratio and alpha preserved; no creative content edits).
+
+Exact petal prompt:
+Use case: photorealistic-natural.
+Asset type: one tiny transparent flower-petal sprite for a Tamil wedding invitation.
+Primary request: A single isolated realistic rose petal, a delicate naturally curved teardrop with a soft blush pink body and pale warm peach translucent edge, seen slightly from above. Fine natural veining, satin organic surface, softly curled tip, gentle natural shading. The petal fills approximately 80% of a tight square frame and is completely visible.
+Background: genuinely transparent alpha, no surface, no backdrop, no cast shadow or glow. Exactly one petal, not a flower, not multiple petals, not a scatter, not an emoji, not a confetti shape. Suitable for a subtle 6–14px drifting flower shower. No text.

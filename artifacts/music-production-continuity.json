@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "duration": 65.546213,
+    "source": "/audio/wedding-music.mp3",
+    "videoMuted": true,
+    "audioCount": 1
+  },
+  "before": {
+    "time": 0.183599,
+    "at": 4123,
+    "plays": 1,
+    "pauses": 1,
+    "loads": 0
+  },
+  "after": {
+    "time": 6.12835,
+    "at": 10075.09999999986,
+    "same": true,
+    "plays": 1,
+    "pauses": 1,
+    "loads": 0
+  },
+  "pausedAt": 6.617795,
+  "loopBefore": {
+    "plays": 2,
+    "pauses": 3,
+    "loads": 0
+  },
+  "loopAfter": {
+    "time": 0.002932,
+    "same": true,
+    "loop": true,
+    "plays": 2,
+    "pauses": 3,
+    "loads": 0
+  },
+  "errors": []
+}

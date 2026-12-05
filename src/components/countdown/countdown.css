@@ -1,0 +1,60 @@
+@font-face {
+  font-family: 'Countdown Great Vibes'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/countdown-great-vibes-latin-400.woff2') format('woff2');
+}
+.countdown-section.countdown-temple {
+  --ct-maroon: #690e0b; --ct-gold: #ad7328;
+  position: relative; isolation: isolate; box-sizing: border-box; border: 0;
+  width: 100%; aspect-ratio: 2.35;
+  color: var(--ct-maroon); background: #f3c4a5;
+}
+.countdown-temple .ct-background { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.countdown-temple .ct-background img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.countdown-temple .ct-content {
+  position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+  width: 80%; height: 100%; margin-inline: auto;
+  padding-block: 4.65vw 0; text-align: center;
+}
+.countdown-temple .ct-divider-top { width: 11.5vw; height: auto; flex: none; margin-bottom: 1.05vw; }
+.countdown-temple .ct-eyebrow {
+  color: var(--ct-maroon); font: 600 1.45vw/1.4 var(--font-serif);
+  letter-spacing: .27em; max-width: 100%;
+}
+.countdown-temple .ct-title {
+  display: flex; align-items: baseline; justify-content: center; gap: .2em; flex-wrap: nowrap;
+  width: 100%; margin: 1.2vw 0 .8vw;
+  color: var(--ct-maroon); font: 400 4.4vw/1.2 var(--font-serif); letter-spacing: -.025em;
+}
+.countdown-temple .ct-title-serif { white-space: nowrap; }
+.countdown-temple .ct-title-script { font: 400 1.5em/1.15 'Countdown Great Vibes', cursive; letter-spacing: 0; padding-inline: .06em .12em; }
+.countdown-temple .countdown-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1%; width: 80%; max-width: none; margin: 0; }
+.countdown-temple .ct-unit { position: relative; display: grid; place-items: center; min-width: 0; padding: 0; aspect-ratio: 1334 / 1179; }
+.countdown-temple .ct-unit + .ct-unit::before { content: none; }
+.countdown-temple .ct-frame { position: absolute; inset: 0; pointer-events: none; }
+.countdown-temple .ct-frame img { width: 100%; height: 100%; object-fit: contain; }
+.countdown-temple .ct-unit-copy { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 75%; padding-bottom: 1%; }
+.countdown-temple .ct-digits { position: relative; display: grid; width: 100%; }
+.countdown-temple .countdown-value, .countdown-temple .ct-digit-previous {
+  display: block; grid-area: 1 / 1; width: 100%; color: var(--ct-maroon);
+  font: 400 6.3vw/.94 var(--font-serif); font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em; text-align: center;
+}
+.countdown-temple .countdown-label { display: block; color: var(--ct-maroon); font: 500 1.55vw/1.3 var(--font-serif); letter-spacing: .1em; margin-top: .4em; text-transform: uppercase; }
+.countdown-temple .ct-joiner { position: absolute; top: 37%; right: -8%; width: 12%; height: 26%; color: var(--ct-gold); }
+.countdown-temple .ct-unit:last-child .ct-joiner { display: none; }
+.countdown-temple .ct-divider-bottom { flex: none; width: 52%; height: auto; margin-top: .3vw; }
+.countdown-temple .ct-completion { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.countdown-temple[data-reveal='waiting'] [data-countdown-reveal], .countdown-temple[data-reveal='waiting'] .ct-divider-top, .countdown-temple[data-reveal='waiting'] .ct-divider-bottom { opacity: 0; }
+.countdown-temple[data-reveal='complete'] [data-countdown-reveal] { opacity: 1 !important; transform: none !important; }
+@media (max-width: 700px) {
+  /* A small height allowance keeps the live digits legible in the wide strip. */
+  .countdown-section.countdown-temple { aspect-ratio: 2.15; }
+  .countdown-temple .ct-eyebrow { font-size: clamp(8px, 2.1vw, 14px); line-height: 1.4; letter-spacing: .15em; }
+  .countdown-temple .ct-title { font-size: 5vw; margin-block: 1vw .8vw; }
+  .countdown-temple .countdown-clock { width: 100%; }
+  .countdown-temple .countdown-value, .countdown-temple .ct-digit-previous { font-size: clamp(24px, 6.8vw, 48px); line-height: .95; }
+  .countdown-temple .countdown-label { margin-top: .2em; font-size: clamp(8px, 2.1vw, 15px); letter-spacing: .025em; line-height: 1.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-temple [data-countdown-reveal], .countdown-temple .ct-divider-top, .countdown-temple .ct-divider-bottom { opacity: 1 !important; transform: none !important; }
+}

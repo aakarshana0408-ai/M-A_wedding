@@ -1,0 +1,11 @@
+Mode: built-in image_gen, precise-object-edit of the user's second Save the Date background reference.
+Source: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-42dbca96-4d68-4f03-896a-1e7cf8440924.png
+Project asset: public/images/save-date/watercolour-feet-paper.webp
+Post-edit processing: WebP format conversion only. All headings, month/day labels, dates, heart number and countdown values are rendered live. Native SVG ornaments provide the heart and thin gold embellishments. No bells or temple arches were added.
+
+Final prompt:
+Use case: precise-object-edit.
+Asset type: wedding Save the Date decorative background.
+Input image is the EDIT TARGET: the user's SECOND attached image, the TEXT-FREE portrait ivory paper background with a traditional watercolour bride's saree/anklets/mehendi feet at the upper left, groom's ivory veshti and bare feet at the upper right, short orange/yellow marigold garlands at the top sides, and a few scattered orange marigold flowers.
+Prepare a clean faithful copy of this supplied artwork for a live website. Preserve the exact composition, portrait aspect ratio and full framing. Keep the watercolour feet, saree, anklets, henna, veshti, marigold garlands and scattered flowers exactly in the same places with the same scale, colours and drawing style. Preserve the large blank textured ivory paper area beneath them.
+Only clean minor compression/ragged cutout artefacts. Keep the paper warm ivory, matching the existing natural cream paper texture. Do not redraw or reinterpret the retained artwork. No letters, words, calendar, dates, digits, heart, countdown, ornamental frames, location pins, temple arches or new objects. Do not add brass bells: this is the second text-free background image only, not the first completed invitation reference. Do not crop, move or stretch any artwork. The top illustration will be made proportionally smaller with responsive HTML/CSS.

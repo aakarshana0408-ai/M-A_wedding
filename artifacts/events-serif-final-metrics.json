@@ -1,0 +1,92 @@
+[
+  {
+    "width": 320,
+    "height": 480,
+    "overflow": false,
+    "headings": [
+      {
+        "text": "Reception",
+        "family": "\"Celebrations Cormorant Garamond\", Georgia, serif",
+        "size": "34.464px",
+        "style": "italic",
+        "weight": "500",
+        "spacing": "normal",
+        "color": "rgb(120, 14, 24)",
+        "fontLoaded": true
+      },
+      {
+        "text": "Wedding",
+        "family": "\"Celebrations Cormorant Garamond\", Georgia, serif",
+        "size": "52.512px",
+        "style": "normal",
+        "weight": "500",
+        "spacing": "-1.57536px",
+        "color": "rgb(120, 14, 24)",
+        "fontLoaded": true
+      }
+    ],
+    "petals": 6,
+    "artwork": "/images/celebrations/combined-reference-clean.webp",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 585,
+    "overflow": false,
+    "headings": [
+      {
+        "text": "Reception",
+        "family": "\"Celebrations Cormorant Garamond\", Georgia, serif",
+        "size": "42.003px",
+        "style": "italic",
+        "weight": "500",
+        "spacing": "normal",
+        "color": "rgb(120, 14, 24)",
+        "fontLoaded": true
+      },
+      {
+        "text": "Wedding",
+        "family": "\"Celebrations Cormorant Garamond\", Georgia, serif",
+        "size": "63.999px",
+        "style": "normal",
+        "weight": "500",
+        "spacing": "-1.91997px",
+        "color": "rgb(120, 14, 24)",
+        "fontLoaded": true
+      }
+    ],
+    "petals": 6,
+    "artwork": "/images/celebrations/combined-reference-clean.webp",
+    "errors": []
+  },
+  {
+    "width": 430,
+    "height": 645,
+    "overflow": false,
+    "headings": [
+      {
+        "text": "Reception",
+        "family": "\"Celebrations Cormorant Garamond\", Georgia, serif",
+        "size": "46.311px",
+        "style": "italic",
+        "weight": "500",
+        "spacing": "normal",
+        "color": "rgb(120, 14, 24)",
+        "fontLoaded": true
+      },
+      {
+        "text": "Wedding",
+        "family": "\"Celebrations Cormorant Garamond\", Georgia, serif",
+        "size": "70.563px",
+        "style": "normal",
+        "weight": "500",
+        "spacing": "-2.11689px",
+        "color": "rgb(120, 14, 24)",
+        "fontLoaded": true
+      }
+    ],
+    "petals": 6,
+    "artwork": "/images/celebrations/combined-reference-clean.webp",
+    "errors": []
+  }
+]

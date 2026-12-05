@@ -1,0 +1,27 @@
+Combined Reception and Wedding reference redesign
+
+Scope:
+- Changed only src/components/celebrations/Celebrations.jsx, celebrations.css, CelebrationsOrnaments.jsx, two section-specific image assets, and the related celebrations browser tests.
+- Preserved all other sections and the central wedding configuration. Shared LotusDivider keeps its original default geometry for Venue, QR and SaveTheDate; animation parts are opt-in and CSS is scoped to Celebrations.
+
+Result:
+- Exact 2:3 portrait canvas (585px at 390px wide), with an unstretched 1024x1536 text-free version of the supplied reference.
+- Retained the reference cream paper, arch, bells, garlands, Ganesha, right lotus, kalasam, lamp, temple and bottom botanicals. No headings, dates, clocks, dividers or date frame remain baked into the artwork.
+- Live Great Vibes connected-word headings, Cormorant Garamond dates/times, spaced uppercase weekdays, thin SVG golden lotus dividers/flourish and a single scalloped wedding-date frame.
+- Headings fade through feathered left-to-right masks with 6px upward movement; successive weekday/date/time lines use a 130ms stagger and 3px movement. Lotus centres precede the outward line reveals. Actual entrance measured2290ms; no height shift; final heading masks/transforms are removed.
+- Six genuine alpha-PNG petals, 7-14px, with12/15/10.5/14/11.5/16-second CSS loops, translucent drift and gentle rotation concentrated near the sides. Loops pause outside the viewport and are disabled for reduced motion. No emojis or confetti.
+- Background export181912bytes; transparent petal export18467bytes.
+
+Validation:
+- 24 celebrations browser checks passed across desktop/mobile profiles, including six actual phone sizes360/375/390/393/412/430, exact2:3 geometry, no horizontal overflow, readable live copy, font-load gating, once-only reveal, reduced motion, real PNG transparency, petal sizing/duration/offscreen pausing, section order and QR decoding/navigation.
+- 9 unit tests passed, including both existing celebration calendar timestamps.
+- Actual mobile taps on both date buttons downloaded valid .ics files with the exact configured start/end timestamps.
+- Final production build passed and includes both new image assets. No deployment performed.
+- Actual final390px rendering and animated state were reviewed; no page errors.
+
+Review:
+- Static/mobile preview: artifacts/celebrations-reference-final-390.png
+- Recorded reveal: artifacts/celebrations-reference-reveal.webm
+- Motion state measurements: artifacts/celebrations-reference-motion-checks.json
+- Calendar tap verification: artifacts/celebrations-reference-calendar-checks.json
+- Built-in image generation mode, saved asset paths and exact prompts: artifacts/celebrations-reference-image-prompts.txt

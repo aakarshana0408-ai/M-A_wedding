@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MA Invitation//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-1802046600000@ma-invitation.local
+DTSTAMP:20261203T150742Z
+DTSTART:20270208T003000Z
+DTEND:20270208T013000Z
+SUMMARY:Wedding Muhurtham
+DESCRIPTION:Join Muralikrishnan & Archana for their wedding muhurtham. Your
+  presence and blessings mean so much to us.
+LOCATION:SSKR Thirumana Mahal\, Velagoundan Pudhur\, Omalur\, Omalur to Tha
+ ramangalam Main Road
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

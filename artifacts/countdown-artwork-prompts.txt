@@ -1,0 +1,27 @@
+Built-in image_gen used for all three assets. Images were converted to WebP for delivery; no generated text or values remain.
+
+Saved assets:
+public/images/countdown/temple-sunrise-landscape.webp
+public/images/countdown/temple-sunrise-portrait.webp
+public/images/countdown/ornamental-frame.webp
+
+Font: public/fonts/countdown-great-vibes-latin-400.woff2; original SIL OFL license in public/fonts/countdown-great-vibes-OFL.txt.
+
+LANDSCAPE PROMPT:
+Use case: precise-object-edit. Asset type: clean landscape background plate for the countdown section of a wedding invitation website.
+Input image: the most recent attached landscape Tamil temple sunrise countdown reference (with EVERY MOMENT BRINGS US CLOSER and four numbered gold frames) is the edit target and visual source of truth.
+Remove ALL typography, lettering, numbers, countdown labels, all four ornamental countdown frames, their attached small flowering stems, and the two small central gold line ornaments. Seamlessly reconstruct only the peach sunrise sky and distant haze behind those removed items.
+Keep the original scene and its composition as exactly as possible: realistic exquisitely carved warm sandstone Tamil temple pillars and curved arch on the RIGHT; distant faded Dravidian gopuram and trees on the LEFT; hanging white jasmine garlands and green leaves across the upper LEFT; pink lotus flowers and lily pads in both lower corners; tranquil reflective water with small floating brass oil lamps and warm sunrise reflections along the bottom. Preserve the atmospheric depth, photography-like fine art detail, warm peach, ivory and antique gold palette, natural dawn illumination, and existing wide landscape composition. Do not add or move architecture or flowers. Do not introduce generic illustrations. This is faithful object removal from the supplied image, not a new interpretation. Leave the central sky fully open for live HTML typography and live countdown frames.
+Output: high resolution wide landscape clean background. NO text, NO numbers, NO labels, NO countdown frames, NO logos, NO watermark.
+
+PORTRAIT PROMPT:
+Use case: precise-object-edit / composition adaptation. Asset type: clean portrait mobile background for a luxury Tamil wedding invitation countdown.
+Edit target: the supplied CLEAN LANDSCAPE TEMPLE SUNRISE BACKGROUND image (no text or countdown panels). Recompose this exact scene into a tall 9:19.5 PORTRAIT photograph-like fine art background, maintaining the same realism, photographic textures, camera lighting, warm peach-ivory-gold palette and atmospheric depth. Do not redesign its setting or turn it into an illustration.
+Preserve these exact scene elements: intricately carved sandstone temple pillar and arched upper capital along the RIGHT edge; hanging white jasmine and green leaves from the upper LEFT; faded distant Tamil gopuram and dark trees in mist on the LEFT; pink lotus blooms and lily pads in BOTH bottom corners; serene reflective water and a few small warm floating brass oil lamps across the bottom. Golden dawn light at the horizon.
+Portrait composition requirements: keep architecture in approximately the rightmost 16% of the image so it remains identifiable without filling the central area; jasmine mainly at the top and upper-left edge. Put the faded gopuram along the left at roughly 48-65% of image height. Reflective water and lotus flowers occupy the bottom 25%. Leave the CENTRAL area from 19% to 65% of height mostly open luminous peach/ivory sky and mist for live HTML title and four live countdown frames in a horizontal row. Keep the horizon low, around 72% of height. Maintain natural proportions of architecture and flowers, no stretching, no collaging seams.
+Output one high-resolution portrait background only. Absolutely NO text, NO lettering, NO numbers, NO labels, NO countdown frames, NO ornamental dividers, NO panels, NO logos.
+
+FRAME PROMPT:
+Use case: background-extraction. Asset type: reusable transparent PNG ornamental countdown frame for a luxury Tamil wedding invitation.
+Input images: the original attached countdown reference showing four gold ornamental panels and the newly cleaned landscape background. Extract / faithfully reproduce ONE of the original countdown panel frames (the second plain frame around HOURS) from the ORIGINAL reference. Remove ALL numbers and the HOURS label. Do not use the cleaned background as the frame source.
+The artwork must be just ONE empty antique-gold ornamental cartouche with the reference's scalloped temple-arched top, pointed central apex at top and bottom, softly lobed sides pinched at middle, ivory-peach parchment interior, delicate double gold rim with realistic gold highlights and subtle etched botanical detailing. Match its original refined gold foil texture, proportions (approximately 300 wide x 265 tall), delicate naturally lit relief, and luminous ivory centre. No lettering anywhere. No flowers or leaves outside the frame. No attached divider ornaments. Isolate the frame closely with a small transparent margin, horizontally and vertically centred, on an actually TRANSPARENT background. No surrounding scene, no ground shadow outside frame, no rectangular panel or opaque background behind the ornate silhouette, no drop shadow, no text, no numbers, no logos. The centre INSIDE the ornate frame is warm ivory parchment; everything OUTSIDE its contour is fully transparent.

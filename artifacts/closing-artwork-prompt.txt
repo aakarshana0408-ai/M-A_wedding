@@ -1,0 +1,14 @@
+Mode: built-in image_gen, precise-object-edit.
+Input: user's approved closing reference attached in conversation.
+Generated source: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-2a874519-863d-449f-b04e-dfafd0813c39.png
+Final saved asset: public/images/closing/reference-stationery.webp
+Post-processing: WebP format export only; no artwork was redrawn or cropped in the asset.
+The component displays responsive windows of this same artwork for separate scroll-triggered opacity reveals. All lettering is live HTML.
+
+Exact prompt:
+Use case: precise-object-edit.
+Asset type: final closing-page decorative stationery artwork for a Tamil wedding website.
+Input image1 is the user's APPROVED REFERENCE and EDIT TARGET: the most recent portrait closing invitation, approximately980x1604, with green mango leaves across the top, twin brass standing lamps, golden wedding rings and delicate golden dividers on warm ivory paper.
+Primary request: produce the SAME portrait artwork with ALL LETTERING removed cleanly and replaced by matching seamless ivory parchment. Remove every Tamil and English word and all couple names, ampersand, punctuation and letters. The website will render every word separately as live HTML. No text must remain in the exported image.
+Preserve the reference composition and decorations as precisely as possible: full-width draped green mango-leaf thoranam and small golden hanging ornaments in the top0-12% of the canvas; fine gold symmetric ornamental divider centered around20.7% height; fine line and tiny diamond divider around28.1%; the small curved gold stroke at42.2%; highly realistic traditional polished brass lamps at both left and right margins from47% to62.5%, flowers at their bases; linked gold wedding rings centered around61.8%, with thin gold horizontal lines to either side; delicate green botanical sprig flourish around82.9%; and the final gold ornamental divider around94.2%. Preserve each asset's exact style, colour, size, shape, texture and relative placement.
+Hard invariants: same complete portrait framing/aspect ratio; do not crop ornaments, leaves or lamps; preserve broad blank central text spaces; preserve warm ivory finely textured paper, antique gold, natural dark green foliage. No added decoration, no new borders, no arch, bells, petals falling, shadows around text areas, icons or watermark. Do not redesign the objects. This is only a faithful text-removal edit of the approved design.

@@ -1,0 +1,12 @@
+[
+  {
+    "event": "reception",
+    "file": "artifacts/celebrations-reference-reception.ics",
+    "valid": true
+  },
+  {
+    "event": "wedding",
+    "file": "artifacts/celebrations-reference-wedding.ics",
+    "valid": true
+  }
+]

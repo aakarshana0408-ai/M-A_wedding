@@ -1,0 +1,94 @@
+/* The content grid alone determines height; decorative layers are independent. */
+.oh-hero {
+  --oh-safe-top: env(safe-area-inset-top, 0px); --oh-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --oh-card-height: calc(100vh - 28px);
+  --oh-ground-offset: calc(36px + var(--oh-safe-bottom));
+  --oh-groom-size: clamp(2.15rem, min(10.9cqw, 5.4svh), 2.875rem);
+  --oh-bride-size: clamp(2.5rem, min(12.8cqw, 6.1svh), 3.375rem);
+  box-sizing: border-box; display: grid; padding: 14px 20px; background: var(--oh-cream, #fdf6ec); color: var(--oh-brown, #75451f);
+}
+.oh-canvas {
+  position: relative; isolation: isolate; container-type: inline-size; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto minmax(calc(8rem + 32px), calc(28svh + 32px));
+  justify-items: center; align-content: space-between; gap: clamp(4px, .7svh, 8px);
+  width: min(700px, 100%); height: var(--oh-card-height); min-height: min-content; margin-inline: auto;
+  padding: calc(clamp(38px, 6svh, 52px) + var(--oh-safe-top)) 0 calc(4px + var(--oh-safe-bottom));
+  background: var(--oh-ivory, #fff3e3); box-shadow: 0 8px 70px #75451f0c;
+}
+.oh-blessings, .oh-monogram, .oh-names, .oh-details, .oh-hero-bottom { position: relative; z-index: 3; min-width: 0; }
+.oh-hero[data-phase='waiting'] [data-hero-animate] { visibility: hidden; }
+/* The video owns this gate even when reduced motion makes content immediately still. */
+.oh-hero[data-reveal-enabled='false'] [data-hero-animate],
+.oh-hero[data-reveal-enabled='false'] .oh-falling-petals { visibility: hidden !important; }
+/* Prepaint only static artwork behind the opaque intro; its dissolve reveals it.
+   The monogram, names and details remain gated until the video has finished. */
+.oh-hero[data-reveal-enabled='false'][data-prepared='true'] :is(.oh-paper, .oh-ornamental-frame, .oh-floral, .oh-background-hands, .oh-background-elements, .oh-couple-layer) {
+  visibility: visible !important;
+}
+/* A committed final state also wins over a canceled animation's queued frame. */
+.oh-hero[data-phase='complete'] [data-hero-animate] { opacity: 1 !important; transform: none !important; filter: none !important; }
+.oh-paper { position: absolute; z-index: -2; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, #fffbf250, transparent 65%), var(--oh-ivory); }
+.oh-paper::after { content: ''; position: absolute; inset: 0; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' opacity='.4' filter='url(%23paper)'/%3E%3C/svg%3E"); }
+.oh-ornamental-frame { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+.oh-background-layers { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; }
+.oh-background-hands { position: absolute; top: 12%; left: 0; width: 100%; mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 50%, transparent 70%); mix-blend-mode: multiply; }
+.oh-background-hands img { display: block; width: 100%; height: auto; opacity: .5; }
+.oh-background-elements { position: absolute; inset-inline: 2.1%; bottom: var(--oh-ground-offset); height: 36%; overflow: clip; mask-image: linear-gradient(to bottom, transparent, #000 23%, #000 calc(100% - 14px), transparent); mix-blend-mode: multiply; }
+.oh-background-elements img { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; }
+.oh-floral-corners { position: absolute; inset: 0; z-index: 5; overflow: clip; pointer-events: none; }
+.oh-floral { position: absolute; top: -2px; width: 31%; max-width: 205px; }
+.oh-floral-left { left: -1px; }.oh-floral-right { right: -1px; }
+.oh-floral img { width: 100%; height: auto; }.oh-floral-right img { transform: scaleX(-1); }
+.oh-blessings { margin: 0; align-self: center; }
+.oh-divine-symbols { width: auto; height: clamp(27px, 4.4svh, 40px); max-width: 55cqw; margin-inline: auto; }
+.oh-names { width: 92%; text-align: center; }
+.oh-wedding-heading { margin: 0; color: #895b2d; font: 500 clamp(.7rem, 1.45svh, .875rem)/1.4 var(--font-serif); letter-spacing: .25em; text-transform: uppercase; }
+.oh-couple-names { margin: clamp(7px, 1svh, 11px) 0 0; color: var(--oh-maroon); font: 500 var(--oh-groom-size)/1 var(--font-serif); letter-spacing: -.025em; }
+.oh-name-window { display: block; padding-block: .04em .09em; }
+.oh-name-window > span { display: block; overflow-wrap: anywhere; }
+.oh-hero[data-phase='playing'] .oh-name-window { overflow: clip; mask-image: linear-gradient(to top, transparent, #000 10%, #000); }
+.oh-name-window:last-child { font-size: var(--oh-bride-size); }
+.oh-ampersand { display: block; height: clamp(24px, 3.3svh, 30px); color: #b57b2c; font-size: clamp(1.5rem, 3.3svh, 1.875rem); font-weight: 400; font-style: italic; line-height: 1; }
+.oh-details { --oh-date-gold: #8e682f; --oh-date-ornament: #b18b47; width: 90%; display: grid; justify-items: center; gap: clamp(1px, .25svh, 2px); text-align: center; font-family: var(--font-serif); }
+.oh-date { display: grid; justify-items: center; gap: 1px; color: var(--oh-date-gold); font-weight: 500; line-height: 1; }
+.oh-date-readable { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.oh-date-weekday { font-size: clamp(.5rem, 1.15svh, .65rem); line-height: 1.2; letter-spacing: .2em; text-transform: uppercase; }
+.oh-date-row { display: grid; grid-template-columns: 1fr 7px 1.2fr 7px 1fr; align-items: center; gap: clamp(7px, 2.5cqw, 12px); width: min(58cqw, 245px); }
+.oh-date-month, .oh-date-year { font-size: clamp(.65rem, 1.65svh, .9375rem); font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+.oh-date-number { color: var(--oh-maroon); font-size: clamp(2rem, 5.1svh, 2.8rem); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.035em; line-height: 1; }
+.oh-date-year { font-variant-numeric: lining-nums; }
+.oh-date-separator { display: block; width: 7px; height: clamp(25px, 4.4svh, 38px); color: var(--oh-date-ornament); }
+.oh-date-divider { display: block; width: min(58cqw, 245px); height: clamp(11px, 1.8svh, 15px); margin-top: 1px; color: var(--oh-date-ornament); overflow: visible; }
+.oh-location { margin: 0; color: var(--oh-date-gold); font-size: clamp(.625rem, 1.5svh, .875rem); font-weight: 500; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; }
+.oh-hero-bottom { display: grid; grid-template-rows: minmax(0, 1fr) 28px; justify-items: center; gap: 4px; width: 100%; height: 100%; min-height: 0; }
+.oh-illustration-scene { width: 100%; height: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.oh-couple-layer { height: 100%; min-height: 0; width: min(92%, 42svh); }
+.oh-couple { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.oh-swipe { display: grid; place-items: center; width: 48px; height: 28px; padding: 0; border: 0; background: transparent; color: #986525; }
+.oh-swipe svg { width: 18px; height: 18px; }
+.oh-hero:not([data-phase='complete']) .oh-swipe { pointer-events: none; }
+.oh-swipe:focus-visible { outline: 1px solid var(--oh-gold); outline-offset: 0; border-radius: 50%; }
+.oh-falling-petals { position: absolute; inset: 0; z-index: 6; overflow: clip; pointer-events: none; }
+.oh-falling-petals span {
+  position: absolute; top: -18px; left: var(--oh-petal-left); width: var(--oh-petal-size); height: calc(var(--oh-petal-size) * 1.5);
+  border-radius: 80% 15% 75% 25%; background: linear-gradient(140deg, #fffaf0, #e8b5a0);
+  opacity: 0; animation: oh-petal-fall var(--oh-petal-duration) var(--oh-petal-delay) linear infinite;
+}
+.oh-falling-petals span:nth-child(even) { background: linear-gradient(140deg, #fffdf4, #edcf9a); }
+@keyframes oh-petal-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(15deg); }
+  12% { opacity: .55; }
+  82% { opacity: .4; }
+  100% { opacity: 0; transform: translate3d(var(--oh-petal-drift), calc(100vh + 36px), 0) rotate(105deg); transform: translate3d(var(--oh-petal-drift), calc(100svh + 36px), 0) rotate(105deg); }
+}
+@media (min-width: 601px) { .oh-hero { --oh-groom-size: clamp(2.5rem, min(8cqw, 5.7svh), 3.75rem); --oh-bride-size: clamp(2.75rem, min(9cqw, 6.2svh), 4rem); } }
+@media (max-width: 600px) { .oh-hero { --oh-card-height: 100vh; padding: 0; } .oh-canvas { box-shadow: none; } }
+@supports (height: 100svh) { .oh-hero { --oh-card-height: calc(100svh - 28px); } @media (max-width: 600px) { .oh-hero { --oh-card-height: 100svh; } } }
+/* Intrinsic height wins only when a very short window or enlarged text needs it. */
+@media (max-height: 560px) { .oh-canvas { height: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .oh-falling-petals { display: none; }
+  .oh-falling-petals span { animation: none; }
+  .oh-hero [data-hero-animate] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .oh-name-window { mask-image: none !important; }
+}

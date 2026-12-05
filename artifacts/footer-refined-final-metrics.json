@@ -1,0 +1,86 @@
+[
+  {
+    "viewport": 320,
+    "height": 102.828125,
+    "overflow": false,
+    "button": {
+      "x": 83.6875,
+      "y": 794.0625,
+      "width": 152.609375,
+      "height": 44,
+      "top": 794.0625,
+      "right": 236.296875,
+      "bottom": 838.0625,
+      "left": 83.6875
+    },
+    "musicOverlap": false,
+    "font": "16px / 18.4px \"Cormorant Garamond\", Georgia, serif",
+    "gradient": "linear-gradient(115deg, rgb(203, 164, 101) 0%, rgb(245, 210, 152) 30%, rgb(255, 240, 201) 48%, rgb(223, 184, 120) 72%, rgb(245, 217, 165) 100%)",
+    "shimmer": "none",
+    "joinCount": 0,
+    "errors": []
+  },
+  {
+    "viewport": 390,
+    "height": 112.28125,
+    "overflow": false,
+    "button": {
+      "x": 118.6875,
+      "y": 793.015625,
+      "width": 152.609375,
+      "height": 44,
+      "top": 793.015625,
+      "right": 271.296875,
+      "bottom": 837.015625,
+      "left": 118.6875
+    },
+    "musicOverlap": false,
+    "font": "16px / 18.4px \"Cormorant Garamond\", Georgia, serif",
+    "gradient": "linear-gradient(115deg, rgb(203, 164, 101) 0%, rgb(245, 210, 152) 30%, rgb(255, 240, 201) 48%, rgb(223, 184, 120) 72%, rgb(245, 217, 165) 100%)",
+    "shimmer": "none",
+    "joinCount": 0,
+    "errors": []
+  },
+  {
+    "viewport": 430,
+    "height": 119.921875,
+    "overflow": false,
+    "button": {
+      "x": 138.6875,
+      "y": 792.234375,
+      "width": 152.609375,
+      "height": 44,
+      "top": 792.234375,
+      "right": 291.296875,
+      "bottom": 836.234375,
+      "left": 138.6875
+    },
+    "musicOverlap": false,
+    "font": "16px / 18.4px \"Cormorant Garamond\", Georgia, serif",
+    "gradient": "linear-gradient(115deg, rgb(203, 164, 101) 0%, rgb(245, 210, 152) 30%, rgb(255, 240, 201) 48%, rgb(223, 184, 120) 72%, rgb(245, 217, 165) 100%)",
+    "shimmer": "none",
+    "joinCount": 0,
+    "errors": []
+  },
+  {
+    "viewport": 1440,
+    "height": 184.5625,
+    "overflow": false,
+    "button": {
+      "x": 628.359375,
+      "y": 934.390625,
+      "width": 183.28125,
+      "height": 47.59375,
+      "top": 934.390625,
+      "right": 811.640625,
+      "bottom": 981.984375,
+      "left": 628.359375
+    },
+    "musicOverlap": false,
+    "font": "20px / 23px \"Cormorant Garamond\", Georgia, serif",
+    "gradient": "linear-gradient(115deg, rgb(203, 164, 101) 0%, rgb(245, 210, 152) 30%, rgb(255, 240, 201) 48%, rgb(223, 184, 120) 72%, rgb(245, 217, 165) 100%)",
+    "shimmer": "none",
+    "joinCount": 0,
+    "errors": []
+  }
+]

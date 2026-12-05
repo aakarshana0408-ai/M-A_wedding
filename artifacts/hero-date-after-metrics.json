@@ -1,0 +1,357 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "layout": {
+      "overflow": false,
+      "scrollY": 0,
+      "items": {
+        ".oh-hero": {
+          "top": 0,
+          "height": 568,
+          "bottom": 568,
+          "width": 320
+        },
+        ".oh-canvas": {
+          "top": 0,
+          "height": 568,
+          "bottom": 568,
+          "width": 320
+        },
+        ".oh-blessings": {
+          "top": 38,
+          "height": 27,
+          "bottom": 65,
+          "width": 115.703125
+        },
+        ".oh-monogram": {
+          "top": 69,
+          "height": 112,
+          "bottom": 181,
+          "width": 112
+        },
+        ".oh-names": {
+          "top": 185,
+          "height": 130.734375,
+          "bottom": 315.734375,
+          "width": 294.390625
+        },
+        ".oh-details": {
+          "top": 319.734375,
+          "height": 70,
+          "bottom": 389.734375,
+          "width": 288
+        },
+        ".oh-date": {
+          "top": 319.734375,
+          "height": 55.59375,
+          "bottom": 375.328125,
+          "width": 185.59375
+        },
+        ".oh-location": {
+          "top": 376.734375,
+          "height": 13,
+          "bottom": 389.734375,
+          "width": 132.625
+        },
+        ".oh-hero-bottom": {
+          "top": 393.734375,
+          "height": 170.265625,
+          "bottom": 564,
+          "width": 320
+        },
+        ".oh-couple-layer": {
+          "top": 393.734375,
+          "height": 138.265625,
+          "bottom": 532,
+          "width": 238.546875
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "layout": {
+      "overflow": false,
+      "scrollY": 0,
+      "items": {
+        ".oh-hero": {
+          "top": 0,
+          "height": 640,
+          "bottom": 640,
+          "width": 360
+        },
+        ".oh-canvas": {
+          "top": 0,
+          "height": 640,
+          "bottom": 640,
+          "width": 360
+        },
+        ".oh-blessings": {
+          "top": 38.390625,
+          "height": 28.15625,
+          "bottom": 66.546875,
+          "width": 120.65625
+        },
+        ".oh-monogram": {
+          "top": 75.953125,
+          "height": 118.390625,
+          "bottom": 194.34375,
+          "width": 118.390625
+        },
+        ".oh-names": {
+          "top": 203.75,
+          "height": 130.90625,
+          "bottom": 334.65625,
+          "width": 331.1875
+        },
+        ".oh-details": {
+          "top": 344.0625,
+          "height": 71.34375,
+          "bottom": 415.40625,
+          "width": 324
+        },
+        ".oh-date": {
+          "top": 344.0625,
+          "height": 56.75,
+          "bottom": 400.8125,
+          "width": 208.796875
+        },
+        ".oh-location": {
+          "top": 402.40625,
+          "height": 13,
+          "bottom": 415.40625,
+          "width": 132.625
+        },
+        ".oh-hero-bottom": {
+          "top": 424.8125,
+          "height": 211.1875,
+          "bottom": 636,
+          "width": 360
+        },
+        ".oh-couple-layer": {
+          "top": 424.8125,
+          "height": 179.1875,
+          "bottom": 604,
+          "width": 268.796875
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "width": 375,
+    "height": 667,
+    "layout": {
+      "overflow": false,
+      "scrollY": 0,
+      "items": {
+        ".oh-hero": {
+          "top": 0,
+          "height": 667,
+          "bottom": 667,
+          "width": 375
+        },
+        ".oh-canvas": {
+          "top": 0,
+          "height": 667,
+          "bottom": 667,
+          "width": 375
+        },
+        ".oh-blessings": {
+          "top": 40.015625,
+          "height": 29.34375,
+          "bottom": 69.359375,
+          "width": 125.75
+        },
+        ".oh-monogram": {
+          "top": 80.578125,
+          "height": 123.390625,
+          "bottom": 203.96875,
+          "width": 123.390625
+        },
+        ".oh-names": {
+          "top": 215.1875,
+          "height": 133.328125,
+          "bottom": 348.515625,
+          "width": 345
+        },
+        ".oh-details": {
+          "top": 359.734375,
+          "height": 73.265625,
+          "bottom": 433,
+          "width": 337.5
+        },
+        ".oh-date": {
+          "top": 359.734375,
+          "height": 58.609375,
+          "bottom": 418.34375,
+          "width": 217.5
+        },
+        ".oh-location": {
+          "top": 420,
+          "height": 13,
+          "bottom": 433,
+          "width": 132.625
+        },
+        ".oh-hero-bottom": {
+          "top": 444.21875,
+          "height": 218.75,
+          "bottom": 662.96875,
+          "width": 375
+        },
+        ".oh-couple-layer": {
+          "top": 444.21875,
+          "height": 186.75,
+          "bottom": 630.96875,
+          "width": 280.125
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "layout": {
+      "overflow": false,
+      "scrollY": 0,
+      "items": {
+        ".oh-hero": {
+          "top": 0,
+          "height": 844,
+          "bottom": 844,
+          "width": 390
+        },
+        ".oh-canvas": {
+          "top": 0,
+          "height": 844,
+          "bottom": 844,
+          "width": 390
+        },
+        ".oh-blessings": {
+          "top": 50.625,
+          "height": 37.125,
+          "bottom": 87.75,
+          "width": 159.09375
+        },
+        ".oh-monogram": {
+          "top": 107.453125,
+          "height": 156.125,
+          "bottom": 263.578125,
+          "width": 156.125
+        },
+        ".oh-names": {
+          "top": 283.28125,
+          "height": 157.8125,
+          "bottom": 441.09375,
+          "width": 358.796875
+        },
+        ".oh-details": {
+          "top": 460.796875,
+          "height": 91.140625,
+          "bottom": 551.9375,
+          "width": 351
+        },
+        ".oh-date": {
+          "top": 460.796875,
+          "height": 72.6875,
+          "bottom": 533.484375,
+          "width": 226.1875
+        },
+        ".oh-location": {
+          "top": 535.484375,
+          "height": 16.453125,
+          "bottom": 551.9375,
+          "width": 167.890625
+        },
+        ".oh-hero-bottom": {
+          "top": 571.640625,
+          "height": 268.3125,
+          "bottom": 839.953125,
+          "width": 390
+        },
+        ".oh-couple-layer": {
+          "top": 571.640625,
+          "height": 236.3125,
+          "bottom": 807.953125,
+          "width": 354.46875
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "layout": {
+      "overflow": false,
+      "scrollY": 0,
+      "items": {
+        ".oh-hero": {
+          "top": 0,
+          "height": 932,
+          "bottom": 932,
+          "width": 430
+        },
+        ".oh-canvas": {
+          "top": 0,
+          "height": 932,
+          "bottom": 932,
+          "width": 430
+        },
+        ".oh-blessings": {
+          "top": 52,
+          "height": 40,
+          "bottom": 92,
+          "width": 171.421875
+        },
+        ".oh-monogram": {
+          "top": 121.09375,
+          "height": 160,
+          "bottom": 281.09375,
+          "width": 160
+        },
+        ".oh-names": {
+          "top": 310.1875,
+          "height": 171.203125,
+          "bottom": 481.390625,
+          "width": 395.59375
+        },
+        ".oh-details": {
+          "top": 510.484375,
+          "height": 95.453125,
+          "bottom": 605.9375,
+          "width": 387
+        },
+        ".oh-date": {
+          "top": 510.484375,
+          "height": 75.28125,
+          "bottom": 585.765625,
+          "width": 245
+        },
+        ".oh-location": {
+          "top": 587.765625,
+          "height": 18.171875,
+          "bottom": 605.9375,
+          "width": 185.390625
+        },
+        ".oh-hero-bottom": {
+          "top": 635.03125,
+          "height": 292.953125,
+          "bottom": 927.984375,
+          "width": 430
+        },
+        ".oh-couple-layer": {
+          "top": 635.03125,
+          "height": 260.953125,
+          "bottom": 895.984375,
+          "width": 391.4375
+        }
+      }
+    },
+    "errors": []
+  }
+]

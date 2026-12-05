@@ -1,0 +1,164 @@
+.site-footer.invitation-footer {
+  --ft-maroon: #500719;
+  --ft-gold: #f5d298;
+  --ft-foil: linear-gradient(115deg, #cba465 0%, #f5d298 30%, #fff0c9 48%, #dfb878 72%, #f5d9a5 100%);
+  /* Keep this solid strip above the invitation's page-wide paper grain. */
+  position: relative;
+  z-index: 121;
+  display: block;
+  padding: 0;
+  color: var(--ft-gold);
+  background: var(--ft-maroon);
+}
+.invitation-footer .ft-inner {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(680px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: clamp(5px, 1.4vw, 14px) clamp(6px, 1.8vw, 18px);
+}
+.invitation-footer .ft-identity {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4cqw;
+  max-width: 100%;
+}
+.invitation-footer .ft-initials {
+  position: relative;
+  flex: none;
+  color: inherit;
+  font: 400 clamp(32px, 11cqw, 78px)/1.05 var(--font-serif);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.invitation-footer .ft-separator {
+  position: relative;
+  flex: none;
+  width: 1px;
+  height: clamp(32px, 11cqw, 64px);
+  background: #f5d29880;
+}
+.invitation-footer .ft-separator svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(8px, 2.6cqw, 13px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: var(--ft-gold);
+  background: var(--ft-maroon);
+}
+.invitation-footer .ft-details { flex: none; text-align: center; }
+.invitation-footer .ft-date {
+  margin: 0;
+  font: 400 clamp(10.5px, 3.3cqw, 20px)/1.2 var(--font-sans);
+  letter-spacing: .18em;
+  white-space: nowrap;
+}
+.invitation-footer .ft-made-with-love {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4em;
+  margin: clamp(3px, 1cqw, 8px) 0 0;
+  font: italic 400 clamp(13.5px, 4cqw, 24px)/1.2 var(--font-serif);
+  white-space: nowrap;
+}
+.invitation-footer .ft-made-with-love svg { flex: none; width: .78em; height: .78em; }
+.invitation-footer .ft-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: clamp(130px, 44cqw, 270px);
+  max-width: 100%;
+  height: clamp(10px, 3cqw, 17px);
+  margin-block: clamp(2px, .6cqw, 4px) clamp(2px, .8cqw, 6px);
+}
+.invitation-footer .ft-divider-line { flex: 1; height: 1px; background: var(--ft-gold); opacity: .8; }
+.invitation-footer .ft-divider-line:first-child { transform-origin: right center; }
+.invitation-footer .ft-divider-line:last-child { transform-origin: left center; }
+.invitation-footer .ft-infinity { flex: none; width: clamp(24px, 7cqw, 42px); height: auto; }
+.invitation-footer .ft-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  width: max-content;
+  max-width: 100%;
+  min-height: clamp(44px, 7cqw, 48px);
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--ft-gold);
+  border-radius: 5px;
+  color: var(--ft-gold);
+  background: transparent;
+  box-shadow: none;
+  font: 400 clamp(16px, 4.1cqw, 20px)/1.15 var(--font-serif);
+  white-space: nowrap;
+  transition: background-color .2s ease;
+}
+.invitation-footer .ft-share svg { flex: none; width: .95em; height: .95em; }
+.invitation-footer .ft-foil-defs { position: absolute; pointer-events: none; }
+.invitation-footer .ft-gold-text {
+  color: var(--ft-gold);
+  text-shadow: 0 0 7px #d8ad6329, 0 1px 1px #c7923b12;
+}
+.invitation-footer .ft-made-with-love svg,
+.invitation-footer .ft-share svg { filter: drop-shadow(0 0 2px #d8ad6324); }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .invitation-footer .ft-gold-text {
+    background-image: var(--ft-foil);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .invitation-footer .ft-initials::after {
+    content: attr(data-initials);
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(110deg, transparent 40%, #fff5d199 50%, transparent 60%);
+    background-size: 280% 100%;
+    background-position: 100% 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    pointer-events: none;
+  }
+  .invitation-footer[data-reveal-state='complete'] .ft-initials::after {
+    animation: ft-gold-shimmer 7.5s ease-in-out infinite;
+  }
+}
+@keyframes ft-gold-shimmer {
+  0%, 68% { background-position: 100% 0; }
+  92%, 100% { background-position: 0% 0; }
+}
+.invitation-footer .ft-share:focus-visible { outline: 2px solid var(--ft-gold); outline-offset: 4px; }
+.invitation-footer .ft-share:active { background: #f5d29818; }
+@media (hover: hover) { .invitation-footer .ft-share:hover { background: #f5d29812; } }
+.invitation-footer[data-reveal-state='waiting'] [data-ft-reveal],
+.invitation-footer[data-reveal-state='waiting'] .ft-divider { opacity: 0; }
+.invitation-footer[data-reveal-state='waiting'] .ft-divider-line { transform: scaleX(0); }
+.invitation-footer[data-reveal-state='complete'] [data-ft-reveal],
+.invitation-footer[data-reveal-state='complete'] .ft-divider { opacity: 1 !important; }
+.invitation-footer[data-reveal-state='complete'] .ft-divider-line { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .invitation-footer [data-ft-reveal], .invitation-footer .ft-divider { opacity: 1 !important; }
+  .invitation-footer .ft-divider-line { transform: none !important; }
+  .invitation-footer .ft-share { transition: none; }
+  .invitation-footer .ft-initials::after { animation: none !important; display: none; }
+}
+@media (forced-colors: active) {
+  .invitation-footer .ft-gold-text { color: CanvasText; -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
+  .invitation-footer .ft-initials::after { display: none; }
+  .invitation-footer .ft-share svg { stroke: ButtonText; filter: none; }
+  .invitation-footer .ft-made-with-love svg { fill: CanvasText; filter: none; }
+}
+/* Preserve the floating control above the solid footer without moving it. */
+.invitation-footer ~ div .music-control { z-index: 122; }

@@ -1,0 +1,134 @@
+[
+  {
+    "width": 320,
+    "height": 160.796875,
+    "button": {
+      "x": 62,
+      "y": 780.09375,
+      "width": 196,
+      "height": 44,
+      "top": 780.09375,
+      "right": 258,
+      "bottom": 824.09375,
+      "left": 62
+    },
+    "music": {
+      "x": 262.109375,
+      "y": 770,
+      "width": 45.890625,
+      "height": 61,
+      "top": 770,
+      "right": 308,
+      "bottom": 831,
+      "left": 262.109375
+    },
+    "musicOverlap": false,
+    "overflow": false,
+    "sample": [
+      [
+        80,
+        7,
+        25
+      ],
+      [
+        80,
+        7,
+        25
+      ],
+      [
+        80,
+        7,
+        25
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 176.8125,
+    "button": {
+      "x": 79.5,
+      "y": 779.578125,
+      "width": 231,
+      "height": 44,
+      "top": 779.578125,
+      "right": 310.5,
+      "bottom": 823.578125,
+      "left": 79.5
+    },
+    "music": {
+      "x": 332.109375,
+      "y": 770,
+      "width": 45.890625,
+      "height": 61,
+      "top": 770,
+      "right": 378,
+      "bottom": 831,
+      "left": 332.109375
+    },
+    "musicOverlap": false,
+    "overflow": false,
+    "sample": [
+      [
+        80,
+        7,
+        25
+      ],
+      [
+        80,
+        7,
+        25
+      ],
+      [
+        80,
+        7,
+        25
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 302.796875,
+    "button": {
+      "x": 520,
+      "y": 903.3125,
+      "width": 400,
+      "height": 60.5,
+      "top": 903.3125,
+      "right": 920,
+      "bottom": 963.8125,
+      "left": 520
+    },
+    "music": {
+      "x": 1372.109375,
+      "y": 916,
+      "width": 45.890625,
+      "height": 64,
+      "top": 916,
+      "right": 1418,
+      "bottom": 980,
+      "left": 1372.109375
+    },
+    "musicOverlap": false,
+    "overflow": false,
+    "sample": [
+      [
+        80,
+        7,
+        25
+      ],
+      [
+        80,
+        7,
+        25
+      ],
+      [
+        80,
+        7,
+        25
+      ]
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,21 @@
+Mode: built-in image_gen, precise-object-edit.
+Input: public/images/venue/divine-hands-lotus-no-top-ornaments.webp
+Final generated source: C:/Users/Aakarshana/.codex/generated_images/01a23663-84cb-72f1-b45d-3a2bc8b210e0/exec-339510f1-d0dc-4ac3-9d48-cb54afacd370.png
+Final saved asset: public/images/venue/divine-hands-soft-lotus.webp
+Post-edit processing: WebP format export only. Original retained. No global image opacity, filter or veil was added for the floral fade; the existing independent hand veil remains unchanged.
+
+Initial preparation prompt:
+Use case: precise-object-edit.
+Asset type: existing Venue section background, local floral softening only.
+Input image is the EDIT TARGET: public/images/venue/divine-hands-lotus-no-top-ornaments.webp, the 941x1672 portrait warm ivory parchment with intertwined divine blue and bridal mehendi hands across the upper-middle, pink lotus flowers at both lower sides and along the bottom, and botanical stems/leaves.
+Primary request: change ONLY the pink lotus petals, softly reducing their visual intensity by approximately30 percent. Blend the original petal colour locally with30% of the adjacent warm ivory paper colour, leaving about70% of the original colour/contrast so the natural pink hue, fine veining, flower shapes, edges and botanical details remain clearly visible. Treat every pink lotus on both sides and at the bottom consistently. Feather the local colour blend naturally at the petal edges without rectangular patches or obvious halos.
+Hard invariants: keep the exact source dimensions, proportions, crop and positions. Preserve the divine hands, fingers, bracelets, red/gold sleeve, skin and blue colour, all stems/leaves/other botanicals, and all paper texture OUTSIDE the pink petals completely unchanged. Do NOT fade, recolour, redraw or move the hands. Do NOT apply a global tint, veil, opacity change, wash or colour grade to the whole image. Do not blur or erase botanical details. Only soften the pink lotus petals by25-35%, much less than the existing CSS hand veil used later by the website.
+No text, QR code, frame, pin, new ornament, bells, arch, new flowers or new object. The source already has no top decorations; preserve the seamless blank top. This is a faithful local edit of the original artwork, not a new illustration.
+
+Exact final prompt:
+Use case: precise-object-edit.
+Asset type: final local lotus colour correction for the Venue background.
+Input image1 is the ORIGINAL EDIT TARGET: 941x1672 warm ivory background with the vivid pink lotuses and divine hands. Input image2 is a previous softened colour draft, ONLY a colour-comparison reference.
+The previous draft softened the pink lotuses too much: its pink petal contrast against ivory fell by about44%. The requested final fade is only25-35%, ideally30%. Correct this while preserving the exact original artwork.
+For ONLY the pink lotus petals, choose a colour intensity BETWEEN the two inputs: bring the second draft aboutONE THIRD of the way back toward the original vivid pink. In other words, use aboutone-third of the original pink colour plus two-thirds of the already-softened draft pink, inside each petal only. This should restore the natural pink while still making the flowers noticeably gentler than the original. Preserve all original veining, shading, forms and edge detail. No further blurring or loss of detail.
+Outside pink lotus petals, retain image1 completely unchanged: the original divine blue/bridal hands, every finger, jewellery, red-gold sleeve, stems, leaves, other botanicals and exact parchment texture. Preserve original941x1672dimensions, aspect ratio, positions and full framing. No global tint or fade, no rectangles or halos. No words, QR, new ornament or new object. The top remains blank seamless parchment. The goal is a modest local reduction, not pale washed-out flowers.

@@ -1,0 +1,56 @@
+[
+  {
+    "width": 320,
+    "height": 481,
+    "artHeight": 115.1875,
+    "calendarCells": 35,
+    "countdownWidth": 281.59375,
+    "digitSize": 26.24,
+    "overflow": 0
+  },
+  {
+    "width": 360,
+    "height": 521.0625,
+    "artHeight": 129.59375,
+    "calendarCells": 35,
+    "countdownWidth": 316.796875,
+    "digitSize": 29.52,
+    "overflow": 0
+  },
+  {
+    "width": 375,
+    "height": 538.75,
+    "artHeight": 135,
+    "calendarCells": 35,
+    "countdownWidth": 330,
+    "digitSize": 30.75,
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "height": 556.625,
+    "artHeight": 140.390625,
+    "calendarCells": 35,
+    "countdownWidth": 343.1875,
+    "digitSize": 31.98,
+    "overflow": 0
+  },
+  {
+    "width": 412,
+    "height": 583.609375,
+    "artHeight": 148.3125,
+    "calendarCells": 35,
+    "countdownWidth": 362.546875,
+    "digitSize": 33.784,
+    "overflow": 0
+  },
+  {
+    "width": 430,
+    "height": 605.75,
+    "artHeight": 154.796875,
+    "calendarCells": 35,
+    "countdownWidth": 378.390625,
+    "digitSize": 35.26,
+    "overflow": 0
+  }
+]
