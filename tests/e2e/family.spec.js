@@ -34,7 +34,7 @@ for (const [width, height] of phoneSizes) {
     await expect(section.getByRole('heading', { level: 2 })).toHaveText(/Together with\s*our\s*Families/)
     await expect(section.locator('.fa-invitation')).toHaveText(invitation)
     await expect(section.locator('.fa-family-label')).toHaveText(["GROOM'S FAMILY", "BRIDE'S FAMILY"])
-    await expect(section.locator('.fa-name')).toHaveText(['V. Gnanavel', 'S. Usharani', 'T. Jaysankar', 'J. Jaya'])
+    await expect(section.locator('.fa-name')).toHaveText(['V. Gnanavel', 'S. Usharani', 'T. Jaisankar', 'J. Jaya'])
     await expect(section.locator('.fa-address')).toHaveText(['Salem', 'Coimbatore'])
     await expect(section.locator('.fa-closing')).toHaveText('Your presence is our happiness.')
     await expect(section.locator('.fa-family')).toHaveCount(2)

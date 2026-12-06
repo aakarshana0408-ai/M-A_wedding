@@ -64,10 +64,11 @@
 .oh-illustration-scene { width: 100%; height: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
 .oh-couple-layer { height: 100%; min-height: 0; width: min(92%, 42svh); }
 .oh-couple { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-.oh-swipe { display: grid; place-items: center; width: 48px; height: 28px; padding: 0; border: 0; background: transparent; color: #986525; }
-.oh-swipe svg { width: 18px; height: 18px; }
+.oh-swipe { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: max-content; height: 28px; padding: 0 8px; border: 0; background: transparent; color: #986525; font: 500 clamp(.75rem, 1.65svh, .875rem)/1.2 var(--font-serif); letter-spacing: .12em; white-space: nowrap; cursor: pointer; transition: color .3s ease; }
+.oh-swipe svg { width: 14px; height: 14px; flex: none; }
+.oh-swipe:hover { color: var(--oh-maroon); }
 .oh-hero:not([data-phase='complete']) .oh-swipe { pointer-events: none; }
-.oh-swipe:focus-visible { outline: 1px solid var(--oh-gold); outline-offset: 0; border-radius: 50%; }
+.oh-swipe:focus-visible { outline: 1px solid var(--oh-gold); outline-offset: 2px; border-radius: 2px; }
 .oh-falling-petals { position: absolute; inset: 0; z-index: 6; overflow: clip; pointer-events: none; }
 .oh-falling-petals span {
   position: absolute; top: -18px; left: var(--oh-petal-left); width: var(--oh-petal-size); height: calc(var(--oh-petal-size) * 1.5);

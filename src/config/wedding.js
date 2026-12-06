@@ -20,7 +20,7 @@ export const wedding = {
     qualification: 'B.Sc., MBA.',
     employer: 'L&T Finance',
     workLocation: 'Coimbatore',
-    parents: ['T. Jaysankar', 'J. Jaya'],
+    parents: ['T. Jaisankar', 'J. Jaya'],
     hometown: 'Coimbatore',
   },
   date: '2027-02-08T06:00:00+05:30',

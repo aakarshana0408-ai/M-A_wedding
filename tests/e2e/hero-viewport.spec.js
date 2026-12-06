@@ -1,10 +1,12 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './invitation-setup'
 
 const sizes = [[360, 640], [375, 667], [390, 844], [393, 852], [412, 915], [430, 932]]
 const content = ['.oh-blessings', '.oh-monogram', '.oh-wedding-heading', '.oh-groom', '.oh-ampersand', '.oh-bride', '.oh-date', '.oh-location', '.oh-couple', '.oh-swipe']
 
 async function ready(page) {
   await page.goto('/')
+  await skipIntro(page)
   await expect(page.locator('.oh-hero')).toHaveAttribute('data-phase', 'complete')
   await page.evaluate(() => document.fonts.ready)
 }
@@ -66,7 +68,7 @@ for (const [width, height] of sizes) {
 test('swipe control scrolls to the following section while the website remains scrollable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await ready(page)
-  await page.getByRole('button', { name: 'Continue to invitation' }).click()
+  await page.getByRole('button', { name: 'Scroll to Explore', exact: true }).click()
   await expect.poll(() => page.locator('.families-section').evaluate((element) => Math.abs(element.getBoundingClientRect().top))).toBeLessThan(1)
   expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden')
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)

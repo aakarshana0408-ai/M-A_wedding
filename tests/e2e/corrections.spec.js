@@ -48,7 +48,7 @@ for (const [width, height] of phoneSizes) {
 
 test('family cities, venue address and the existing Maps destination are exact', async ({ page }) => {
   await open(page)
-  await expect(page.locator('.fa-name')).toHaveText(['V. Gnanavel', 'S. Usharani', 'T. Jaysankar', 'J. Jaya'])
+  await expect(page.locator('.fa-name')).toHaveText(['V. Gnanavel', 'S. Usharani', 'T. Jaisankar', 'J. Jaya'])
   await expect(page.locator('.fa-address')).toHaveText(['Salem', 'Coimbatore'])
   await expect(page.locator('.families-section')).not.toContainText(/Narasothipatty|P\.N\.|Pudhur|Salem\s*[–-]\s*4/)
   await expect(page.locator('#venue .ve-name')).toHaveText('SSKR Thirumana Mahal')

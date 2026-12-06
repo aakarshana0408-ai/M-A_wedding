@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ChevronUp } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import serif400 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url'
 import serif500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url'
 import serif600 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url'
@@ -104,7 +104,10 @@ export default function WeddingHero({ onVisibilityChange, revealEnabled = true, 
       <WeddingDetails />
       <div className="oh-hero-bottom">
         <CoupleIllustration />
-        <button className="oh-swipe" type="button" aria-label="Continue to invitation" tabIndex={phase === 'complete' ? 0 : -1} onClick={continueInvitation} data-hero-animate><ChevronUp aria-hidden="true" strokeWidth={1.3} /></button>
+        <button className="oh-swipe" type="button" tabIndex={phase === 'complete' ? 0 : -1} onClick={continueInvitation} data-hero-animate>
+          <span>Scroll to Explore</span>
+          <ChevronDown aria-hidden="true" strokeWidth={1.2} />
+        </button>
       </div>
     </div>
   </section>
