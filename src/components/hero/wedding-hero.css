@@ -2,7 +2,7 @@
 .oh-hero {
   --oh-safe-top: env(safe-area-inset-top, 0px); --oh-safe-bottom: env(safe-area-inset-bottom, 0px);
   --oh-card-height: calc(100vh - 28px);
-  --oh-ground-offset: calc(36px + var(--oh-safe-bottom));
+  --oh-ground-offset: calc(4px + var(--oh-safe-bottom));
   --oh-groom-size: clamp(2.15rem, min(10.9cqw, 5.4svh), 2.875rem);
   --oh-bride-size: clamp(2.5rem, min(12.8cqw, 6.1svh), 3.375rem);
   box-sizing: border-box; display: grid; padding: 14px 20px; background: var(--oh-cream, #fdf6ec); color: var(--oh-brown, #75451f);
@@ -60,13 +60,16 @@
 .oh-date-separator { display: block; width: 7px; height: clamp(25px, 4.4svh, 38px); color: var(--oh-date-ornament); }
 .oh-date-divider { display: block; width: min(58cqw, 245px); height: clamp(11px, 1.8svh, 15px); margin-top: 1px; color: var(--oh-date-ornament); overflow: visible; }
 .oh-location { margin: 0; color: var(--oh-date-gold); font-size: clamp(.625rem, 1.5svh, .875rem); font-weight: 500; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; }
-.oh-hero-bottom { display: grid; grid-template-rows: minmax(0, 1fr) 28px; justify-items: center; gap: 4px; width: 100%; height: 100%; min-height: 0; }
+.oh-hero-bottom { display: grid; grid-template-rows: 44px minmax(0, 1fr); justify-items: center; gap: 4px; width: 100%; height: 100%; min-height: 0; }
 .oh-illustration-scene { width: 100%; height: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
 .oh-couple-layer { height: 100%; min-height: 0; width: min(92%, 42svh); }
 .oh-couple { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-.oh-swipe { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: max-content; height: 28px; padding: 0 8px; border: 0; background: transparent; color: #986525; font: 500 clamp(.75rem, 1.65svh, .875rem)/1.2 var(--font-serif); letter-spacing: .12em; white-space: nowrap; cursor: pointer; transition: color .3s ease; }
-.oh-swipe svg { width: 14px; height: 14px; flex: none; }
-.oh-swipe:hover { color: var(--oh-maroon); }
+.oh-swipe { box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: max-content; height: 44px; padding: 0 8px 2px; border: 0; background: transparent; color: var(--oh-maroon); font: 600 clamp(1rem, 2svh, 1.125rem)/1.15 var(--font-serif); letter-spacing: .065em; white-space: nowrap; cursor: pointer; }
+.oh-swipe-chevrons { display: flex; flex-direction: column; align-items: center; height: 20px; color: var(--oh-gold); }
+.oh-swipe-chevrons svg { display: block; width: 18px; height: 12px; flex: none; }
+.oh-swipe-chevrons svg + svg { margin-top: -4px; }
+.oh-hero[data-phase='complete'] .oh-swipe-chevrons { animation: oh-explore-bounce 2.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes oh-explore-bounce { 0%, 25%, 75%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 .oh-hero:not([data-phase='complete']) .oh-swipe { pointer-events: none; }
 .oh-swipe:focus-visible { outline: 1px solid var(--oh-gold); outline-offset: 2px; border-radius: 2px; }
 .oh-falling-petals { position: absolute; inset: 0; z-index: 6; overflow: clip; pointer-events: none; }
@@ -88,6 +91,7 @@
 /* Intrinsic height wins only when a very short window or enlarged text needs it. */
 @media (max-height: 560px) { .oh-canvas { height: auto; } }
 @media (prefers-reduced-motion: reduce) {
+  .oh-hero[data-phase='complete'] .oh-swipe-chevrons { animation: none; }
   .oh-falling-petals { display: none; }
   .oh-falling-petals span { animation: none; }
   .oh-hero [data-hero-animate] { opacity: 1 !important; transform: none !important; filter: none !important; }

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { skipIntro } from './invitation-setup'
 
 const sizes = [[360, 640], [375, 667], [390, 844], [393, 852], [412, 915], [430, 932]]
-const content = ['.oh-blessings', '.oh-monogram', '.oh-wedding-heading', '.oh-groom', '.oh-ampersand', '.oh-bride', '.oh-date', '.oh-location', '.oh-couple', '.oh-swipe']
+const content = ['.oh-blessings', '.oh-monogram', '.oh-wedding-heading', '.oh-groom', '.oh-ampersand', '.oh-bride', '.oh-date', '.oh-location', '.oh-swipe', '.oh-couple']
 
 async function ready(page) {
   await page.goto('/')
@@ -81,7 +81,7 @@ test('short windows and enlarged text grow the card without covering the next se
     await page.evaluate((font) => { document.documentElement.style.fontSize = font }, fontSize)
     const bounds = await page.evaluate(() => {
       const hero = document.querySelector('.oh-hero'), r = hero.getBoundingClientRect()
-      return { height: r.height, nextTop: hero.nextElementSibling.getBoundingClientRect().top, contentBottom: document.querySelector('.oh-swipe').getBoundingClientRect().bottom }
+      return { height: r.height, nextTop: hero.nextElementSibling.getBoundingClientRect().top, contentBottom: document.querySelector('.oh-couple').getBoundingClientRect().bottom }
     })
     expect(bounds.height).toBeGreaterThanOrEqual(480)
     expect(bounds.nextTop).toBeCloseTo(bounds.height, 0)

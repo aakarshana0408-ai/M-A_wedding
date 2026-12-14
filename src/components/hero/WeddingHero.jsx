@@ -103,11 +103,14 @@ export default function WeddingHero({ onVisibilityChange, revealEnabled = true, 
       <CoupleNames />
       <WeddingDetails />
       <div className="oh-hero-bottom">
-        <CoupleIllustration />
         <button className="oh-swipe" type="button" tabIndex={phase === 'complete' ? 0 : -1} onClick={continueInvitation} data-hero-animate>
           <span>Scroll to Explore</span>
-          <ChevronDown aria-hidden="true" strokeWidth={1.2} />
+          <span className="oh-swipe-chevrons" aria-hidden="true">
+            <ChevronDown strokeWidth={1.4} />
+            <ChevronDown strokeWidth={1.4} />
+          </span>
         </button>
+        <CoupleIllustration />
       </div>
     </div>
   </section>
